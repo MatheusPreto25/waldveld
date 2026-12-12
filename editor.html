@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Estúdio da Árvore — Waldveld</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .ed-grid { display: grid; grid-template-columns: 390px minmax(0, 1fr); gap: 24px; align-items: start; }
+    .ed-panel { border: 1px solid #E5E7EB; border-radius: 14px; padding: 20px; background: #FFFFFF; }
+    .ed-list { display: flex; flex-direction: column; gap: 6px; max-height: 260px; overflow-y: auto; margin-bottom: 16px; }
+    .ed-item { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 10px; border: 1px solid #E5E7EB; border-radius: 8px; font-size: 13px; cursor: pointer; background: #FFFFFF; }
+    .ed-item.is-selected { border-color: #111827; background: #F9FAFB; font-weight: 600; }
+    .ed-form { display: flex; flex-direction: column; gap: 10px; }
+    .ed-form label { font-size: 12px; font-weight: 600; color: #374151; display: flex; flex-direction: column; gap: 4px; }
+    .ed-form input, .ed-form select, .ed-form textarea { padding: 8px 10px; border: 1px solid #D1D5DB; border-radius: 8px; font-size: 13px; font-family: inherit; }
+    .ed-btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+    .ed-btn { padding: 8px 13px; border-radius: 999px; border: 1px solid #111827; background: #111827; color: #FFFFFF; font-size: 12px; font-weight: 600; cursor: pointer; }
+    .ed-btn--ghost { background: #FFFFFF; color: #111827; border-color: #D1D5DB; }
+    .ed-btn--ghost:hover { border-color: #111827; }
+    .ed-btn--danger { background: #FFFFFF; color: #B91C1C; border-color: #FCA5A5; }
+    @media (max-width: 920px) { .ed-grid { grid-template-columns: minmax(0, 1fr); } }
+  </style>
+</head>
+<body style="background:#FFFFFF;">
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html"><span>waldveld · estúdio</span></a>
+      <nav class="site-nav"><a class="nav-link" href="index.html">&larr; Voltar ao site</a></nav>
+    </div>
+  </header>
+
+  <main class="section" style="padding-top:36px;">
+    <div class="container">
+      <span class="kicker">Árvore moldável</span>
+      <h1 class="section-title" style="font-size:28px;">Adicionar setores, camadas e páginas</h1>
+      <p class="section-lead" style="margin-bottom:24px;">Crie novos ramos ou setores abaixo, visualize o ajuste automático do vetor ao lado e exporte os arquivos prontos para o seu repositório.</p>
+
+      <div class="ed-grid">
+        <div class="ed-panel">
+          <div class="ed-btns" style="margin-top:0;margin-bottom:14px;">
+            <button type="button" class="ed-btn" id="btn-add-sector">+ Novo Setor (1º Nível)</button>
+            <button type="button" class="ed-btn ed-btn--ghost" id="btn-add-child">+ Sub-ramo no selecionado</button>
+          </div>
+
+          <div class="ed-list" id="ed-node-list"></div>
+
+          <div class="ed-form" id="ed-form">
+            <label>Título da habilidade<input type="text" id="f-title"></label>
+            <label>Subtítulo curto (exibido no centro)<input type="text" id="f-sub"></label>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+              <label>Cor<input type="color" id="f-color" style="height:36px;padding:2px;"></label>
+              <label>Ícone
+                <select id="f-icon">
+                  <option value="cpu">Processador (cpu)</option>
+                  <option value="code">Código (code)</option>
+                  <option value="server">Servidor (server)</option>
+                  <option value="shield">Escudo (shield)</option>
+                  <option value="database">Banco de Dados (database)</option>
+                  <option value="heart">Saúde (heart)</option>
+                  <option value="activity">Pulso Clínico (activity)</option>
+                  <option value="chart">Gráfico/Risco (chart)</option>
+                  <option value="dna">Molécula/Lab (dna)</option>
+                  <option value="radio">Antena/Telecom (radio)</option>
+                  <option value="network">Rede/Nós (network)</option>
+                  <option value="layers">Camadas (layers)</option>
+                </select>
+              </label>
+            </div>
+            <label>Resumo da página individual<textarea id="f-lead" rows="2"></textarea></label>
+            <label>Frentes de atuação (1 por linha: Título | Descrição)<textarea id="f-cards" rows="3"></textarea></label>
+
+            <div class="ed-btns">
+              <button type="button" class="ed-btn" id="btn-dl-page">Baixar página .html deste nó</button>
+              <button type="button" class="ed-btn ed-btn--ghost" id="btn-dl-js">Baixar data/skills.js</button>
+              <button type="button" class="ed-btn ed-btn--ghost" id="btn-copy-ps">Copiar comando PowerShell</button>
+              <button type="button" class="ed-btn ed-btn--danger" id="btn-del-node">Remover nó</button>
+            </div>
+            <span id="ed-status" style="font-size:12px;color:#0E9F6E;font-weight:600;"></span>
+          </div>
+        </div>
+
+        <div class="ed-panel" style="padding:14px;">
+          <div class="wd-viewport" style="height:640px;">
+            <span class="wd-corner wd-corner--tl"></span>
+            <span class="wd-corner wd-corner--tr"></span>
+            <span class="wd-corner wd-corner--bl"></span>
+            <span class="wd-corner wd-corner--br"></span>
+            <div id="ed-preview" style="width:100%;height:100%;"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="data/skills.js"></script>
+  <script src="js/radial-tree.js"></script>
+  <script>
+    (function () {
+      let tree = JSON.parse(JSON.stringify(window.WALDVELD_TREE || []));
+      let selectedId = tree[0] ? tree[0].id : null;
+
+      function slugify(str) {
+        return str.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'habilidade';
+      }
+
+      function findNode(nodes, id, parent = null, depth = 1) {
+        for (let i = 0; i < nodes.length; i++) {
+          if (nodes[i].id === id) return { node: nodes[i], parent, list: nodes, index: i, depth };
+          if (nodes[i].children) {
+            const res = findNode(nodes[i].children, id, nodes[i], depth + 1);
+            if (res) return res;
+          }
+        }
+        return null;
+      }
+
+      function flatten(nodes, depth = 1, out = []) {
+        nodes.forEach(n => { out.push({ node: n, depth }); if (n.children) flatten(n.children, depth + 1, out); });
+        return out;
+      }
+
+      function buildPageHtml(node, parent, depth) {
+        const bc = parent ? `<span>/</span><a href="${parent.id}.html">${parent.title}</a>` : '';
+        const level = depth === 1 ? 'Área principal · 1º nível' : `${depth}º nível · Competência`;
+        const lead = node.lead || `Atuação técnica, arquitetura e boas práticas em ${node.title}.`;
+        const rawCards = (node.cardsText || 'Fundamentos e Arquitetura|Estruturação técnica e critérios de decisão.\nOperação e Prática|Execução auditável, métricas e melhoria contínua.').split('\n').filter(Boolean);
+        const cardsHtml = rawCards.map(line => {
+          const [h, p] = line.split('|');
+          return `<li class="content-item"><h4>${(h || '').trim()}</h4><p>${(p || '').trim()}</p></li>`;
+        }).join('');
+
+        return `<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>${node.title} — Waldveld</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body id="topo" style="background:#FFFFFF;">
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html"><span>waldveld</span></a>
+      <nav class="site-nav"><a class="nav-link" href="../index.html#habilidades">&larr; Mapa de habilidades</a></nav>
+      <a class="nav-cta header-cta-desktop" href="../index.html#contato">Falar comigo</a>
+    </div>
+  </header>
+  <main>
+    <section class="skill-hero">
+      <div class="container">
+        <nav class="breadcrumb"><a href="../index.html">Início</a><span>/</span><a href="../index.html#habilidades">Mapa</a>${bc}<span>/</span><span>${node.title}</span></nav>
+        <span class="skill-badge"><span class="area-dot" style="background:${node.color};"></span><span>${level}</span></span>
+        <h1 class="skill-hero-title">${node.title}</h1>
+        <p class="skill-hero-lead">${lead}</p>
+      </div>
+    </section>
+    <section class="section">
+      <div class="container">
+        <span class="kicker">Escopo técnico</span>
+        <h2 class="section-title">Frentes de atuação em ${node.title}</h2>
+        <ul class="content-items">${cardsHtml}</ul>
+        <div style="margin-top:32px;"><a class="related-pill" href="../index.html#habilidades">&larr; Voltar ao mapa radial</a></div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer"><div class="container"><div class="footer-bottom"><span>&copy; 2026 Matheus H.P. Alves · Waldveld</span><span>${node.title}</span></div></div></footer>
+</body>
+</html>`;
+      }
+
+      function downloadFile(filename, content) {
+        const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = filename;
+        a.click();
+      }
+
+      function refresh() {
+        const listEl = document.getElementById('ed-node-list');
+        const flat = flatten(tree);
+        listEl.innerHTML = flat.map(({ node, depth }) => `
+          <div class="ed-item ${node.id === selectedId ? 'is-selected' : ''}" data-id="${node.id}">
+            <span>${'— '.repeat(depth - 1)}${node.title}</span>
+            <span class="area-dot" style="background:${node.color};"></span>
+          </div>
+        `).join('');
+
+        listEl.querySelectorAll('.ed-item').forEach(el => {
+          el.addEventListener('click', () => { selectedId = el.dataset.id; syncForm(); refresh(); });
+        });
+
+        window.renderWaldveldTree(document.getElementById('ed-preview'), tree, {
+          onSelectNode: (node) => { selectedId = node.id; syncForm(); refresh(); }
+        });
+      }
+
+      function syncForm() {
+        const found = findNode(tree, selectedId);
+        if (!found) return;
+        const { node } = found;
+        document.getElementById('f-title').value = node.title || '';
+        document.getElementById('f-sub').value = node.subtitle || '';
+        document.getElementById('f-color').value = node.color || '#2563EB';
+        document.getElementById('f-icon').value = node.icon || 'layers';
+        document.getElementById('f-lead').value = node.lead || '';
+        document.getElementById('f-cards').value = node.cardsText || '';
+      }
+
+      ['f-title', 'f-sub', 'f-color', 'f-icon', 'f-lead', 'f-cards'].forEach(id => {
+        document.getElementById(id).addEventListener('input', () => {
+          const found = findNode(tree, selectedId);
+          if (!found) return;
+          const { node } = found;
+          node.title = document.getElementById('f-title').value;
+          node.shortTitle = node.title.split(' ')[0];
+          node.subtitle = document.getElementById('f-sub').value;
+          node.color = document.getElementById('f-color').value;
+          node.icon = document.getElementById('f-icon').value;
+          node.lead = document.getElementById('f-lead').value;
+          node.cardsText = document.getElementById('f-cards').value;
+          const newSlug = slugify(node.title);
+          node.id = newSlug;
+          node.page = `habilidades/${newSlug}.html`;
+          selectedId = newSlug;
+          refresh();
+        });
+      });
+
+      document.getElementById('btn-add-sector').addEventListener('click', () => {
+        const id = 'novo-setor-' + (tree.length + 1);
+        tree.push({ id, shortTitle: 'Novo Setor', title: 'Novo Setor', subtitle: 'Área · 1º Nível', color: '#7C3AED', icon: 'layers', page: `habilidades/${id}.html`, children: [] });
+        selectedId = id;
+        syncForm();
+        refresh();
+      });
+
+      document.getElementById('btn-add-child').addEventListener('click', () => {
+        const found = findNode(tree, selectedId);
+        if (!found) return;
+        const id = 'ramo-' + Math.floor(Math.random() * 900 + 100);
+        found.node.children = found.node.children || [];
+        found.node.children.push({ id, title: 'Nova Competência', subtitle: 'Especialização', color: found.node.color, icon: 'layers', page: `habilidades/${id}.html`, children: [] });
+        selectedId = id;
+        syncForm();
+        refresh();
+      });
+
+      document.getElementById('btn-del-node').addEventListener('click', () => {
+        if (tree.length <= 1 && findNode(tree, selectedId)?.depth === 1) return;
+        const found = findNode(tree, selectedId);
+        if (!found) return;
+        found.list.splice(found.index, 1);
+        selectedId = tree[0].id;
+        syncForm();
+        refresh();
+      });
+
+      document.getElementById('btn-dl-js').addEventListener('click', () => {
+        downloadFile('skills.js', 'window.WALDVELD_TREE = ' + JSON.stringify(tree, null, 2) + ';\n');
+      });
+
+      document.getElementById('btn-dl-page').addEventListener('click', () => {
+        const found = findNode(tree, selectedId);
+        if (!found) return;
+        downloadFile(`${found.node.id}.html`, buildPageHtml(found.node, found.parent, found.depth));
+      });
+
+      document.getElementById('btn-copy-ps').addEventListener('click', () => {
+        const found = findNode(tree, selectedId);
+        if (!found) return;
+        const jsStr = 'window.WALDVELD_TREE = ' + JSON.stringify(tree, null, 2) + ';';
+        const htmlStr = buildPageHtml(found.node, found.parent, found.depth);
+        const cmd = `$u=New-Object System.Text.UTF8Encoding $false; [IO.File]::WriteAllText('data\\skills.js', @'\n${jsStr}\n'@, $u); [IO.File]::WriteAllText('habilidades\\${found.node.id}.html', @'\n${htmlStr}\n'@, $u); Write-Host 'Atualizado com sucesso!' -ForegroundColor Green`;
+        navigator.clipboard.writeText(cmd);
+        document.getElementById('ed-status').textContent = 'Comando PowerShell copiado! Cole no terminal do VS Code.';
+      });
+
+      syncForm();
+      refresh();
+    })();
+  </script>
+</body>
+</html>

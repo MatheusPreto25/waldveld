@@ -6,7 +6,7 @@
   <title>Waldveld — Matheus H.P. Alves</title>
   <link rel="stylesheet" href="css/style.css">
 </head>
-<body id="topo">
+<body id="topo" style="background:#FFFFFF;">
   <header class="site-header">
     <div class="header-inner">
       <a class="brand" href="#topo">
@@ -23,7 +23,7 @@
   </header>
 
   <main>
-    <section id="sobre" class="section">
+    <section id="sobre" class="section" style="background:#FFFFFF;">
       <div class="container">
         <div class="about-grid">
           <figure class="about-figure">
@@ -37,246 +37,156 @@
             <span class="kicker">Sobre</span>
             <h1 class="section-title">Matheus H.P. Alves</h1>
             <p>Atuo na interseção entre Engenharia da Computação, Engenharia de Dados, Saúde e Telecomunicações, conectando infraestrutura confiável a decisões orientadas por evidências.</p>
-            <p>Explore o mapa radial abaixo: passe o cursor sobre os setores para iluminar cada ramo e clique em qualquer nó para abrir a página individual daquela habilidade.</p>
+            <p>Use o scroll do mouse (ou pinça no celular/iPad) sobre o mapa abaixo para ampliar qualquer ramo vetorialmente, ou clique em um nó para abrir sua página dedicada.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <section id="habilidades" class="section section--bordered">
+    <section id="habilidades" class="wd-organic-section">
       <div class="container">
         <span class="kicker">Habilidades</span>
         <h2 class="section-title">Mapa radial de competências</h2>
-        <p class="section-lead">Passe o mouse sobre um quadrante para destacá-lo e clique em qualquer esfera para acessar sua página.</p>
+        <p class="section-lead">Role o scroll para ampliar, arraste para explorar e clique em qualquer esfera para abrir sua página.</p>
 
-        <div class="wd-radial-frame">
-          <div class="wd-hud-top">
-            <div class="wd-hud-tabs">
-              <button type="button" class="wd-hud-tab is-active" data-sector="comp" data-title="Engenharia da Computação" data-sub="Área · 1º nível"><span class="area-dot" style="background:#2563EB;"></span>Computação</button>
-              <button type="button" class="wd-hud-tab" data-sector="dados" data-title="Engenharia de Dados" data-sub="Área · 1º nível"><span class="area-dot" style="background:#EAB308;"></span>Dados</button>
-              <button type="button" class="wd-hud-tab" data-sector="saude" data-title="Saúde" data-sub="Área · 1º nível"><span class="area-dot" style="background:#0E9F6E;"></span>Saúde</button>
-              <button type="button" class="wd-hud-tab" data-sector="telecom" data-title="Telecomunicações e Redes" data-sub="Área · 1º nível"><span class="area-dot" style="background:#0891B2;"></span>Telecom</button>
+        <div class="wd-canvas-wrap">
+          <div class="wd-topbar">
+            <div class="wd-tabs" id="wd-tabs"></div>
+            <div class="wd-actions-row">
+              <span>Scroll ou pinça para ampliar</span>
+              <button type="button" class="wd-admin-trigger" data-open-admin>Área Admin</button>
             </div>
-            <span class="wd-hud-hint">Clique em qualquer nó para abrir</span>
           </div>
 
-          <svg class="wd-radial-svg" id="wd-radial-svg" viewBox="0 0 960 760" role="img" aria-label="Mapa radial interativo de habilidades">
-            <defs>
-              <radialGradient id="wedge-comp" cx="480" cy="380" r="350" gradientUnits="userSpaceOnUse">
-                <stop offset="28%" stop-color="#2563EB" stop-opacity="0.14" />
-                <stop offset="100%" stop-color="#2563EB" stop-opacity="0" />
-              </radialGradient>
-              <radialGradient id="wedge-dados" cx="480" cy="380" r="350" gradientUnits="userSpaceOnUse">
-                <stop offset="28%" stop-color="#EAB308" stop-opacity="0.16" />
-                <stop offset="100%" stop-color="#EAB308" stop-opacity="0" />
-              </radialGradient>
-              <radialGradient id="wedge-saude" cx="480" cy="380" r="350" gradientUnits="userSpaceOnUse">
-                <stop offset="28%" stop-color="#0E9F6E" stop-opacity="0.14" />
-                <stop offset="100%" stop-color="#0E9F6E" stop-opacity="0" />
-              </radialGradient>
-              <radialGradient id="wedge-telecom" cx="480" cy="380" r="350" gradientUnits="userSpaceOnUse">
-                <stop offset="28%" stop-color="#0891B2" stop-opacity="0.14" />
-                <stop offset="100%" stop-color="#0891B2" stop-opacity="0" />
-              </radialGradient>
-            </defs>
+          <div class="wd-viewport" id="wd-viewport">
+            <div id="wd-tree-mount" style="width:100%;height:100%;"></div>
+            <button type="button" class="wd-reset-btn" id="wd-reset-btn">Centralizar</button>
+          </div>
 
-            <!-- Setores radiais iluminados -->
-            <path class="wd-wedge is-active" data-wedge="comp" d="M 480 380 L 232.5 132.5 A 350 350 0 0 1 727.5 132.5 Z" fill="url(#wedge-comp)" />
-            <path class="wd-wedge" data-wedge="dados" d="M 480 380 L 727.5 132.5 A 350 350 0 0 1 727.5 627.5 Z" fill="url(#wedge-dados)" />
-            <path class="wd-wedge" data-wedge="saude" d="M 480 380 L 727.5 627.5 A 350 350 0 0 1 232.5 627.5 Z" fill="url(#wedge-saude)" />
-            <path class="wd-wedge" data-wedge="telecom" d="M 480 380 L 232.5 627.5 A 350 350 0 0 1 232.5 132.5 Z" fill="url(#wedge-telecom)" />
-
-            <!-- Aneis orbitais sutis -->
-            <circle cx="480" cy="380" r="185" fill="none" stroke="#E5E7EB" stroke-width="1" stroke-dasharray="4 4" />
-            <circle cx="480" cy="380" r="285" fill="none" stroke="#E5E7EB" stroke-width="1" stroke-dasharray="4 4" />
-
-            <!-- Linhas dos ramos -->
-            <!-- Computacao -->
-            <line x1="480" y1="274" x2="480" y2="195" stroke="#2563EB" stroke-width="2.5" />
-            <line x1="480" y1="195" x2="365" y2="132" stroke="#2563EB" stroke-width="2" />
-            <line x1="480" y1="195" x2="595" y2="132" stroke="#2563EB" stroke-width="2" />
-            <line x1="595" y1="132" x2="720" y2="92" stroke="#D97706" stroke-width="2" />
-            <line x1="365" y1="132" x2="310" y2="85" stroke="#CBD5E1" stroke-width="1.5" />
-            <line x1="480" y1="195" x2="480" y2="112" stroke="#CBD5E1" stroke-width="1.5" />
-            <circle cx="310" cy="85" r="7" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5" />
-            <circle cx="480" cy="112" r="7" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5" />
-
-            <!-- Dados -->
-            <line x1="586" y1="380" x2="675" y2="380" stroke="#EAB308" stroke-width="2.5" />
-            <line x1="675" y1="380" x2="765" y2="335" stroke="#CBD5E1" stroke-width="1.5" />
-            <line x1="675" y1="380" x2="765" y2="425" stroke="#CBD5E1" stroke-width="1.5" />
-            <circle cx="765" cy="335" r="7" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5" />
-            <circle cx="765" cy="425" r="7" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5" />
-
-            <!-- Saude -->
-            <line x1="480" y1="486" x2="480" y2="565" stroke="#0E9F6E" stroke-width="2.5" />
-            <line x1="480" y1="565" x2="330" y2="622" stroke="#0E9F6E" stroke-width="2" />
-            <line x1="480" y1="565" x2="480" y2="668" stroke="#0E9F6E" stroke-width="2" />
-            <line x1="480" y1="565" x2="630" y2="622" stroke="#0E9F6E" stroke-width="2" />
-
-            <!-- Telecom -->
-            <line x1="374" y1="380" x2="285" y2="380" stroke="#0891B2" stroke-width="2.5" />
-            <line x1="285" y1="380" x2="150" y2="380" stroke="#0891B2" stroke-width="2" />
-            <line x1="285" y1="380" x2="215" y2="310" stroke="#CBD5E1" stroke-width="1.5" />
-            <circle cx="215" cy="310" r="7" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5" />
-
-            <!-- Miolo central branco -->
-            <circle cx="480" cy="380" r="84" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1.5" />
-
-            <!-- 4 Arcos do Anel Central (r=98) -->
-            <path class="wd-arc" data-sector="comp" data-title="Engenharia da Computação" data-sub="Área · 1º nível" d="M 413.2 308.3 A 98 98 0 0 1 546.8 308.3" fill="none" stroke="#2563EB" stroke-width="17" stroke-linecap="butt" />
-            <path class="wd-arc" data-sector="dados" data-title="Engenharia de Dados" data-sub="Área · 1º nível" d="M 551.7 313.2 A 98 98 0 0 1 551.7 446.8" fill="none" stroke="#EAB308" stroke-width="17" stroke-linecap="butt" />
-            <path class="wd-arc" data-sector="saude" data-title="Saúde" data-sub="Área · 1º nível" d="M 546.8 451.7 A 98 98 0 0 1 413.2 451.7" fill="none" stroke="#0E9F6E" stroke-width="17" stroke-linecap="butt" />
-            <path class="wd-arc" data-sector="telecom" data-title="Telecomunicações e Redes" data-sub="Área · 1º nível" d="M 408.3 446.8 A 98 98 0 0 1 408.3 313.2" fill="none" stroke="#0891B2" stroke-width="17" stroke-linecap="butt" />
-
-            <!-- Texto Central Dinamico -->
-            <text id="wd-center-kicker" x="480" y="362" text-anchor="middle" font-size="11" font-weight="700" letter-spacing="1.2" fill="#6B7280">ÁREA · 1º NÍVEL</text>
-            <text id="wd-center-title" x="480" y="387" text-anchor="middle" font-size="16" font-weight="700" fill="#111827">Computação</text>
-            <text id="wd-center-sub" x="480" y="408" text-anchor="middle" font-size="12" fill="#6B7280">Engenharia da Computação</text>
-
-            <!-- NOS INTERATIVOS -->
-            <!-- 1. Engenharia da Computacao -->
-            <a class="wd-node" href="habilidades/engenharia-computacao.html" data-sector="comp" data-title="Computação" data-sub="Engenharia da Computação" data-kicker="ÁREA · 1º NÍVEL">
-              <circle class="wd-node-ring" cx="480" cy="195" r="24" fill="#2563EB" stroke="#FFFFFF" stroke-width="3" />
-              <rect x="472" y="187" width="16" height="16" rx="2.5" fill="none" stroke="#FFFFFF" stroke-width="1.8" />
-              <circle cx="480" cy="195" r="2.5" fill="#FFFFFF" />
-              <text class="wd-lbl wd-lbl--area" x="480" y="236" text-anchor="middle">Engenharia da Computação</text>
-            </a>
-
-            <!-- 2. Python -->
-            <a class="wd-node" href="habilidades/python.html" data-sector="comp" data-title="Python" data-sub="Automação &amp; CLI" data-kicker="COMPETÊNCIA · 2º NÍVEL">
-              <circle class="wd-node-ring" cx="365" cy="132" r="20" fill="#FFFFFF" stroke="#2563EB" stroke-width="2.5" />
-              <path d="M 358 128 L 363 132 L 358 136 M 365 136 L 372 136" fill="none" stroke="#2563EB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-              <text class="wd-lbl" x="336" y="136" text-anchor="end">Python</text>
-            </a>
-
-            <!-- 3. Linux -->
-            <a class="wd-node" href="habilidades/linux.html" data-sector="comp" data-title="Linux" data-sub="Servidores &amp; Redes" data-kicker="COMPETÊNCIA · 2º NÍVEL">
-              <circle class="wd-node-ring" cx="595" cy="132" r="20" fill="#FFFFFF" stroke="#2563EB" stroke-width="2.5" />
-              <rect x="587" y="125" width="16" height="6" rx="1.5" fill="none" stroke="#2563EB" stroke-width="1.8" />
-              <rect x="587" y="133" width="16" height="6" rx="1.5" fill="none" stroke="#2563EB" stroke-width="1.8" />
-              <text class="wd-lbl" x="595" y="169" text-anchor="middle">Linux</text>
-            </a>
-
-            <!-- 4. Ciberseguranca -->
-            <a class="wd-node" href="habilidades/ciberseguranca.html" data-sector="comp" data-title="Cibersegurança" data-sub="Hardening &amp; Acesso" data-kicker="ESPECIALIZAÇÃO · 3º NÍVEL">
-              <circle class="wd-node-ring" cx="720" cy="92" r="19" fill="#FFFFFF" stroke="#D97706" stroke-width="2.5" />
-              <path d="M 720 83 L 727 86 V 92 C 727 97 720 101 720 101 C 720 101 713 97 713 92 V 86 Z" fill="none" stroke="#D97706" stroke-width="1.8" />
-              <text class="wd-lbl" x="747" y="96" text-anchor="start">Cibersegurança</text>
-            </a>
-
-            <!-- 5. Engenharia de Dados -->
-            <a class="wd-node" href="habilidades/engenharia-dados.html" data-sector="dados" data-title="Dados" data-sub="Engenharia de Dados" data-kicker="ÁREA · 1º NÍVEL">
-              <circle class="wd-node-ring" cx="675" cy="380" r="24" fill="#EAB308" stroke="#FFFFFF" stroke-width="3" />
-              <ellipse cx="675" cy="373" rx="8" ry="3.2" fill="none" stroke="#FFFFFF" stroke-width="1.8" />
-              <path d="M 667 373 V 380 C 667 381.8 683 381.8 683 380 V 373 M 667 380 V 387 C 667 388.8 683 388.8 683 387 V 380" fill="none" stroke="#FFFFFF" stroke-width="1.8" />
-              <text class="wd-lbl wd-lbl--area" x="675" y="422" text-anchor="middle">Engenharia de Dados</text>
-            </a>
-
-            <!-- 6. Saude -->
-            <a class="wd-node" href="habilidades/saude.html" data-sector="saude" data-title="Saúde" data-sub="Clínica, Risco &amp; Lab" data-kicker="ÁREA · 1º NÍVEL">
-              <circle class="wd-node-ring" cx="480" cy="565" r="24" fill="#0E9F6E" stroke="#FFFFFF" stroke-width="3" />
-              <path d="M 480 556 V 574 M 471 565 H 489" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" />
-              <text class="wd-lbl wd-lbl--area" x="480" y="531" text-anchor="middle">Saúde</text>
-            </a>
-
-            <!-- 7. Engenharia Clinica -->
-            <a class="wd-node" href="habilidades/engenharia-clinica.html" data-sector="saude" data-title="Eng. Clínica" data-sub="Tecnologia Hospitalar" data-kicker="COMPETÊNCIA · 2º NÍVEL">
-              <circle class="wd-node-ring" cx="330" cy="622" r="20" fill="#FFFFFF" stroke="#0E9F6E" stroke-width="2.5" />
-              <path d="M 320 622 H 325 L 328 615 L 332 629 L 335 622 H 340" fill="none" stroke="#0E9F6E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-              <text class="wd-lbl" x="330" y="659" text-anchor="middle">Engenharia Clínica</text>
-            </a>
-
-            <!-- 8. Analise de Risco e Credito em Saude -->
-            <a class="wd-node" href="habilidades/risco-credito-saude.html" data-sector="saude" data-title="Risco e Crédito" data-sub="Operações de Saúde" data-kicker="COMPETÊNCIA · 2º NÍVEL">
-              <circle class="wd-node-ring" cx="480" cy="668" r="20" fill="#FFFFFF" stroke="#0E9F6E" stroke-width="2.5" />
-              <path d="M 473 673 V 667 M 480 673 V 662 M 487 673 V 665" stroke="#0E9F6E" stroke-width="2.2" stroke-linecap="round" />
-              <text class="wd-lbl" x="480" y="704" text-anchor="middle">Análise de Risco e Crédito</text>
-              <text class="wd-lbl" x="480" y="720" text-anchor="middle">em Saúde</text>
-            </a>
-
-            <!-- 9. Biologia Molecular -->
-            <a class="wd-node" href="habilidades/biologia-molecular.html" data-sector="saude" data-title="Biologia Molecular" data-sub="Diagnóstico &amp; Lab" data-kicker="COMPETÊNCIA · 2º NÍVEL">
-              <circle class="wd-node-ring" cx="630" cy="622" r="20" fill="#FFFFFF" stroke="#0E9F6E" stroke-width="2.5" />
-              <circle cx="630" cy="622" r="3" fill="#0E9F6E" />
-              <circle cx="624" cy="616" r="2" fill="#0E9F6E" />
-              <circle cx="636" cy="628" r="2" fill="#0E9F6E" />
-              <line x1="625" y1="617" x2="635" y2="627" stroke="#0E9F6E" stroke-width="1.6" />
-              <text class="wd-lbl" x="630" y="659" text-anchor="middle">Biologia Molecular</text>
-            </a>
-
-            <!-- 10. Telecomunicacoes e Redes -->
-            <a class="wd-node" href="habilidades/telecomunicacoes-redes.html" data-sector="telecom" data-title="Telecom &amp; Redes" data-sub="Conectividade IP" data-kicker="ÁREA · 1º NÍVEL">
-              <circle class="wd-node-ring" cx="285" cy="380" r="24" fill="#0891B2" stroke="#FFFFFF" stroke-width="3" />
-              <circle cx="285" cy="380" r="3" fill="#FFFFFF" />
-              <path d="M 278 373 A 10 10 0 0 1 292 373 M 275 387 A 13 13 0 0 0 295 387" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" />
-              <text class="wd-lbl wd-lbl--area" x="285" y="422" text-anchor="middle">Telecomunicações</text>
-              <text class="wd-lbl wd-lbl--area" x="285" y="439" text-anchor="middle">e Redes</text>
-            </a>
-
-            <!-- 11. Open RAN -->
-            <a class="wd-node" href="habilidades/open-ran.html" data-sector="telecom" data-title="Open RAN" data-sub="RU · DU · CU &amp; RIC" data-kicker="COMPETÊNCIA · 2º NÍVEL">
-              <circle class="wd-node-ring" cx="150" cy="380" r="20" fill="#FFFFFF" stroke="#0891B2" stroke-width="2.5" />
-              <circle cx="150" cy="374" r="2.5" fill="#0891B2" />
-              <circle cx="144" cy="385" r="2.5" fill="#0891B2" />
-              <circle cx="156" cy="385" r="2.5" fill="#0891B2" />
-              <line x1="150" y1="374" x2="144" y2="385" stroke="#0891B2" stroke-width="1.6" />
-              <line x1="150" y1="374" x2="156" y2="385" stroke="#0891B2" stroke-width="1.6" />
-              <text class="wd-lbl" x="150" y="417" text-anchor="middle">Open RAN</text>
-            </a>
-          </svg>
-
-          <div class="wd-hud-bottom">
+          <div class="wd-bottombar">
             <div class="wd-legend">
               <span class="wd-legend-item"><span class="wd-legend-dot" style="background:#2563EB;"></span>1º Nível · Área</span>
               <span class="wd-legend-item"><span class="wd-legend-dot" style="background:#FFFFFF;border:2px solid #0E9F6E;"></span>2º Nível · Competência</span>
-              <span class="wd-legend-item"><span class="wd-legend-dot" style="background:#FFFFFF;border:2px solid #D97706;"></span>3º Nível · Especialização</span>
+              <span class="wd-legend-item"><span class="wd-legend-dot" style="background:#FFFFFF;border:2px solid #D97706;"></span>3º+ Nível · Especialização</span>
             </div>
-            <span>11 nós ativos · páginas individuais</span>
+            <span id="wd-node-count"></span>
+          </div>
+        </div>
+
+        <!-- Painel Configurador do Administrador (visivel apenas apos login) -->
+        <div class="wd-admin-dock" id="wd-admin-dock">
+          <div class="wd-admin-head">
+            <div>
+              <span class="kicker" style="margin-bottom:2px;">Modo Administrador</span>
+              <h3 style="font-size:18px;font-weight:700;color:#111827;">Configurador da Árvore de Habilidades</h3>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;">
+              <button type="button" class="wd-btn" id="adm-add-sector">+ Novo Setor (Raiz)</button>
+              <button type="button" class="wd-btn wd-btn--ghost" id="adm-add-child">+ Sub-ramo no selecionado</button>
+              <button type="button" class="wd-btn wd-btn--ghost" id="adm-logout">Sair do Admin</button>
+            </div>
+          </div>
+
+          <div class="wd-admin-grid">
+            <div>
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+                <strong style="font-size:12px;color:#374151;">Estrutura de Setores e Ramos</strong>
+                <div style="display:flex;gap:4px;">
+                  <button type="button" class="wd-btn wd-btn--ghost wd-btn--sm" id="adm-move-up" title="Mover acima">&uarr;</button>
+                  <button type="button" class="wd-btn wd-btn--ghost wd-btn--sm" id="adm-move-down" title="Mover abaixo">&darr;</button>
+                </div>
+              </div>
+              <div class="wd-tree-list" id="adm-tree-list"></div>
+            </div>
+
+            <div>
+              <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;">
+                <span style="font-size:12px;font-weight:700;color:#111827;">Editando: <span id="adm-selected-badge"></span></span>
+                <a id="adm-open-page" href="#" target="_blank" style="font-size:12px;font-weight:600;color:#2563EB;">Abrir página desta habilidade &rarr;</a>
+              </div>
+
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+                <label class="wd-field">Título completo<input type="text" id="adm-title"></label>
+                <label class="wd-field">Nome curto (no anel / aba)<input type="text" id="adm-short"></label>
+              </div>
+
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+                <label class="wd-field">Subtítulo (centro do anel)<input type="text" id="adm-sub"></label>
+                <label class="wd-field">Ícone vetorial
+                  <select id="adm-icon">
+                    <option value="cpu">Processador (cpu)</option>
+                    <option value="code">Código (code)</option>
+                    <option value="server">Servidor (server)</option>
+                    <option value="shield">Escudo (shield)</option>
+                    <option value="database">Banco de Dados (database)</option>
+                    <option value="heart">Saúde (heart)</option>
+                    <option value="activity">Pulso Clínico (activity)</option>
+                    <option value="chart">Gráfico / Risco (chart)</option>
+                    <option value="dna">Molécula / Lab (dna)</option>
+                    <option value="radio">Antena / Telecom (radio)</option>
+                    <option value="network">Rede / Nós (network)</option>
+                    <option value="layers">Camadas (layers)</option>
+                    <option value="gear">Engrenagem (gear)</option>
+                    <option value="star">Destaque (star)</option>
+                  </select>
+                </label>
+              </div>
+
+              <div class="wd-field">
+                <span>Cor do elemento</span>
+                <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;">
+                  <input type="color" id="adm-color" style="width:44px;height:34px;padding:2px;cursor:pointer;">
+                  <div class="wd-swatches">
+                    <button type="button" class="wd-swatch" data-color="#2563EB" style="background:#2563EB;" title="Azul"></button>
+                    <button type="button" class="wd-swatch" data-color="#DC2626" style="background:#DC2626;" title="Vermelho"></button>
+                    <button type="button" class="wd-swatch" data-color="#0E9F6E" style="background:#0E9F6E;" title="Verde"></button>
+                    <button type="button" class="wd-swatch" data-color="#EAB308" style="background:#EAB308;" title="Amarelo"></button>
+                    <button type="button" class="wd-swatch" data-color="#0891B2" style="background:#0891B2;" title="Ciano"></button>
+                    <button type="button" class="wd-swatch" data-color="#7C3AED" style="background:#7C3AED;" title="Roxo"></button>
+                    <button type="button" class="wd-swatch" data-color="#EA580C" style="background:#EA580C;" title="Laranja"></button>
+                    <button type="button" class="wd-swatch" data-color="#374151" style="background:#374151;" title="Grafite"></button>
+                  </div>
+                  <label style="display:inline-flex;align-items:center;gap:5px;font-weight:500;cursor:pointer;">
+                    <input type="checkbox" id="adm-cascade-color" checked> Aplicar aos sub-ramos
+                  </label>
+                </div>
+              </div>
+
+              <label class="wd-field">Resumo da página individual<textarea id="adm-lead" rows="2"></textarea></label>
+              <label class="wd-field">Frentes de atuação (1 por linha: Título | Descrição)<textarea id="adm-cards" rows="3"></textarea></label>
+
+              <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;">
+                <button type="button" class="wd-btn" id="adm-copy-ps">Copiar comando PowerShell (sincroniza tudo)</button>
+                <button type="button" class="wd-btn wd-btn--ghost" id="adm-dl-js">Baixar data/skills.js</button>
+                <button type="button" class="wd-btn wd-btn--ghost" id="adm-dl-page">Baixar .html deste nó</button>
+                <button type="button" class="wd-btn wd-btn--ghost" id="adm-reset-default">Restaurar padrão</button>
+                <button type="button" class="wd-btn wd-btn--danger" id="adm-del-node">Remover nó</button>
+              </div>
+              <p id="adm-status" style="font-size:12px;font-weight:600;color:#0E9F6E;margin-top:8px;"></p>
+
+              <details style="margin-top:14px;border-top:1px solid #E5E7EB;padding-top:12px;">
+                <summary style="font-size:12px;font-weight:600;color:#374151;cursor:pointer;">Segurança · Alterar usuário e senha do Administrador</summary>
+                <div style="display:grid;grid-template-columns:1fr 1fr auto;gap:8px;align-items:end;margin-top:10px;">
+                  <label class="wd-field" style="margin:0;">Novo usuário<input type="text" id="adm-new-user" value="matheus"></label>
+                  <label class="wd-field" style="margin:0;">Nova senha<input type="password" id="adm-new-pass" placeholder="Mín. 4 caracteres"></label>
+                  <button type="button" class="wd-btn wd-btn--ghost" id="adm-save-creds">Atualizar</button>
+                </div>
+              </details>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <section id="indice-areas" class="section section--cream section--bordered">
+    <section id="indice-areas" class="section" style="background:#FFFFFF;">
       <div class="container">
         <span class="kicker">Navegação direta</span>
         <h2 class="section-title">Páginas individuais por tema</h2>
-        <div class="quick-branches">
-          <div class="branch-card">
-            <div class="branch-card-head"><h3 class="branch-card-title"><a href="habilidades/engenharia-computacao.html">Engenharia da Computação</a></h3><span class="area-dot" style="background:#2563EB;"></span></div>
-            <div class="related-bar">
-              <a class="related-pill" href="habilidades/engenharia-computacao.html"><span class="area-dot" style="background:#2563EB;"></span>Visão geral</a>
-              <a class="related-pill" href="habilidades/python.html"><span class="area-dot" style="background:#2563EB;"></span>Python</a>
-              <a class="related-pill" href="habilidades/linux.html"><span class="area-dot" style="background:#2563EB;"></span>Linux</a>
-              <a class="related-pill" href="habilidades/ciberseguranca.html"><span class="area-dot" style="background:#D97706;"></span>Cibersegurança</a>
-            </div>
-          </div>
-          <div class="branch-card">
-            <div class="branch-card-head"><h3 class="branch-card-title"><a href="habilidades/saude.html">Saúde</a></h3><span class="area-dot" style="background:#0E9F6E;"></span></div>
-            <div class="related-bar">
-              <a class="related-pill" href="habilidades/saude.html"><span class="area-dot" style="background:#0E9F6E;"></span>Visão geral</a>
-              <a class="related-pill" href="habilidades/engenharia-clinica.html"><span class="area-dot" style="background:#0E9F6E;"></span>Engenharia Clínica</a>
-              <a class="related-pill" href="habilidades/risco-credito-saude.html"><span class="area-dot" style="background:#0E9F6E;"></span>Risco e Crédito</a>
-              <a class="related-pill" href="habilidades/biologia-molecular.html"><span class="area-dot" style="background:#0E9F6E;"></span>Biologia Molecular</a>
-            </div>
-          </div>
-          <div class="branch-card">
-            <div class="branch-card-head"><h3 class="branch-card-title"><a href="habilidades/engenharia-dados.html">Engenharia de Dados</a></h3><span class="area-dot" style="background:#EAB308;"></span></div>
-            <div class="related-bar"><a class="related-pill" href="habilidades/engenharia-dados.html"><span class="area-dot" style="background:#EAB308;"></span>Abrir página de Dados</a></div>
-          </div>
-          <div class="branch-card">
-            <div class="branch-card-head"><h3 class="branch-card-title"><a href="habilidades/telecomunicacoes-redes.html">Telecomunicações e Redes</a></h3><span class="area-dot" style="background:#0891B2;"></span></div>
-            <div class="related-bar">
-              <a class="related-pill" href="habilidades/telecomunicacoes-redes.html"><span class="area-dot" style="background:#0891B2;"></span>Visão geral</a>
-              <a class="related-pill" href="habilidades/open-ran.html"><span class="area-dot" style="background:#0891B2;"></span>Open RAN</a>
-            </div>
-          </div>
-        </div>
+        <div class="quick-branches" id="quick-branches"></div>
       </div>
     </section>
 
-    <section id="contato" class="section section--bordered">
+    <section id="contato" class="section" style="background:#FFFFFF;">
       <div class="container">
         <div class="contact-card">
           <div class="contact-info">
@@ -295,34 +205,36 @@
     </section>
   </main>
 
-  <footer class="site-footer"><div class="container"><div class="footer-bottom"><span>&copy; 2026 Matheus H.P. Alves · Waldveld</span><span>Mapa radial claro · 11 páginas</span></div></div></footer>
+  <!-- Modal de Login do Administrador -->
+  <div class="wd-modal-backdrop" id="wd-login-modal" role="dialog" aria-modal="true" aria-labelledby="wd-login-title">
+    <div class="wd-modal">
+      <h3 id="wd-login-title">Acesso do Administrador</h3>
+      <p>Entre com seu usuário e senha para adicionar setores, ramos, sub-habilidades e configurar cores.</p>
+      <form id="wd-login-form">
+        <label class="wd-field">Usuário<input type="text" id="adm-user" autocomplete="username" required placeholder="matheus"></label>
+        <label class="wd-field">Senha<input type="password" id="adm-pass" autocomplete="current-password" required placeholder="••••••••"></label>
+        <p id="wd-login-error" style="color:#B91C1C;font-size:12px;font-weight:600;margin-bottom:10px;"></p>
+        <div style="display:flex;justify-content:flex-end;gap:8px;">
+          <button type="button" class="wd-btn wd-btn--ghost" id="wd-login-close">Cancelar</button>
+          <button type="submit" class="wd-btn">Entrar</button>
+        </div>
+      </form>
+    </div>
+  </div>
 
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <span>&copy; 2026 Matheus H.P. Alves · Waldveld</span>
+        <span><button type="button" data-open-admin style="background:none;border:none;color:inherit;font:inherit;cursor:pointer;text-decoration:underline;">Área Admin</button></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="data/auth-config.js"></script>
+  <script src="data/skills.js"></script>
+  <script src="js/radial-tree.js"></script>
+  <script src="js/admin.js"></script>
   <script src="js/main.js" defer></script>
-  <script>
-    (function () {
-      const wedges = document.querySelectorAll('.wd-wedge');
-      const tabs = document.querySelectorAll('.wd-hud-tab');
-      const kickerEl = document.getElementById('wd-center-kicker');
-      const titleEl = document.getElementById('wd-center-title');
-      const subEl = document.getElementById('wd-center-sub');
-
-      function activateSector(sector, kicker, title, sub) {
-        wedges.forEach(w => w.classList.toggle('is-active', w.dataset.wedge === sector));
-        tabs.forEach(t => t.classList.toggle('is-active', t.dataset.sector === sector));
-        if (kicker && kickerEl) kickerEl.textContent = kicker;
-        if (title && titleEl) titleEl.textContent = title;
-        if (sub && subEl) subEl.textContent = sub;
-      }
-
-      document.querySelectorAll('.wd-node, .wd-arc').forEach(el => {
-        el.addEventListener('mouseenter', () => activateSector(el.dataset.sector, el.dataset.kicker || 'ÁREA · 1º NÍVEL', el.dataset.title, el.dataset.sub));
-        el.addEventListener('focus', () => activateSector(el.dataset.sector, el.dataset.kicker || 'ÁREA · 1º NÍVEL', el.dataset.title, el.dataset.sub));
-      });
-
-      tabs.forEach(tab => {
-        tab.addEventListener('click', () => activateSector(tab.dataset.sector, 'ÁREA · 1º NÍVEL', tab.textContent.trim(), tab.dataset.title));
-      });
-    })();
-  </script>
 </body>
 </html>
