@@ -9,61 +9,36 @@
 <body id="topo">
   <header class="site-header">
     <div class="header-inner">
-      <a class="brand" href="../index.html">
-        <svg width="30" height="30" viewBox="0 0 32 32" style="width:30px;height:30px;display:block;" aria-hidden="true"><circle cx="16" cy="16" r="14.5" fill="none" stroke="#FFFFFF" stroke-width="1.5" /><path d="M8.5 11.2 L12.2 21.2 L16 13.4 L19.8 21.2 L23.5 11.2" fill="none" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" /></svg>
-        <span>waldveld</span>
+      <a class="brand" href="../index.html" aria-label="Waldveld, página inicial">
+        <span data-wd-logo data-prefix="../" data-size="40">
+          <svg width="38" height="38" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" stroke="#DFA462" stroke-width="1.6" fill="none"/><path d="M19 23 L25.5 41 L32 26 L38.5 41 L45 23" stroke="#DFA462" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+        </span>
+        <span style="font-family:'Cormorant Garamond', serif; font-weight:400; font-size:15px; letter-spacing:0.26em; color:var(--text-light);">WALDVELD</span>
       </a>
-      <nav class="site-nav">
-        <a class="nav-link" href="../index.html#habilidades">&larr; Mapa de habilidades</a>
-        <a class="nav-link" href="#escopo">Escopo</a>
-        <a class="nav-link" href="#video">Vídeo</a>
-        <a class="nav-link" href="#leitura">Leitura</a>
-      </nav>
-      <a class="nav-cta header-cta-desktop" href="../index.html#contato">Falar comigo</a>
+      <nav class="site-nav"><a class="nav-link" href="../index.html#habilidades">&larr; Mapa de habilidades</a></nav>
+      <a class="nav-cta" href="../index.html#contato">Falar comigo</a>
     </div>
   </header>
   <main>
     <section class="skill-hero">
       <div class="container">
-        <nav class="breadcrumb"><a href="../index.html">Início</a><span>/</span><a href="../index.html#habilidades">Mapa</a><span>/</span><a href="telecomunicacoes-redes.html">Telecomunicações e Redes de Computadores</a><span>/</span><span>Open RAN</span></nav>
-        <span class="skill-badge"><span class="area-dot" style="background:#0891B2;"></span><span>Competência · 2º nível</span></span>
+        <nav class="breadcrumb"><a href="../index.html">Início</a><span>/</span><a href="../index.html#habilidades">Mapa</a><span>/</span><a href="telecomunicacoes-redes.html">Telecomunicações e Redes</a><span>/</span><span>Open RAN</span></nav>
+        <span class="skill-badge"><span class="area-dot" style="background:#0891B2;"></span><span>2º nível · Competência</span></span>
         <h1 class="skill-hero-title">Open RAN</h1>
         <p class="skill-hero-lead">Arquiteturas abertas de acesso por rádio (RU, DU e CU), interoperabilidade e controladores RIC.</p>
       </div>
     </section>
-    <section id="escopo" class="section">
+    <section class="skill-body">
       <div class="container">
         <span class="kicker">Escopo técnico</span>
         <h2 class="section-title">Frentes de atuação em Open RAN</h2>
-        <p class="skill-overview">Substituição de blocos proprietários fechados por interfaces abertas padronizadas e automação programática.</p>
-        <ul class="content-items"><li class="content-item"><h4>Desagregação RU, DU e CU</h4><p>Divisão funcional e requisitos de transporte fronthaul/midhaul.</p></li><li class="content-item"><h4>Interoperabilidade</h4><p>Testes de conformidade e observabilidade multi-vendor.</p></li><li class="content-item"><h4>Automação via RIC</h4><p>Otimização programática de recursos de rádio.</p></li></ul>
-      </div>
-    </section>
-    <section id="video" class="section section--cream section--bordered">
-      <div class="container">
-        <span class="kicker">Vídeo relacionado</span>
-        <h2 class="section-title">Demonstração técnica</h2>
-        <p class="section-lead">Clique no card abaixo para carregar o vídeo deste tema.</p>
-        <div class="video-player-wrap"><div class="video-stage" id="video-stage"><div class="video-standby"><h3 class="video-standby-title">Arquitetura Open RAN na prática: interfaces e desagregação</h3><p class="video-standby-meta">Clique no cartão abaixo para iniciar a reprodução.</p></div></div></div>
-        <div class="video-grid" style="grid-template-columns:minmax(0,1fr);">
-          <button type="button" class="video-card" data-yt-id="" data-title="Arquitetura Open RAN na prática: interfaces e desagregação" data-area="Open RAN" data-duration="17:15">
-            <span class="video-card-top"><span class="video-pill"><span class="area-dot" style="background:#0891B2;"></span>Open RAN</span><span>17:15</span></span>
-            <span class="video-card-title">Arquitetura Open RAN na prática: interfaces e desagregação</span>
-            <span class="video-card-note">Separação entre RU, DU e CU e impactos operacionais.</span>
-          </button>
-        </div>
-      </div>
-    </section>
-    <section id="leitura" class="section section--bordered">
-      <div class="container">
-        <span class="kicker">Leitura e conexões</span>
-        <h2 class="section-title">Nota técnica e ramos conectados</h2>
-        <div class="post-list"><article class="post-item"><div class="post-meta">Nota · 2026</div><div><h3 class="post-title"><a href="../artigos/open-ran-arquitetura-desagregada.html">Open RAN além do jargão: o que muda na operação de redes de acesso</a></h3><p class="post-excerpt">Um mapa direto sobre interfaces abertas e integração.</p></div><a class="post-action" href="../artigos/open-ran-arquitetura-desagregada.html">Ler nota &rarr;</a></article></div>
-        <div style="margin-top:32px;"><div class="related-bar"><a class="related-pill" href="../index.html#habilidades">&larr; Voltar ao mapa radial</a><a class="related-pill" href="telecomunicacoes-redes.html"><span class="area-dot" style="background:#0891B2;"></span>Telecomunicações e Redes</a><a class="related-pill" href="linux.html"><span class="area-dot" style="background:#2563EB;"></span>Linux</a><a class="related-pill" href="python.html"><span class="area-dot" style="background:#2563EB;"></span>Python</a></div></div>
+        <ul class="content-items"><li class="content-item"><h4>Desagregação RU, DU e CU</h4><p>Divisão funcional e requisitos de transporte fronthaul/midhaul.</p></li>
+<li class="content-item"><h4>Automação via RIC</h4><p>Otimização programática de recursos de rádio.</p></li></ul>
+        <div style="margin-top:32px;"><a class="skill-back-pill" href="../index.html#habilidades">&larr; Voltar ao mapa radial</a></div>
       </div>
     </section>
   </main>
-  <footer class="site-footer"><div class="container"><div class="footer-bottom"><span>&copy; 2026 Matheus H.P. Alves · Waldveld</span><span>Open RAN</span></div></div></footer>
-  <script src="../js/main.js" defer></script>
+  <footer class="site-footer"><div class="container"><div class="footer-bottom"><span>&copy; 2026 Matheus H.P. Alves &middot; Waldveld</span><span>Open RAN</span></div></div></footer>
+  <script src="../js/logo.js"></script>
 </body>
 </html>

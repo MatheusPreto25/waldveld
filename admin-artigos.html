@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Editor de Artigos (Admin) — Waldveld</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .studio-wrap {
+      background: var(--paper-2);
+      color: var(--text-dark);
+      min-height: calc(100vh - 140px);
+      padding: 40px 0 80px;
+    }
+    .studio-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--line-on-light);
+      margin-bottom: 28px;
+    }
+    .studio-grid {
+      display: grid;
+      grid-template-columns: 300px minmax(0, 1fr);
+      gap: 28px;
+      align-items: start;
+    }
+    .studio-sidebar {
+      background: var(--pure-white);
+      border: 1px solid var(--line-on-light);
+      border-radius: 20px;
+      padding: 20px;
+    }
+    .studio-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 14px;
+      max-height: 520px;
+      overflow-y: auto;
+    }
+    .studio-item {
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--line-on-light);
+      background: var(--paper-2);
+      cursor: pointer;
+      transition: border-color 160ms ease, background 160ms ease;
+    }
+    .studio-item:hover, .studio-item.is-active {
+      border-color: var(--forest);
+      background: var(--paper);
+    }
+    .studio-item strong {
+      display: block;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-dark);
+      margin-bottom: 4px;
+    }
+    .studio-item span {
+      font-size: 11px;
+      color: var(--stone-on-light);
+    }
+    .studio-editor {
+      background: var(--pure-white);
+      border: 1px solid var(--line-on-light);
+      border-radius: 22px;
+      padding: 28px;
+      box-shadow: 0 14px 36px rgba(14, 15, 13, 0.05);
+    }
+    .editor-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 10px;
+      background: var(--paper);
+      border: 1px solid var(--line-on-light);
+      border-radius: 12px 12px 0 0;
+      border-bottom: none;
+    }
+    .tool-btn {
+      padding: 5px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--line-on-light);
+      background: var(--pure-white);
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-dark);
+      cursor: pointer;
+    }
+    .tool-btn:hover { border-color: var(--forest); background: var(--paper-2); }
+    .editor-textarea {
+      width: 100%;
+      min-height: 360px;
+      padding: 18px;
+      border: 1px solid var(--line-on-light);
+      border-radius: 0 0 12px 12px;
+      background: var(--paper-2);
+      font-family: 'Jost', sans-serif;
+      font-size: 16px;
+      line-height: 1.75;
+      color: var(--text-dark);
+      resize: vertical;
+    }
+    .preview-box {
+      display: none;
+      padding: 28px;
+      border: 1px solid var(--line-on-light);
+      border-radius: 14px;
+      background: var(--paper-2);
+      min-height: 360px;
+    }
+    .preview-box.is-open { display: block; }
+    .mode-switch {
+      display: inline-flex;
+      gap: 6px;
+      padding: 4px;
+      background: var(--paper);
+      border: 1px solid var(--line-on-light);
+      border-radius: 999px;
+    }
+    .mode-btn {
+      padding: 6px 16px;
+      border-radius: 999px;
+      border: none;
+      background: transparent;
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      font-weight: 500;
+      color: var(--stone-on-light);
+      cursor: pointer;
+    }
+    .mode-btn.is-active {
+      background: var(--forest);
+      color: var(--text-light);
+    }
+    @media (max-width: 880px) {
+      .studio-grid { grid-template-columns: minmax(0, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html" aria-label="Waldveld, página inicial">
+        <span data-wd-logo data-prefix="" data-size="40">
+          <svg width="38" height="38" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" stroke="#DFA462" stroke-width="1.6" fill="none"/><path d="M19 23 L25.5 41 L32 26 L38.5 41 L45 23" stroke="#DFA462" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+        </span>
+        <span>WALDVELD · ADMIN</span>
+      </a>
+      <nav class="site-nav">
+        <a class="nav-link" href="index.html">&larr; Voltar ao site</a>
+        <a class="nav-link" href="index.html#habilidades">Mapa de habilidades</a>
+      </nav>
+      <button type="button" class="nav-cta" id="studio-logout-btn">Sair do Admin</button>
+    </div>
+  </header>
+
+  <main class="studio-wrap">
+    <div class="container" id="studio-protected" style="display:none;">
+      <div class="studio-header">
+        <div>
+          <span class="kicker" style="margin-bottom:4px;">Publicações &amp; Ensaios</span>
+          <h1 class="section-title" style="margin-bottom:0;">Estúdio de Escrita de Artigos</h1>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
+          <div class="mode-switch">
+            <button type="button" class="mode-btn is-active" id="tab-write">Escrever</button>
+            <button type="button" class="mode-btn" id="tab-preview">Pré-visualizar</button>
+          </div>
+          <button type="button" class="wd-btn" id="btn-new-article">+ Novo Artigo</button>
+        </div>
+      </div>
+
+      <div class="studio-grid">
+        <aside class="studio-sidebar">
+          <strong style="font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:var(--stone-on-light);">Artigos Salvos</strong>
+          <div class="studio-list" id="studio-articles-list"></div>
+        </aside>
+
+        <section class="studio-editor">
+          <div style="display:grid;grid-template-columns:1.4fr 1fr;gap:14px;">
+            <label class="wd-field">Título do Artigo<input type="text" id="art-title" placeholder="Ex.: Arquitetura Orientada a Evidências"></label>
+            <label class="wd-field">Categoria / Área
+              <select id="art-category">
+                <option value="Engenharia da Computação">Engenharia da Computação</option>
+                <option value="Engenharia de Dados">Engenharia de Dados</option>
+                <option value="Saúde">Saúde</option>
+                <option value="Telecomunicações e Redes">Telecomunicações e Redes</option>
+                <option value="Ensaios & Arquitetura">Ensaios &amp; Arquitetura</option>
+              </select>
+            </label>
+          </div>
+
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;">
+            <label class="wd-field">Slug (nome do arquivo .html)<input type="text" id="art-slug" placeholder="arquitetura-evidencia"></label>
+            <label class="wd-field">Data de publicação<input type="date" id="art-date"></label>
+            <label class="wd-field">Imagem de capa (opcional)<input type="text" id="art-cover" placeholder="img/artigos/capa.png"></label>
+          </div>
+
+          <label class="wd-field">Resumo / Subtítulo (aparece no card e no topo do artigo)<textarea id="art-subtitle" rows="2" placeholder="Síntese objetiva do problema, abordagem e conclusões..."></textarea></label>
+
+          <div id="write-pane">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+              <span style="font-size:11px;letter-spacing:0.12em;text-transform:uppercase;font-weight:500;color:var(--stone-on-light);">Corpo do Artigo</span>
+              <span id="art-metrics" style="font-size:12px;color:var(--stone-on-light);">0 palavras · 1 min de leitura</span>
+            </div>
+            <div class="editor-toolbar">
+              <button type="button" class="tool-btn" data-tag="h2">Subtítulo H2</button>
+              <button type="button" class="tool-btn" data-tag="h3">Subtítulo H3</button>
+              <button type="button" class="tool-btn" data-tag="p">Parágrafo</button>
+              <button type="button" class="tool-btn" data-tag="strong">Negrito</button>
+              <button type="button" class="tool-btn" data-tag="em">Itálico</button>
+              <button type="button" class="tool-btn" data-tag="blockquote">Citação</button>
+              <button type="button" class="tool-btn" data-tag="ul">Lista</button>
+              <button type="button" class="tool-btn" data-tag="pre">Bloco de Código</button>
+            </div>
+            <textarea class="editor-textarea" id="art-content" placeholder="Escreva seu artigo aqui... Use os botões acima para inserir subtítulos, listas, citações ou blocos de código."></textarea>
+          </div>
+
+          <div class="preview-box" id="preview-pane">
+            <span class="skill-badge" id="prev-meta">Categoria · Data</span>
+            <h2 class="section-title" id="prev-title" style="margin-top:8px;">Título do Artigo</h2>
+            <p class="section-lead" id="prev-sub">Resumo do artigo</p>
+            <hr style="border:none;border-top:1px solid var(--line-on-light);margin:20px 0;">
+            <div class="wd-article-prose" id="prev-body"></div>
+          </div>
+
+          <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:18px;padding-top:16px;border-top:1px solid var(--line-on-light);">
+            <button type="button" class="wd-btn" id="btn-save-local">Salvar no Navegador</button>
+            <button type="button" class="btn-amber" id="btn-copy-ps">Copiar comando PowerShell (publicar no projeto)</button>
+            <button type="button" class="wd-btn wd-btn--ghost" id="btn-dl-articles-js">Baixar data/articles.js</button>
+            <button type="button" class="wd-btn wd-btn--ghost" id="btn-dl-article-html">Baixar .html deste artigo</button>
+            <button type="button" class="wd-btn wd-btn--danger" id="btn-delete-article">Excluir</button>
+          </div>
+          <p id="studio-status" style="font-size:13px;font-weight:500;color:var(--forest);margin-top:10px;"></p>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <!-- Modal de Login caso o usuario abra admin-artigos.html diretamente -->
+  <div class="wd-modal-backdrop is-open" id="studio-login-modal" role="dialog" aria-modal="true">
+    <div class="wd-modal">
+      <h3>Acesso ao Editor de Artigos</h3>
+      <p>Entre com suas credenciais de administrador da Waldveld.</p>
+      <form id="studio-login-form">
+        <label class="wd-field">Usuário<input type="text" id="st-user" autocomplete="username" required placeholder="matheus"></label>
+        <label class="wd-field">Senha<input type="password" id="st-pass" autocomplete="current-password" required placeholder="••••••••"></label>
+        <p id="st-login-err" style="color:#DFA462;font-size:12px;margin-bottom:10px;"></p>
+        <div style="display:flex;justify-content:flex-end;gap:8px;">
+          <a href="index.html" class="wd-btn wd-btn--ghost">Voltar ao site</a>
+          <button type="submit" class="btn-amber">Entrar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="data/auth-config.js"></script>
+  <script src="data/articles.js"></script>
+  <script src="js/logo.js"></script>
+  <script>
+    (function () {
+      const STORAGE_ARTICLES = 'waldveld_articles_v1';
+      const SESSION_KEY = 'waldveld_admin_logged';
+      const CREDS_KEY = 'waldveld_admin_creds_v1';
+
+      function slugify(str) {
+        return (str || 'artigo')
+          .toLowerCase()
+          .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+          .replace(/[^a-z0-9]+/g, '-')
+          .replace(/^-+|-+$/g, '') || 'artigo';
+      }
+
+      function getCreds() {
+        try {
+          const saved = JSON.parse(localStorage.getItem(CREDS_KEY) || 'null');
+          if (saved && saved.user && saved.pass) return saved;
+        } catch (e) {}
+        if (window.WALDVELD_AUTH && window.WALDVELD_AUTH.user && window.WALDVELD_AUTH.pass) {
+          return { user: window.WALDVELD_AUTH.user, pass: window.WALDVELD_AUTH.pass };
+        }
+        return { user: 'matheus', pass: 'waldveld2026' };
+      }
+
+      function unlockStudio() {
+        sessionStorage.setItem(SESSION_KEY, '1');
+        document.getElementById('studio-login-modal').classList.remove('is-open');
+        document.getElementById('studio-protected').style.display = 'block';
+      }
+
+      if (sessionStorage.getItem(SESSION_KEY) === '1') {
+        unlockStudio();
+      }
+
+      document.getElementById('studio-login-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const u = document.getElementById('st-user').value.trim();
+        const p = document.getElementById('st-pass').value;
+        const creds = getCreds();
+        if (u === creds.user && p === creds.pass) {
+          unlockStudio();
+        } else {
+          document.getElementById('st-login-err').textContent = 'Usuário ou senha inválidos.';
+        }
+      });
+
+      document.getElementById('studio-logout-btn').addEventListener('click', () => {
+        sessionStorage.removeItem(SESSION_KEY);
+        window.location.href = 'index.html';
+      });
+
+      function loadArticles() {
+        try {
+          const raw = localStorage.getItem(STORAGE_ARTICLES);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed) && parsed.length) return parsed;
+          }
+        } catch (e) {}
+        return Array.isArray(window.WALDVELD_ARTICLES) ? JSON.parse(JSON.stringify(window.WALDVELD_ARTICLES)) : [];
+      }
+
+      let articles = loadArticles();
+      let currentIdx = 0;
+
+      const listEl = document.getElementById('studio-articles-list');
+      const titleIn = document.getElementById('art-title');
+      const catIn = document.getElementById('art-category');
+      const slugIn = document.getElementById('art-slug');
+      const dateIn = document.getElementById('art-date');
+      const coverIn = document.getElementById('art-cover');
+      const subIn = document.getElementById('art-subtitle');
+      const contentIn = document.getElementById('art-content');
+      const metricsEl = document.getElementById('art-metrics');
+      const statusEl = document.getElementById('studio-status');
+
+      function calcReadTime(htmlText) {
+        const plain = (htmlText || '').replace(/<[^>]+>/g, ' ').trim();
+        const words = plain ? plain.split(/\s+/).length : 0;
+        const mins = Math.max(1, Math.round(words / 200));
+        return { words, label: `${mins} min de leitura` };
+      }
+
+      function updateMetrics() {
+        const m = calcReadTime(contentIn.value);
+        metricsEl.textContent = `${m.words} palavras · ${m.label}`;
+      }
+
+      function renderList() {
+        listEl.innerHTML = articles.map((a, idx) => `
+          <div class="studio-item ${idx === currentIdx ? 'is-active' : ''}" data-idx="${idx}">
+            <strong>${a.title || 'Sem título'}</strong>
+            <span>${a.category || 'Geral'} · ${a.date || ''}</span>
+          </div>
+        `).join('');
+        listEl.querySelectorAll('.studio-item').forEach(el => {
+          el.addEventListener('click', () => {
+            syncFormToCurrent();
+            currentIdx = Number(el.dataset.idx);
+            loadFormFromCurrent();
+            renderList();
+          });
+        });
+      }
+
+      function loadFormFromCurrent() {
+        if (!articles[currentIdx]) {
+          articles.push({
+            id: 'novo-artigo-' + Date.now(),
+            title: 'Novo Artigo',
+            subtitle: '',
+            category: 'Engenharia da Computação',
+            date: new Date().toISOString().slice(0, 10),
+            readTime: '1 min de leitura',
+            cover: '',
+            content: '<p>Escreva aqui o conteúdo do seu artigo...</p>'
+          });
+          currentIdx = articles.length - 1;
+        }
+        const a = articles[currentIdx];
+        titleIn.value = a.title || '';
+        catIn.value = a.category || 'Engenharia da Computação';
+        slugIn.value = a.id || slugify(a.title);
+        dateIn.value = a.date || new Date().toISOString().slice(0, 10);
+        coverIn.value = a.cover || '';
+        subIn.value = a.subtitle || '';
+        contentIn.value = a.content || '';
+        updateMetrics();
+      }
+
+      function syncFormToCurrent() {
+        const a = articles[currentIdx];
+        if (!a) return;
+        a.title = titleIn.value.trim() || 'Sem título';
+        a.category = catIn.value;
+        a.id = slugify(slugIn.value || a.title);
+        a.date = dateIn.value || new Date().toISOString().slice(0, 10);
+        a.cover = coverIn.value.trim();
+        a.subtitle = subIn.value.trim();
+        a.content = contentIn.value;
+        a.readTime = calcReadTime(a.content).label;
+        localStorage.setItem(STORAGE_ARTICLES, JSON.stringify(articles));
+      }
+
+      titleIn.addEventListener('input', () => {
+        if (!slugIn.dataset.manual) slugIn.value = slugify(titleIn.value);
+        syncFormToCurrent();
+        renderList();
+      });
+      slugIn.addEventListener('input', () => { slugIn.dataset.manual = '1'; syncFormToCurrent(); });
+      [catIn, dateIn, coverIn, subIn].forEach(el => el.addEventListener('change', () => { syncFormToCurrent(); renderList(); }));
+      contentIn.addEventListener('input', () => { updateMetrics(); syncFormToCurrent(); });
+
+      // Barra de formatacao rapida
+      document.querySelectorAll('.tool-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const tag = btn.dataset.tag;
+          const start = contentIn.selectionStart;
+          const end = contentIn.selectionEnd;
+          const sel = contentIn.value.slice(start, end) || 'Texto aqui';
+          let snippet = '';
+          if (tag === 'ul') snippet = `\n<ul>\n  <li>${sel}</li>\n  <li>Segundo item</li>\n</ul>\n`;
+          else if (tag === 'pre') snippet = `\n<pre><code>${sel}</code></pre>\n`;
+          else if (tag === 'h2' || tag === 'h3' || tag === 'p' || tag === 'blockquote') snippet = `\n<${tag}>${sel}</${tag}>\n`;
+          else snippet = `<${tag}>${sel}</${tag}>`;
+
+          contentIn.value = contentIn.value.slice(0, start) + snippet + contentIn.value.slice(end);
+          contentIn.focus();
+          updateMetrics();
+          syncFormToCurrent();
+        });
+      });
+
+      // Alternar Escrever / Pre-visualizar
+      const tabWrite = document.getElementById('tab-write');
+      const tabPrev = document.getElementById('tab-preview');
+      const writePane = document.getElementById('write-pane');
+      const prevPane = document.getElementById('preview-pane');
+
+      tabWrite.addEventListener('click', () => {
+        tabWrite.classList.add('is-active');
+        tabPrev.classList.remove('is-active');
+        writePane.style.display = 'block';
+        prevPane.classList.remove('is-open');
+      });
+
+      tabPrev.addEventListener('click', () => {
+        syncFormToCurrent();
+        const a = articles[currentIdx];
+        tabPrev.classList.add('is-active');
+        tabWrite.classList.remove('is-active');
+        writePane.style.display = 'none';
+        prevPane.classList.add('is-open');
+        document.getElementById('prev-meta').textContent = `${a.category} · ${a.date} · ${a.readTime}`;
+        document.getElementById('prev-title').textContent = a.title;
+        document.getElementById('prev-sub').textContent = a.subtitle;
+        document.getElementById('prev-body').innerHTML = a.content;
+      });
+
+      document.getElementById('btn-new-article').addEventListener('click', () => {
+        syncFormToCurrent();
+        delete slugIn.dataset.manual;
+        articles.unshift({
+          id: 'artigo-' + Date.now(),
+          title: 'Novo Artigo',
+          subtitle: '',
+          category: 'Engenharia da Computação',
+          date: new Date().toISOString().slice(0, 10),
+          readTime: '1 min de leitura',
+          cover: '',
+          content: '<p>Escreva aqui o desenvolvimento do artigo...</p>'
+        });
+        currentIdx = 0;
+        loadFormFromCurrent();
+        renderList();
+        statusEl.textContent = 'Novo rascunho criado.';
+      });
+
+      document.getElementById('btn-save-local').addEventListener('click', () => {
+        syncFormToCurrent();
+        renderList();
+        statusEl.textContent = 'Rascunho salvo no navegador com sucesso.';
+      });
+
+      document.getElementById('btn-delete-article').addEventListener('click', () => {
+        if (articles.length <= 1) {
+          statusEl.textContent = 'Mantenha ao menos um artigo na lista.';
+          return;
+        }
+        articles.splice(currentIdx, 1);
+        currentIdx = 0;
+        localStorage.setItem(STORAGE_ARTICLES, JSON.stringify(articles));
+        loadFormFromCurrent();
+        renderList();
+        statusEl.textContent = 'Artigo removido.';
+      });
+
+      function buildArticleHtml(a) {
+        const coverHtml = a.cover ? `<div style="margin:24px 0 32px;border-radius:20px;overflow:hidden;border:1px solid rgba(14,15,13,0.14);"><img src="../${a.cover}" alt="${a.title}" style="width:100%;max-height:440px;object-fit:cover;"></div>` : '';
+        return `<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>${a.title} — Waldveld</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body id="topo">
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html" aria-label="Waldveld, página inicial">
+        <span data-wd-logo data-prefix="../" data-size="40">
+          <svg width="38" height="38" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" stroke="#DFA462" stroke-width="1.6" fill="none"/><path d="M19 23 L25.5 41 L32 26 L38.5 41 L45 23" stroke="#DFA462" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+        </span>
+        <span>WALDVELD</span>
+      </a>
+      <nav class="site-nav">
+        <a class="nav-link" href="../index.html#artigos">&larr; Todos os artigos</a>
+        <a class="nav-link" href="../index.html#habilidades">Mapa de habilidades</a>
+      </nav>
+      <a class="nav-cta" href="../index.html#contato">Falar comigo</a>
+    </div>
+  </header>
+  <main>
+    <section class="skill-hero">
+      <div class="container">
+        <nav class="breadcrumb"><a href="../index.html">Início</a><span>/</span><a href="../index.html#artigos">Artigos</a><span>/</span><span>${a.category}</span></nav>
+        <span class="skill-badge">${a.category} &middot; ${a.date} &middot; ${a.readTime}</span>
+        <h1 class="skill-hero-title">${a.title}</h1>
+        <p class="skill-hero-lead">${a.subtitle}</p>
+      </div>
+    </section>
+    <section class="skill-body">
+      <div class="container">
+        ${coverHtml}
+        <article class="wd-article-prose">${a.content}</article>
+        <div style="margin-top:36px;"><a class="skill-back-pill" href="../index.html#artigos">&larr; Voltar aos artigos</a></div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <span>&copy; 2026 Matheus H.P. Alves &middot; Waldveld</span>
+        <a href="../admin-artigos.html" style="color:#DFA462;letter-spacing:0.14em;text-transform:uppercase;font-size:11px;">Editor de Artigos (Admin)</a>
+      </div>
+    </div>
+  </footer>
+  <script src="../js/logo.js"></script>
+</body>
+</html>`;
+      }
+
+      function downloadFile(filename, text) {
+        const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = filename;
+        link.click();
+        URL.revokeObjectURL(url);
+      }
+
+      document.getElementById('btn-dl-articles-js').addEventListener('click', () => {
+        syncFormToCurrent();
+        downloadFile('articles.js', 'window.WALDVELD_ARTICLES = ' + JSON.stringify(articles, null, 2) + ';\n');
+      });
+
+      document.getElementById('btn-dl-article-html').addEventListener('click', () => {
+        syncFormToCurrent();
+        const a = articles[currentIdx];
+        downloadFile(a.id + '.html', buildArticleHtml(a));
+      });
+
+      document.getElementById('btn-copy-ps').addEventListener('click', async () => {
+        syncFormToCurrent();
+        const jsPayload = 'window.WALDVELD_ARTICLES = ' + JSON.stringify(articles, null, 2) + ';\n';
+        const jsB64 = btoa(unescape(encodeURIComponent(jsPayload)));
+        const pagesCmds = articles.map(a => {
+          const htmlB64 = btoa(unescape(encodeURIComponent(buildArticleHtml(a))));
+          return `[System.IO.File]::WriteAllText((Join-Path (Get-Location) 'artigos\\${a.id}.html'), [System.Text.Encoding]::UTF8.GetString([Convert]::FromBase64String('${htmlB64}')), $utf8)`;
+        }).join("\n");
+
+        const cmd = `$utf8 = New-Object System.Text.UTF8Encoding $false
+New-Item -ItemType Directory -Path 'data','artigos' -Force | Out-Null
+[System.IO.File]::WriteAllText((Join-Path (Get-Location) 'data\\articles.js'), [System.Text.Encoding]::UTF8.GetString([Convert]::FromBase64String('${jsB64}')), $utf8)
+${pagesCmds}
+Write-Host "[OK] Artigos publicados em data/articles.js e artigos/*.html!" -ForegroundColor Green`;
+
+        try {
+          await navigator.clipboard.writeText(cmd);
+          statusEl.textContent = 'Comando PowerShell copiado! Cole no terminal do VS Code para gravar todos os artigos e HTMLs.';
+        } catch (e) {
+          statusEl.textContent = 'Use os botões "Baixar data/articles.js" e "Baixar .html" para salvar os arquivos.';
+        }
+      });
+
+      loadFormFromCurrent();
+      renderList();
+    })();
+  </script>
+</body>
+</html>

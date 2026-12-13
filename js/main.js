@@ -272,7 +272,7 @@
     stopAutoplay();
     autoTimer = window.setInterval(function () {
       showSlide(currentSlide + 1);
-    }, 7000);
+    }, 3500);
   }
 
   document.querySelectorAll('.carousel-btn').forEach(function (btn) {

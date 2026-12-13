@@ -1,96 +1,79 @@
 (function () {
-  const STORAGE_TREE_KEY = 'waldveld_tree_data_v1';
-  const STORAGE_AUTH_KEY = 'waldveld_auth_override_v1';
-  const SESSION_KEY = 'waldveld_admin_session_v1';
+  const STORAGE_KEY = 'waldveld_skills_tree_v2';
+  const SESSION_KEY = 'waldveld_admin_logged';
+  const CREDS_KEY = 'waldveld_admin_creds_v1';
 
-  function sha256(ascii) {
-    function rightRotate(value, amount) { return (value >>> amount) | (value << (32 - amount)); }
-    const mathPow = Math.pow, maxWord = mathPow(2, 32);
-    let result = '', words = [], asciiBitLength = ascii.length * 8;
-    const hash = [], k = [];
-    let primeCounter = 0, isComposite = {};
-    for (let candidate = 2; primeCounter < 64; candidate++) {
-      if (!isComposite[candidate]) {
-        for (let i = 0; i < 313; i += candidate) isComposite[i] = candidate;
-        hash[primeCounter] = (mathPow(candidate, 0.5) * maxWord) | 0;
-        k[primeCounter++] = (mathPow(candidate, 1 / 3) * maxWord) | 0;
-      }
-    }
-    ascii += '\x80';
-    while (ascii.length % 64 - 56) ascii += '\x00';
-    for (let i = 0; i < ascii.length; i++) {
-      words[i >> 2] |= ascii.charCodeAt(i) << ((3 - i) % 4) * 8;
-    }
-    words[words.length] = ((asciiBitLength / maxWord) | 0);
-    words[words.length] = asciiBitLength;
-    for (let j = 0; j < words.length;) {
-      const w = words.slice(j, j += 16), oldHash = hash.slice(0);
-      for (let i = 0; i < 64; i++) {
-        const w15 = w[i - 15], w2 = w[i - 2];
-        const a = hash[0], e = hash[4];
-        const temp1 = hash[7] + (rightRotate(e, 6) ^ rightRotate(e, 11) ^ rightRotate(e, 25)) + ((e & hash[5]) ^ ((~e) & hash[6])) + k[i] +
-          (w[i] = (i < 16) ? w[i] : (w[i - 16] + (rightRotate(w15, 7) ^ rightRotate(w15, 18) ^ (w15 >>> 3)) + w[i - 7] + (rightRotate(w2, 17) ^ rightRotate(w2, 19) ^ (w2 >>> 10))) | 0);
-        const temp2 = (rightRotate(a, 2) ^ rightRotate(a, 13) ^ rightRotate(a, 22)) + ((a & hash[1]) ^ (a & hash[2]) ^ (hash[1] & hash[2]));
-        hash.unshift((temp1 + temp2) | 0);
-        hash.pop();
-        hash[4] = (hash[4] + temp1) | 0;
-      }
-      for (let i = 0; i < 8; i++) hash[i] = (hash[i] + oldHash[i]) | 0;
-    }
-    for (let i = 0; i < 8; i++) {
-      for (let j = 3; j + 1; j--) {
-        const b = (hash[i] >> (j * 8)) & 255;
-        result += ((b < 16) ? 0 : '') + b.toString(16);
-      }
-    }
-    return result;
-  }
-
-  function getAuthConfig() {
+  function getCreds() {
     try {
-      const ov = localStorage.getItem(STORAGE_AUTH_KEY);
-      if (ov) return JSON.parse(ov);
-    } catch (_) {}
-    return window.WALDVELD_AUTH || { username: 'matheus', passwordHash: '' };
-  }
-
-  function loadTreeData() {
-    try {
-      const saved = localStorage.getItem(STORAGE_TREE_KEY);
-      if (saved) {
-        const parsed = JSON.parse(saved);
-        if (Array.isArray(parsed) && parsed.length > 0) return parsed;
-      }
-    } catch (_) {}
-    return JSON.parse(JSON.stringify(window.WALDVELD_TREE || []));
-  }
-
-  function saveTreeData(tree) {
-    try {
-      localStorage.setItem(STORAGE_TREE_KEY, JSON.stringify(tree));
-    } catch (_) {}
+      const saved = JSON.parse(localStorage.getItem(CREDS_KEY) || 'null');
+      if (saved && saved.user && saved.pass) return saved;
+    } catch (e) {}
+    if (window.WALDVELD_AUTH && window.WALDVELD_AUTH.user && window.WALDVELD_AUTH.pass) {
+      return { user: window.WALDVELD_AUTH.user, pass: window.WALDVELD_AUTH.pass };
+    }
+    return { user: 'matheus', pass: 'waldveld2026' };
   }
 
   function slugify(str) {
-    return (str || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'habilidade';
+    return (str || 'item')
+      .toLowerCase()
+      .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-+|-+$/g, '') || 'item';
+  }
+
+  function cloneTree(data) {
+    return JSON.parse(JSON.stringify(data || []));
+  }
+
+  function loadTree() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+      }
+    } catch (e) {}
+    return cloneTree(window.WALDVELD_SKILLS_DEFAULT || []);
+  }
+
+  function flatten(nodes, depth = 1, parent = null, ancestry = [], list = []) {
+    nodes.forEach((node, idx) => {
+      const path = ancestry.concat([node]);
+      list.push({ node, depth, parent, siblings: nodes, index: idx, ancestry: path });
+      if (node.children && node.children.length) {
+        flatten(node.children, depth + 1, node, path, list);
+      }
+    });
+    return list;
   }
 
   function applyColorCascade(node, color) {
     node.color = color;
-    if (Array.isArray(node.children)) {
-      node.children.forEach(ch => applyColorCascade(ch, color));
-    }
+    if (node.children) node.children.forEach(ch => applyColorCascade(ch, color));
   }
 
-  function buildSkillPageHtml(node, parent, depth) {
-    const bc = parent ? `<span>/</span><a href="${parent.id}.html">${parent.title}</a>` : '';
+  function buildSkillPageHtml(node, entry) {
+    const ancestry = entry ? entry.ancestry : [node];
+    const depth = entry ? entry.depth : 1;
+    const bcLinks = ancestry.slice(0, -1).map(anc => `<span>/</span><a href="${anc.id}.html">${anc.title}</a>`).join('');
     const level = depth === 1 ? 'Área principal · 1º nível' : `${depth}º nível · Competência`;
     const lead = node.lead || `Atuação técnica, arquitetura e boas práticas em ${node.title}.`;
     const rawCards = (node.cardsText || 'Fundamentos e Arquitetura|Estruturação técnica e critérios de decisão.\nOperação e Prática|Execução auditável, métricas e melhoria contínua.').split('\n').filter(Boolean);
     const cardsHtml = rawCards.map(line => {
       const parts = line.split('|');
       return `<li class="content-item"><h4>${(parts[0] || '').trim()}</h4><p>${(parts[1] || '').trim()}</p></li>`;
-    }).join('');
+    }).join('\n');
+
+    const childrenHtml = (node.children && node.children.length)
+      ? `<div style="margin-top:36px;">
+          <span class="kicker">Ramificações conectadas</span>
+          <h3 style="font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:400;text-transform:uppercase;color:#0E0F0D;margin-bottom:14px;">Sub-ramos de ${node.title}</h3>
+          <div style="display:flex;flex-wrap:wrap;gap:10px;">
+            ${node.children.map(ch => `<a class="skill-back-pill" href="${ch.id}.html"><span class="area-dot" style="background:${ch.color || node.color};"></span><span>${ch.title} &rarr;</span></a>`).join('')}
+          </div>
+        </div>`
+      : '';
 
     return `<!DOCTYPE html>
 <html lang="pt-BR">
@@ -100,401 +83,399 @@
   <title>${node.title} — Waldveld</title>
   <link rel="stylesheet" href="../css/style.css">
 </head>
-<body id="topo" style="background:#FFFFFF;">
+<body id="topo">
   <header class="site-header">
     <div class="header-inner">
-      <a class="brand" href="../index.html"><span>waldveld</span></a>
+      <a class="brand" href="../index.html" aria-label="Waldveld, página inicial">
+        <span data-wd-logo data-prefix="../" data-size="52">
+          <svg width="52" height="52" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" stroke="#DFA462" stroke-width="1.6" fill="none"/><path d="M19 23 L25.5 41 L32 26 L38.5 41 L45 23" stroke="#DFA462" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+        </span>
+        <span style="font-family:'Cormorant Garamond', serif; font-weight:400; font-size:17px; letter-spacing:0.26em; color:var(--text-light);">WALDVELD</span>
+      </a>
       <nav class="site-nav"><a class="nav-link" href="../index.html#habilidades">&larr; Mapa de habilidades</a></nav>
-      <a class="nav-cta header-cta-desktop" href="../index.html#contato">Falar comigo</a>
+      <a class="nav-cta" href="../index.html#contato">Falar comigo</a>
     </div>
   </header>
   <main>
     <section class="skill-hero">
       <div class="container">
-        <nav class="breadcrumb"><a href="../index.html">Início</a><span>/</span><a href="../index.html#habilidades">Mapa</a>${bc}<span>/</span><span>${node.title}</span></nav>
+        <nav class="breadcrumb"><a href="../index.html">Início</a><span>/</span><a href="../index.html#habilidades">Mapa</a>${bcLinks}<span>/</span><span>${node.title}</span></nav>
         <span class="skill-badge"><span class="area-dot" style="background:${node.color};"></span><span>${level}</span></span>
         <h1 class="skill-hero-title">${node.title}</h1>
         <p class="skill-hero-lead">${lead}</p>
       </div>
     </section>
-    <section class="section">
+    <section class="skill-body">
       <div class="container">
         <span class="kicker">Escopo técnico</span>
         <h2 class="section-title">Frentes de atuação em ${node.title}</h2>
         <ul class="content-items">${cardsHtml}</ul>
-        <div style="margin-top:32px;"><a class="related-pill" href="../index.html#habilidades">&larr; Voltar ao mapa radial</a></div>
+        ${childrenHtml}
+        <div style="margin-top:32px;"><a class="skill-back-pill" href="../index.html#habilidades">&larr; Voltar ao mapa radial</a></div>
       </div>
     </section>
   </main>
-  <footer class="site-footer"><div class="container"><div class="footer-bottom"><span>&copy; 2026 Matheus H.P. Alves · Waldveld</span><span>${node.title}</span></div></div></footer>
+  <footer class="site-footer"><div class="container"><div class="footer-bottom"><span>&copy; 2026 Matheus H.P. Alves &middot; Waldveld</span><span>${node.title}</span></div></div></footer>
+  <script src="../js/logo.js"></script>
 </body>
 </html>`;
   }
 
-  function downloadText(filename, content) {
-    const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(blob);
-    a.download = filename;
-    a.click();
+  function renderQuickBranches(treeData) {
+    const host = document.getElementById('quick-branches');
+    if (!host) return;
+    host.innerHTML = treeData.map(sector => {
+      const descendants = [];
+      (function walk(nodes) {
+        (nodes || []).forEach(n => {
+          descendants.push(n);
+          walk(n.children);
+        });
+      })(sector.children);
+
+      const pills = descendants.map(d =>
+        `<a class="related-pill" href="${d.page || ('habilidades/' + d.id + '.html')}"><span class="area-dot" style="background:${d.color || sector.color};"></span>${d.title}</a>`
+      ).join('');
+
+      return `<div class="branch-card">
+        <div class="branch-card-head">
+          <h3 class="branch-card-title"><a href="${sector.page || ('habilidades/' + sector.id + '.html')}">${sector.title}</a></h3>
+          <span class="area-dot" style="background:${sector.color};width:12px;height:12px;"></span>
+        </div>
+        <div class="related-bar">${pills || '<span class="muted">Área principal</span>'}</div>
+      </div>`;
+    }).join('');
   }
 
   document.addEventListener('DOMContentLoaded', () => {
-    let tree = loadTreeData();
-    let isLoggedIn = sessionStorage.getItem(SESSION_KEY) === '1';
-    let selectedId = tree[0] ? tree[0].id : null;
+    let treeData = loadTree();
+    let isLogged = sessionStorage.getItem(SESSION_KEY) === '1';
+    let selectedId = treeData[0] ? treeData[0].id : null;
 
     const mountEl = document.getElementById('wd-tree-mount');
     const tabsEl = document.getElementById('wd-tabs');
     const countEl = document.getElementById('wd-node-count');
     const resetBtn = document.getElementById('wd-reset-btn');
-    const quickBranchesEl = document.getElementById('quick-branches');
 
-    const adminTriggers = document.querySelectorAll('[data-open-admin]');
-    const modalBackdrop = document.getElementById('wd-login-modal');
+    const adminBtns = document.querySelectorAll('[data-open-admin]');
+    const loginModal = document.getElementById('wd-login-modal');
     const loginForm = document.getElementById('wd-login-form');
+    const loginClose = document.getElementById('wd-login-close');
     const loginErr = document.getElementById('wd-login-error');
     const adminDock = document.getElementById('wd-admin-dock');
 
-    function findNode(nodes, id, parent = null, depth = 1) {
-      for (let i = 0; i < nodes.length; i++) {
-        if (nodes[i].id === id) return { node: nodes[i], parent, list: nodes, index: i, depth };
-        if (nodes[i].children) {
-          const res = findNode(nodes[i].children, id, nodes[i], depth + 1);
-          if (res) return res;
-        }
-      }
-      return null;
+    const treeListEl = document.getElementById('adm-tree-list');
+    const selBadgeEl = document.getElementById('adm-selected-badge');
+    const openPageLink = document.getElementById('adm-open-page');
+    const titleInput = document.getElementById('adm-title');
+    const shortInput = document.getElementById('adm-short');
+    const subInput = document.getElementById('adm-sub');
+    const iconSelect = document.getElementById('adm-icon');
+    const colorInput = document.getElementById('adm-color');
+    const cascadeCheck = document.getElementById('adm-cascade-color');
+    const leadInput = document.getElementById('adm-lead');
+    const cardsInput = document.getElementById('adm-cards');
+    const statusEl = document.getElementById('adm-status');
+
+    function saveAndRefresh(msg) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(treeData));
+      refreshAll();
+      if (msg && statusEl) statusEl.textContent = msg;
     }
 
-    function flatten(nodes, parent = null, depth = 1, out = []) {
-      nodes.forEach(n => {
-        out.push({ node: n, parent, depth });
-        if (n.children) flatten(n.children, n, depth + 1, out);
+    function addChildToEntry(entry) {
+      const newTitle = 'Novo Sub-ramo';
+      const newId = slugify(newTitle) + '-' + String(Date.now()).slice(-4);
+      entry.node.children = entry.node.children || [];
+      entry.node.children.push({
+        id: newId,
+        title: newTitle,
+        shortTitle: 'Sub-ramo',
+        subtitle: entry.node.title,
+        color: entry.node.color,
+        icon: 'layers',
+        page: 'habilidades/' + newId + '.html',
+        lead: `Especialização e tópicos associados a ${entry.node.title}.`,
+        cardsText: 'Fundamentos|Principais conceitos e critérios técnicos.\nAplicação Prática|Casos de uso, protocolos e métricas.'
       });
-      return out;
+      selectedId = newId;
+      saveAndRefresh(`Sub-ramo adicionado dentro de "${entry.node.title}" (nível ${entry.depth + 1}).`);
     }
 
-    function renderQuickBranches() {
-      if (!quickBranchesEl) return;
-      quickBranchesEl.innerHTML = tree.map(sec => {
-        const items = flatten([sec]);
-        const pills = items.map((it, idx) =>
-          `<a class="related-pill" href="${it.node.page}"><span class="area-dot" style="background:${it.node.color || sec.color};"></span>${idx === 0 ? 'Visão geral' : it.node.title}</a>`
-        ).join('');
-        return `<div class="branch-card"><div class="branch-card-head"><h3 class="branch-card-title"><a href="${sec.page}">${sec.title}</a></h3><span class="area-dot" style="background:${sec.color};"></span></div><div class="related-bar">${pills}</div></div>`;
-      }).join('');
-    }
+    function refreshAll() {
+      const flat = flatten(treeData);
+      if (!flat.some(x => x.node.id === selectedId) && flat[0]) {
+        selectedId = flat[0].node.id;
+      }
 
-    function renderAll() {
-      window.renderWaldveldTree(mountEl, tree, {
+      window.renderWaldveldTree(mountEl, treeData, {
         tabsEl,
         countEl,
         resetBtn,
-        selectedId: isLoggedIn ? selectedId : null,
-        onSelectNode: isLoggedIn ? (node) => {
+        selectedId: isLogged ? selectedId : null,
+        onSelectNode: isLogged ? (node) => {
           selectedId = node.id;
-          syncEditorForm();
-          renderAdminTreeList();
-          renderAll();
+          refreshAll();
+          if (adminDock) adminDock.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
         } : null
       });
-      renderQuickBranches();
-    }
 
-    function updateAuthUI() {
-      adminTriggers.forEach(btn => {
-        btn.classList.toggle('is-logged', isLoggedIn);
-        btn.textContent = isLoggedIn ? 'Admin ativo (Configurar)' : 'Área Admin';
+      renderQuickBranches(treeData);
+      adminBtns.forEach(b => b.classList.toggle('is-logged', isLogged));
+
+      if (!adminDock) return;
+      adminDock.classList.toggle('is-open', isLogged);
+      if (!isLogged) return;
+
+      treeListEl.innerHTML = flat.map(item => {
+        const indent = (item.depth - 1) * 14;
+        const prefix = item.depth > 1 ? '└─ ' : '';
+        return `<div class="wd-tree-row ${item.node.id === selectedId ? 'is-selected' : ''}" data-id="${item.node.id}" style="margin-left:${indent}px;">
+          <span style="display:flex;align-items:center;gap:6px;min-width:0;flex:1;">
+            <span class="area-dot" style="background:${item.node.color};"></span>
+            <span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${prefix}${item.node.title}</span>
+          </span>
+          <span style="display:inline-flex;align-items:center;gap:4px;flex-shrink:0;">
+            <span style="font-size:10px;color:#5D5F58;">N${item.depth}</span>
+            <button type="button" class="wd-btn wd-btn--ghost wd-btn--sm" data-quick-add="${item.node.id}" title="Adicionar sub-ramo paralelo em ${item.node.title}" style="padding:2px 7px;font-size:10px;">+ Sub</button>
+          </span>
+        </div>`;
+      }).join('');
+
+      treeListEl.querySelectorAll('.wd-tree-row').forEach(row => {
+        row.addEventListener('click', (e) => {
+          if (e.target.closest('[data-quick-add]')) return;
+          selectedId = row.dataset.id;
+          refreshAll();
+        });
       });
-      if (adminDock) {
-        adminDock.classList.toggle('is-open', isLoggedIn);
-      }
-      if (isLoggedIn) {
-        renderAdminTreeList();
-        syncEditorForm();
-      }
-      renderAll();
+
+      treeListEl.querySelectorAll('[data-quick-add]').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const targetEntry = flat.find(x => x.node.id === btn.dataset.quickAdd);
+          if (targetEntry) addChildToEntry(targetEntry);
+        });
+      });
+
+      const current = flat.find(x => x.node.id === selectedId);
+      if (!current) return;
+
+      selBadgeEl.textContent = `${current.node.title} (${current.depth}º nível)`;
+      openPageLink.href = current.node.page || ('habilidades/' + current.node.id + '.html');
+      titleInput.value = current.node.title || '';
+      shortInput.value = current.node.shortTitle || '';
+      subInput.value = current.node.subtitle || '';
+      iconSelect.value = current.node.icon || 'layers';
+      colorInput.value = current.node.color || '#2563EB';
+      leadInput.value = current.node.lead || '';
+      cardsInput.value = current.node.cardsText || 'Fundamentos e Arquitetura|Estruturação técnica e critérios de decisão.\nOperação e Prática|Execução auditável, métricas e melhoria contínua.';
     }
 
-    adminTriggers.forEach(btn => {
+    adminBtns.forEach(btn => {
       btn.addEventListener('click', () => {
-        if (isLoggedIn) {
+        if (isLogged) {
+          adminDock.classList.add('is-open');
           adminDock.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        } else if (modalBackdrop) {
+        } else {
           loginErr.textContent = '';
-          modalBackdrop.classList.add('is-open');
+          loginModal.classList.add('is-open');
           document.getElementById('adm-user').focus();
         }
       });
     });
 
-    if (document.getElementById('wd-login-close')) {
-      document.getElementById('wd-login-close').addEventListener('click', () => {
-        modalBackdrop.classList.remove('is-open');
-      });
-    }
+    if (loginClose) loginClose.addEventListener('click', () => loginModal.classList.remove('is-open'));
+    if (loginModal) loginModal.addEventListener('click', (e) => {
+      if (e.target === loginModal) loginModal.classList.remove('is-open');
+    });
 
     if (loginForm) {
       loginForm.addEventListener('submit', (e) => {
         e.preventDefault();
         const u = document.getElementById('adm-user').value.trim();
         const p = document.getElementById('adm-pass').value;
-        const cfg = getAuthConfig();
-        if (u === cfg.username && sha256(p) === cfg.passwordHash) {
-          isLoggedIn = true;
+        const creds = getCreds();
+        if (u === creds.user && p === creds.pass) {
+          isLogged = true;
           sessionStorage.setItem(SESSION_KEY, '1');
-          modalBackdrop.classList.remove('is-open');
-          updateAuthUI();
+          loginModal.classList.remove('is-open');
+          refreshAll();
           adminDock.scrollIntoView({ behavior: 'smooth', block: 'start' });
         } else {
-          loginErr.textContent = 'Usuário ou senha incorretos.';
+          loginErr.textContent = 'Usuário ou senha inválidos.';
         }
       });
     }
 
-    const logoutBtn = document.getElementById('adm-logout');
-    if (logoutBtn) {
-      logoutBtn.addEventListener('click', () => {
-        isLoggedIn = false;
-        sessionStorage.removeItem(SESSION_KEY);
-        updateAuthUI();
-      });
+    document.getElementById('adm-logout')?.addEventListener('click', () => {
+      isLogged = false;
+      sessionStorage.removeItem(SESSION_KEY);
+      refreshAll();
+    });
+
+    function updateSelectedNode(mutator) {
+      const flat = flatten(treeData);
+      const current = flat.find(x => x.node.id === selectedId);
+      if (!current) return;
+      mutator(current.node, current);
+      saveAndRefresh('Alteração salva em tempo real.');
     }
 
-    // Painel Admin
-    function renderAdminTreeList() {
-      const listEl = document.getElementById('adm-tree-list');
-      if (!listEl) return;
-      const flat = flatten(tree);
-      listEl.innerHTML = flat.map(({ node, depth }) => `
-        <div class="wd-tree-row ${node.id === selectedId ? 'is-selected' : ''}" data-id="${node.id}">
-          <span style="display:flex;align-items:center;gap:7px;">
-            <span class="wd-legend-dot" style="background:${node.color};"></span>
-            <span>${'— '.repeat(depth - 1)}${node.title}</span>
-          </span>
-          <span style="font-size:11px;color:#6B7280;">${depth}º</span>
-        </div>
-      `).join('');
+    titleInput?.addEventListener('input', () => updateSelectedNode((n) => {
+      const prevSlug = slugify(n.title);
+      n.title = titleInput.value;
+      if (!n.id || n.id === prevSlug) {
+        const nextSlug = slugify(n.title);
+        n.id = nextSlug;
+        n.page = 'habilidades/' + nextSlug + '.html';
+        selectedId = nextSlug;
+      }
+    }));
 
-      listEl.querySelectorAll('.wd-tree-row').forEach(row => {
-        row.addEventListener('click', () => {
-          selectedId = row.dataset.id;
-          syncEditorForm();
-          renderAdminTreeList();
-          renderAll();
+    shortInput?.addEventListener('input', () => updateSelectedNode(n => { n.shortTitle = shortInput.value; }));
+    subInput?.addEventListener('input', () => updateSelectedNode(n => { n.subtitle = subInput.value; }));
+    iconSelect?.addEventListener('change', () => updateSelectedNode(n => { n.icon = iconSelect.value; }));
+    leadInput?.addEventListener('input', () => updateSelectedNode(n => { n.lead = leadInput.value; }));
+    cardsInput?.addEventListener('input', () => updateSelectedNode(n => { n.cardsText = cardsInput.value; }));
+
+    colorInput?.addEventListener('input', () => updateSelectedNode(n => {
+      if (cascadeCheck && cascadeCheck.checked) applyColorCascade(n, colorInput.value);
+      else n.color = colorInput.value;
+    }));
+
+    document.querySelectorAll('.wd-swatch').forEach(sw => {
+      sw.addEventListener('click', () => {
+        const c = sw.dataset.color;
+        colorInput.value = c;
+        updateSelectedNode(n => {
+          if (cascadeCheck && cascadeCheck.checked) applyColorCascade(n, c);
+          else n.color = c;
         });
       });
+    });
+
+    document.getElementById('adm-add-sector')?.addEventListener('click', () => {
+      const newId = 'novo-setor-' + String(Date.now()).slice(-4);
+      treeData.push({
+        id: newId,
+        title: 'Novo Setor',
+        shortTitle: 'Setor',
+        subtitle: 'Área principal',
+        color: '#7C3AED',
+        icon: 'star',
+        page: 'habilidades/' + newId + '.html',
+        children: []
+      });
+      selectedId = newId;
+      saveAndRefresh('Novo setor criado no 1º nível.');
+    });
+
+    document.getElementById('adm-add-child')?.addEventListener('click', () => {
+      const flat = flatten(treeData);
+      const current = flat.find(x => x.node.id === selectedId);
+      if (!current) return;
+      addChildToEntry(current);
+    });
+
+    document.getElementById('adm-del-node')?.addEventListener('click', () => {
+      const flat = flatten(treeData);
+      const current = flat.find(x => x.node.id === selectedId);
+      if (!current) return;
+      if (current.depth === 1 && treeData.length <= 1) {
+        statusEl.textContent = 'Mantenha ao menos um setor principal no mapa.';
+        return;
+      }
+      current.siblings.splice(current.index, 1);
+      selectedId = treeData[0].id;
+      saveAndRefresh('Nó removido do mapa.');
+    });
+
+    document.getElementById('adm-move-up')?.addEventListener('click', () => {
+      const flat = flatten(treeData);
+      const current = flat.find(x => x.node.id === selectedId);
+      if (!current || current.index === 0) return;
+      const arr = current.siblings;
+      [arr[current.index - 1], arr[current.index]] = [arr[current.index], arr[current.index - 1]];
+      saveAndRefresh('Ordem atualizada.');
+    });
+
+    document.getElementById('adm-move-down')?.addEventListener('click', () => {
+      const flat = flatten(treeData);
+      const current = flat.find(x => x.node.id === selectedId);
+      if (!current || current.index >= current.siblings.length - 1) return;
+      const arr = current.siblings;
+      [arr[current.index], arr[current.index + 1]] = [arr[current.index + 1], arr[current.index]];
+      saveAndRefresh('Ordem atualizada.');
+    });
+
+    document.getElementById('adm-reset-default')?.addEventListener('click', () => {
+      localStorage.removeItem(STORAGE_KEY);
+      treeData = loadTree();
+      selectedId = treeData[0].id;
+      saveAndRefresh('Mapa restaurado para a configuração padrão.');
+    });
+
+    document.getElementById('adm-save-creds')?.addEventListener('click', () => {
+      const nu = document.getElementById('adm-new-user').value.trim();
+      const np = document.getElementById('adm-new-pass').value;
+      if (!nu || np.length < 4) {
+        statusEl.textContent = 'Informe usuário e senha com pelo menos 4 caracteres.';
+        return;
+      }
+      localStorage.setItem(CREDS_KEY, JSON.stringify({ user: nu, pass: np }));
+      statusEl.textContent = 'Credenciais do administrador atualizadas neste navegador.';
+    });
+
+    function downloadFile(filename, content) {
+      const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      a.click();
+      URL.revokeObjectURL(url);
     }
 
-    function syncEditorForm() {
-      const found = findNode(tree, selectedId);
-      if (!found) return;
-      const { node, depth } = found;
-      document.getElementById('adm-selected-badge').textContent = `${node.title} (${depth}º nível)`;
-      document.getElementById('adm-title').value = node.title || '';
-      document.getElementById('adm-short').value = node.shortTitle || '';
-      document.getElementById('adm-sub').value = node.subtitle || '';
-      document.getElementById('adm-color').value = node.color || '#2563EB';
-      document.getElementById('adm-icon').value = node.icon || 'layers';
-      document.getElementById('adm-lead').value = node.lead || '';
-      document.getElementById('adm-cards').value = node.cardsText || '';
-      const openLink = document.getElementById('adm-open-page');
-      if (openLink) openLink.href = node.page || '#';
-    }
+    document.getElementById('adm-dl-js')?.addEventListener('click', () => {
+      const code = 'window.WALDVELD_SKILLS_DEFAULT = ' + JSON.stringify(treeData, null, 2) + ';\n';
+      downloadFile('skills.js', code);
+      statusEl.textContent = 'Arquivo skills.js baixado. Substitua data/skills.js na pasta do projeto.';
+    });
 
-    function setStatus(msg) {
-      const st = document.getElementById('adm-status');
-      if (st) st.textContent = msg;
-    }
+    document.getElementById('adm-dl-page')?.addEventListener('click', () => {
+      const flat = flatten(treeData);
+      const current = flat.find(x => x.node.id === selectedId);
+      if (!current) return;
+      const html = buildSkillPageHtml(current.node, current);
+      downloadFile(current.node.id + '.html', html);
+      statusEl.textContent = `Página ${current.node.id}.html baixada. Salve dentro de habilidades/.`;
+    });
 
-    if (adminDock) {
-      // Swatches de cores rapidas
-      document.querySelectorAll('.wd-swatch').forEach(sw => {
-        sw.addEventListener('click', () => {
-          const colorInput = document.getElementById('adm-color');
-          colorInput.value = sw.dataset.color;
-          colorInput.dispatchEvent(new Event('input'));
-        });
-      });
+    document.getElementById('adm-copy-ps')?.addEventListener('click', async () => {
+      const flat = flatten(treeData);
+      const jsPayload = 'window.WALDVELD_SKILLS_DEFAULT = ' + JSON.stringify(treeData, null, 2) + ';\n';
+      const jsB64 = btoa(unescape(encodeURIComponent(jsPayload)));
+      const pagesCmds = flat.map(item => {
+        const html = buildSkillPageHtml(item.node, item);
+        const b64 = btoa(unescape(encodeURIComponent(html)));
+        return `[System.IO.File]::WriteAllText((Join-Path (Get-Location) 'habilidades\\${item.node.id}.html'), [System.Text.Encoding]::UTF8.GetString([Convert]::FromBase64String('${b64}')), $utf8)`;
+      }).join('\n');
 
-      ['adm-title', 'adm-short', 'adm-sub', 'adm-color', 'adm-icon', 'adm-lead', 'adm-cards'].forEach(fid => {
-        const elInput = document.getElementById(fid);
-        if (!elInput) return;
-        elInput.addEventListener('input', () => {
-          const found = findNode(tree, selectedId);
-          if (!found) return;
-          const { node } = found;
-          node.title = document.getElementById('adm-title').value || 'Sem título';
-          node.shortTitle = document.getElementById('adm-short').value || node.title.split(' ')[0];
-          node.subtitle = document.getElementById('adm-sub').value;
-          const newColor = document.getElementById('adm-color').value;
-          if (fid === 'adm-color' && document.getElementById('adm-cascade-color').checked) {
-            applyColorCascade(node, newColor);
-          } else {
-            node.color = newColor;
-          }
-          node.icon = document.getElementById('adm-icon').value;
-          node.lead = document.getElementById('adm-lead').value;
-          node.cardsText = document.getElementById('adm-cards').value;
+      const fullCmd = `$utf8 = New-Object System.Text.UTF8Encoding $false
+New-Item -ItemType Directory -Path 'data','habilidades' -Force | Out-Null
+[System.IO.File]::WriteAllText((Join-Path (Get-Location) 'data\\skills.js'), [System.Text.Encoding]::UTF8.GetString([Convert]::FromBase64String('${jsB64}')), $utf8)
+${pagesCmds}
+Write-Host "[OK] Arvore e todas as paginas HTML sincronizadas no projeto!" -ForegroundColor Green`;
 
-          const newId = slugify(node.title);
-          node.id = newId;
-          node.page = `habilidades/${newId}.html`;
-          selectedId = newId;
+      try {
+        await navigator.clipboard.writeText(fullCmd);
+        statusEl.textContent = 'Comando PowerShell copiado! Cole no terminal do VS Code para gravar data/skills.js e todos os HTMLs.';
+      } catch (e) {
+        statusEl.textContent = 'Não foi possível acessar a área de transferência; use os botões de download ao lado.';
+      }
+    });
 
-          saveTreeData(tree);
-          renderAdminTreeList();
-          renderAll();
-          setStatus('Alteração salva no navegador.');
-        });
-      });
-
-      // Adicionar Novo Setor (Raiz / 1o Nivel)
-      document.getElementById('adm-add-sector').addEventListener('click', () => {
-        const idx = tree.length + 1;
-        const id = 'novo-setor-' + idx;
-        tree.push({
-          id,
-          shortTitle: 'Novo Setor',
-          title: 'Novo Setor ' + idx,
-          subtitle: 'Área · 1º Nível',
-          color: '#7C3AED',
-          icon: 'layers',
-          page: `habilidades/${id}.html`,
-          lead: 'Descrição geral deste novo setor de atuação.',
-          cardsText: 'Frente Principal|Detalhamento técnico desta área.',
-          children: []
-        });
-        selectedId = id;
-        saveTreeData(tree);
-        renderAdminTreeList();
-        syncEditorForm();
-        renderAll();
-        setStatus('Novo setor (raiz) adicionado!');
-      });
-
-      // Adicionar Sub-ramo no no selecionado
-      document.getElementById('adm-add-child').addEventListener('click', () => {
-        const found = findNode(tree, selectedId);
-        if (!found) return;
-        const id = 'habilidade-' + Math.floor(Math.random() * 900 + 100);
-        found.node.children = found.node.children || [];
-        found.node.children.push({
-          id,
-          title: 'Nova Habilidade',
-          subtitle: 'Especialização',
-          color: found.node.color,
-          icon: 'layers',
-          page: `habilidades/${id}.html`,
-          lead: `Competência conectada a ${found.node.title}.`,
-          cardsText: 'Aplicação Prática|Como esta habilidade é aplicada em projetos reais.',
-          children: []
-        });
-        selectedId = id;
-        saveTreeData(tree);
-        renderAdminTreeList();
-        syncEditorForm();
-        renderAll();
-        setStatus('Sub-ramo adicionado com sucesso!');
-      });
-
-      // Reordenar
-      document.getElementById('adm-move-up').addEventListener('click', () => {
-        const found = findNode(tree, selectedId);
-        if (!found || found.index <= 0) return;
-        const tmp = found.list[found.index - 1];
-        found.list[found.index - 1] = found.list[found.index];
-        found.list[found.index] = tmp;
-        saveTreeData(tree);
-        renderAdminTreeList();
-        renderAll();
-      });
-
-      document.getElementById('adm-move-down').addEventListener('click', () => {
-        const found = findNode(tree, selectedId);
-        if (!found || found.index >= found.list.length - 1) return;
-        const tmp = found.list[found.index + 1];
-        found.list[found.index + 1] = found.list[found.index];
-        found.list[found.index] = tmp;
-        saveTreeData(tree);
-        renderAdminTreeList();
-        renderAll();
-      });
-
-      // Remover
-      document.getElementById('adm-del-node').addEventListener('click', () => {
-        const found = findNode(tree, selectedId);
-        if (!found) return;
-        if (tree.length <= 1 && found.depth === 1) {
-          setStatus('A árvore precisa manter pelo menos 1 setor principal.');
-          return;
-        }
-        found.list.splice(found.index, 1);
-        selectedId = tree[0].id;
-        saveTreeData(tree);
-        renderAdminTreeList();
-        syncEditorForm();
-        renderAll();
-        setStatus('Nó removido.');
-      });
-
-      // Exportar data/skills.js
-      document.getElementById('adm-dl-js').addEventListener('click', () => {
-        downloadText('skills.js', 'window.WALDVELD_TREE = ' + JSON.stringify(tree, null, 2) + ';\n');
-        setStatus('Arquivo skills.js baixado! Substitua em data/skills.js.');
-      });
-
-      // Exportar pagina HTML do no selecionado
-      document.getElementById('adm-dl-page').addEventListener('click', () => {
-        const found = findNode(tree, selectedId);
-        if (!found) return;
-        downloadText(`${found.node.id}.html`, buildSkillPageHtml(found.node, found.parent, found.depth));
-        setStatus(`Página ${found.node.id}.html baixada! Salve em habilidades/.`);
-      });
-
-      // Copiar comando PowerShell para atualizar data/skills.js e TODAS as paginas HTML de uma vez
-      document.getElementById('adm-copy-ps').addEventListener('click', () => {
-        const flat = flatten(tree);
-        const jsContent = 'window.WALDVELD_TREE = ' + JSON.stringify(tree, null, 2) + ';';
-        let ps = `$u = New-Object System.Text.UTF8Encoding $false\n`;
-        ps += `New-Item -ItemType Directory -Path 'data','habilidades' -Force | Out-Null\n`;
-        ps += `[IO.File]::WriteAllText('data\\skills.js', @'\n${jsContent}\n'@, $u)\n`;
-        flat.forEach(({ node, parent, depth }) => {
-          const html = buildSkillPageHtml(node, parent, depth);
-          ps += `[IO.File]::WriteAllText('habilidades\\${node.id}.html', @'\n${html}\n'@, $u)\n`;
-        });
-        ps += `Write-Host '[OK] data/skills.js e ${flat.length} paginas HTML sincronizadas!' -ForegroundColor Green`;
-        navigator.clipboard.writeText(ps);
-        setStatus(`Comando PowerShell copiado! Atualiza data/skills.js + ${flat.length} páginas de uma vez.`);
-      });
-
-      // Restaurar padrao do arquivo
-      document.getElementById('adm-reset-default').addEventListener('click', () => {
-        localStorage.removeItem(STORAGE_TREE_KEY);
-        tree = JSON.parse(JSON.stringify(window.WALDVELD_TREE || []));
-        selectedId = tree[0] ? tree[0].id : null;
-        renderAdminTreeList();
-        syncEditorForm();
-        renderAll();
-        setStatus('Árvore restaurada para o padrão salvo em data/skills.js.');
-      });
-
-      // Alterar usuario/senha do Admin
-      document.getElementById('adm-save-creds').addEventListener('click', () => {
-        const nu = document.getElementById('adm-new-user').value.trim();
-        const np = document.getElementById('adm-new-pass').value;
-        if (!nu || np.length < 4) {
-          setStatus('Informe um usuário válido e senha com ao menos 4 caracteres.');
-          return;
-        }
-        const newCfg = { username: nu, passwordHash: sha256(np) };
-        localStorage.setItem(STORAGE_AUTH_KEY, JSON.stringify(newCfg));
-        downloadText('auth-config.js', `window.WALDVELD_AUTH = ${JSON.stringify(newCfg, null, 2)};\n`);
-        setStatus('Nova senha salva e auth-config.js baixado (substitua em data/auth-config.js).');
-      });
-    }
-
-    updateAuthUI();
+    refreshAll();
   });
 })();

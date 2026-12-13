@@ -29,9 +29,11 @@
     return node;
   }
 
+  // Peso angular proporcional ao volume real de sub-ramos (garante que ramos paralelos nunca colidam)
   function countLeaves(node) {
     if (!node.children || node.children.length === 0) return 1;
-    return node.children.reduce((acc, ch) => acc + countLeaves(ch), 0);
+    const sum = node.children.reduce((acc, ch) => acc + countLeaves(ch), 0);
+    return Math.max(node.children.length * 1.15, sum);
   }
 
   function maxDepth(nodes, d = 1) {
@@ -78,22 +80,30 @@
     const tabsEl = options.tabsEl || null;
     const countEl = options.countEl || null;
     const resetBtn = options.resetBtn || null;
+    const viewportEl = containerEl.closest('.wd-viewport') || containerEl.parentElement;
 
     const depthCount = maxDepth(treeData, 1);
-    const R_RING = 88;
+    const R_RING = 104;
     const getRadius = (depth) => {
-      if (depth === 1) return 215;
-      if (depth === 2) return 355;
-      return 355 + (depth - 2) * 130;
+      if (depth === 1) return 230;
+      if (depth === 2) return 385;
+      if (depth === 3) return 540;
+      return 540 + (depth - 3) * 145;
     };
-    const maxRadius = getRadius(depthCount) + 135;
-    const vbW = Math.max(1140, maxRadius * 2 + 120);
-    const vbH = Math.max(840, maxRadius * 2 + 60);
+    const maxRadius = getRadius(depthCount) + 150;
+
+    let bounds = { minX: -140, maxX: 140, minY: -140, maxY: 140 };
+    function expandBounds(x1, y1, x2, y2) {
+      if (x1 < bounds.minX) bounds.minX = x1;
+      if (x2 > bounds.maxX) bounds.maxX = x2;
+      if (y1 < bounds.minY) bounds.minY = y1;
+      if (y2 > bounds.maxY) bounds.maxY = y2;
+    }
 
     containerEl.innerHTML = '';
     const svg = el('svg', {
       class: 'wd-svg',
-      viewBox: `${(-vbW / 2).toFixed(0)} ${(-vbH / 2).toFixed(0)} ${vbW.toFixed(0)} ${vbH.toFixed(0)}`,
+      preserveAspectRatio: 'xMidYMid meet',
       role: 'img',
       'aria-label': 'Mapa vetorial interativo de habilidades'
     }, containerEl);
@@ -110,13 +120,13 @@
     for (let d = 1; d <= depthCount; d++) {
       el('circle', {
         cx: 0, cy: 0, r: getRadius(d),
-        fill: 'none', stroke: '#F3F4F6', 'stroke-width': 1.2, 'stroke-dasharray': '4 5'
+        fill: 'none', stroke: '#E8E5DC', 'stroke-width': 1.25, 'stroke-dasharray': '4 6'
       }, guidesLayer);
     }
 
-    const GAP = treeData.length > 1 ? 0.08 : 0;
+    const GAP = treeData.length > 1 ? 0.09 : 0;
     const totalAvail = Math.PI * 2 - treeData.length * GAP;
-    const weights = treeData.map(s => Math.max(2.2, countLeaves(s)));
+    const weights = treeData.map(s => Math.max(2.4, countLeaves(s)));
     const totalWeight = weights.reduce((a, b) => a + b, 0);
     const spans = weights.map(w => (w / totalWeight) * totalAvail);
 
@@ -125,23 +135,23 @@
 
     const wedgesMap = new Map();
     const tabsMap = new Map();
-    const placedCircles = [{ x: 0, y: 0, r: R_RING + 14 }];
+    const placedCircles = [{ x: 0, y: 0, r: R_RING + 16 }];
     const pendingLabels = [];
 
-    el('circle', { cx: 0, cy: 0, r: 74, fill: '#FFFFFF', stroke: '#E5E7EB', 'stroke-width': 1.5 }, ringLayer);
+    el('circle', { cx: 0, cy: 0, r: 86, fill: '#FFFFFF', stroke: '#E2DFD5', 'stroke-width': 1.6 }, ringLayer);
     const centerKicker = el('text', {
-      x: 0, y: -18, 'text-anchor': 'middle', 'font-size': 10, 'font-weight': 700,
-      'letter-spacing': 1.2, fill: '#6B7280'
+      x: 0, y: -22, 'text-anchor': 'middle', 'font-size': 10.5, 'font-weight': 600,
+      'letter-spacing': 1.6, fill: '#5D5F58'
     }, ringLayer);
     centerKicker.textContent = 'ÁREA · 1º NÍVEL';
 
     const centerTitle = el('text', {
-      x: 0, y: 6, 'text-anchor': 'middle', 'font-size': 15.5, 'font-weight': 700, fill: '#111827'
+      x: 0, y: 5, 'text-anchor': 'middle', 'font-size': 18, 'font-weight': 600, fill: '#0E0F0D'
     }, ringLayer);
     centerTitle.textContent = treeData[0].shortTitle || treeData[0].title;
 
     const centerSub = el('text', {
-      x: 0, y: 26, 'text-anchor': 'middle', 'font-size': 11.5, fill: '#6B7280'
+      x: 0, y: 28, 'text-anchor': 'middle', 'font-size': 12.5, fill: '#5D5F58'
     }, ringLayer);
     centerSub.textContent = treeData[0].title;
 
@@ -167,7 +177,7 @@
       const grad = el('radialGradient', {
         id: gradId, cx: 0, cy: 0, r: maxRadius, gradientUnits: 'userSpaceOnUse'
       }, defs);
-      el('stop', { offset: '20%', 'stop-color': color, 'stop-opacity': '0.10' }, grad);
+      el('stop', { offset: '22%', 'stop-color': color, 'stop-opacity': '0.11' }, grad);
       el('stop', { offset: '100%', 'stop-color': color, 'stop-opacity': '0' }, grad);
 
       const wStart = startA - GAP / 2;
@@ -194,7 +204,7 @@
       const arc = el('path', {
         class: 'wd-arc',
         d: `M ${ax1.toFixed(1)} ${ay1.toFixed(1)} A ${R_RING} ${R_RING} 0 ${arcLarge} 1 ${ax2.toFixed(1)} ${ay2.toFixed(1)}`,
-        fill: 'none', stroke: color, 'stroke-width': 15
+        fill: 'none', stroke: color, 'stroke-width': 17
       }, ringLayer);
 
       arc.addEventListener('mouseenter', () => activateSector(sector.id, 'ÁREA · 1º NÍVEL', sector.shortTitle || sector.title, sector.title));
@@ -210,6 +220,7 @@
         tabsMap.set(sector.id, btn);
       }
 
+      // Renderizacao recursiva estritamente confinada ao setor angular [aStart, aEnd] do no pai
       function renderNode(node, depth, aStart, aEnd, parentPos) {
         totalNodes++;
         const angle = (aStart + aEnd) / 2;
@@ -219,18 +230,19 @@
         const nodeColor = node.color || color;
         const isRoot = depth === 1;
         const hasChildren = node.children && node.children.length > 0;
-        const circleR = isRoot ? 22 : (depth === 2 ? 18 : 15);
+        const circleR = isRoot ? 26 : (depth === 2 ? 21 : (depth === 3 ? 18 : 16));
+        const iconScale = isRoot ? 1.24 : (depth === 2 ? 1.08 : 0.94);
 
-        placedCircles.push({ x: nx, y: ny, r: circleR + 6 });
+        placedCircles.push({ x: nx, y: ny, r: circleR + 7 });
+        expandBounds(nx - circleR - 10, ny - circleR - 10, nx + circleR + 10, ny + circleR + 10);
 
         el('line', {
           x1: parentPos.x.toFixed(1), y1: parentPos.y.toFixed(1),
           x2: nx.toFixed(1), y2: ny.toFixed(1),
-          stroke: nodeColor, 'stroke-width': isRoot ? 2.3 : 1.8,
-          'stroke-opacity': isRoot ? 0.95 : 0.8
+          stroke: nodeColor, 'stroke-width': isRoot ? 2.5 : (depth === 2 ? 2.1 : 1.7),
+          'stroke-opacity': isRoot ? 0.95 : 0.82
         }, linesLayer);
 
-        // Grupo estatico posicionado em (nx, ny) - sem CSS transform para evitar qualquer salto
         const g = el('g', {
           class: 'wd-node' + (node.id === selectedId ? ' is-selected' : ''),
           transform: `translate(${nx.toFixed(1)}, ${ny.toFixed(1)})`,
@@ -241,65 +253,53 @@
 
         el('circle', {
           class: 'wd-node-halo',
-          cx: 0, cy: 0, r: circleR + 6,
-          fill: 'none', stroke: nodeColor, 'stroke-width': 2
+          cx: 0, cy: 0, r: circleR + 7,
+          fill: 'none', stroke: nodeColor, 'stroke-width': 2.1
         }, g);
 
         el('circle', {
           cx: 0, cy: 0, r: circleR,
           fill: isRoot ? nodeColor : '#FFFFFF',
           stroke: isRoot ? '#FFFFFF' : nodeColor,
-          'stroke-width': isRoot ? 2.8 : 2.3
+          'stroke-width': isRoot ? 2.8 : 2.4
         }, g);
 
         const iconFn = ICONS[node.icon] || ICONS.layers;
-        const iconHolder = el('g', null, g);
+        const iconHolder = el('g', { transform: `scale(${iconScale})` }, g);
         iconHolder.innerHTML = iconFn(isRoot ? '#FFFFFF' : nodeColor);
 
-        // Posicao inicial inteligente do rotulo (evitando o leque de filhos)
         const ux = Math.cos(angle);
         const uy = Math.sin(angle);
-        const lines = wrapLines(node.title, isRoot ? 20 : 22);
+        const lines = wrapLines(node.title, isRoot ? 20 : 21);
         let lx = nx, ly = ny, anchor = 'middle';
 
-        if (isRoot && hasChildren) {
-          // Para areas com sub-ramos saindo para fora, posiciona o rotulo fora da trajetoria do leque
-          if (Math.abs(ux) < 0.45) {
-            anchor = 'middle';
-            if (uy < 0) {
-              // Topo: coloca abaixo da bolinha (entre bolinha e anel central)
-              ly = ny + circleR + 18;
-            } else {
-              // Base: coloca acima da bolinha (entre bolinha e anel central)
-              ly = ny - circleR - 12 - (lines.length - 1) * 15;
-            }
+        if (hasChildren) {
+          // Nos intermediarios (com sub-ramos) posicionam o rotulo acima/abaixo do circulo
+          // para nunca cruzar as linhas que irradiam para os filhos
+          anchor = 'middle';
+          if (uy < 0) {
+            ly = isRoot ? (ny + circleR + 19) : (ny - circleR - 12 - (lines.length - 1) * 16);
           } else {
-            // Laterais: coloca acima da bolinha para nao cruzar as linhas horizontais dos filhos
-            anchor = 'middle';
-            lx = nx;
-            ly = ny - circleR - 12 - (lines.length - 1) * 15;
+            ly = isRoot ? (ny - circleR - 12 - (lines.length - 1) * 16) : (ny + circleR + 19);
           }
         } else {
-          // Nos folha ou externos: posiciona radialmente para fora
-          if (Math.abs(ux) < 0.30) {
+          // Folhas externas irradiam o rotulo para fora sem obstrucoes
+          if (Math.abs(ux) < 0.28) {
             anchor = 'middle';
-            if (uy < 0) {
-              ly = ny - circleR - 11 - (lines.length - 1) * 15;
-            } else {
-              ly = ny + circleR + 18;
-            }
+            if (uy < 0) ly = ny - circleR - 12 - (lines.length - 1) * 16;
+            else ly = ny + circleR + 19;
           } else if (ux >= 0) {
             anchor = 'start';
-            lx = nx + circleR + 11;
-            ly = ny + 4 - ((lines.length - 1) * 7.5);
+            lx = nx + circleR + 12;
+            ly = ny + 5 - ((lines.length - 1) * 8);
           } else {
             anchor = 'end';
-            lx = nx - circleR - 11;
-            ly = ny + 4 - ((lines.length - 1) * 7.5);
+            lx = nx - circleR - 12;
+            ly = ny + 5 - ((lines.length - 1) * 8);
           }
         }
 
-        pendingLabels.push({ lx, ly, anchor, lines, isRoot, ny });
+        pendingLabels.push({ lx, ly, anchor, lines, isRoot, depth, ny });
 
         const kickerLabel = depth === 1 ? 'ÁREA · 1º NÍVEL' : `${depth}º NÍVEL · RAMO`;
         const handleHover = () => activateSector(sector.id, kickerLabel, node.shortTitle || node.title, node.subtitle || sector.title);
@@ -323,72 +323,125 @@
           }
         });
 
+        // Subdivide o setor angular [aStart, aEnd] proporcionalmente entre todos os filhos paralelos
         if (hasChildren) {
-          const childWeights = node.children.map(ch => Math.max(1, countLeaves(ch)));
+          const availableSpan = aEnd - aStart;
+          const siblingPad = node.children.length > 1 ? Math.min(0.04, (availableSpan * 0.14) / node.children.length) : 0;
+          const netSpan = availableSpan - siblingPad * (node.children.length - 1);
+          const childWeights = node.children.map(ch => countLeaves(ch));
           const sumW = childWeights.reduce((a, b) => a + b, 0);
-          const spread = Math.max(span * 0.88, node.children.length * 0.40);
-          let subCursor = angle - spread / 2;
+          let subCursor = aStart;
 
           node.children.forEach((child, cIdx) => {
-            const cSpan = (childWeights[cIdx] / sumW) * spread;
+            const cSpan = (childWeights[cIdx] / sumW) * netSpan;
             renderNode(child, depth + 1, subCursor, subCursor + cSpan, { x: nx, y: ny });
-            subCursor += cSpan;
+            subCursor += cSpan + siblingPad;
           });
         }
       }
 
-      const ringAttach = { x: Math.cos(midA) * (R_RING + 7), y: Math.sin(midA) * (R_RING + 7) };
+      const ringAttach = { x: Math.cos(midA) * (R_RING + 8), y: Math.sin(midA) * (R_RING + 8) };
       renderNode(sector, 1, startA, endA, ringAttach);
     });
 
-    // Resolvedor de colisao de rotulos (evita sobreposicao entre textos e circulos)
     const placedBoxes = [];
     pendingLabels.forEach(item => {
+      const fontSize = item.isRoot ? 15 : (item.depth === 2 ? 13.5 : 12.5);
       const maxChars = Math.max(...item.lines.map(l => l.length));
-      const w = maxChars * 7.2 + 8;
-      const h = item.lines.length * 15 + 4;
+      const w = maxChars * (fontSize * 0.56) + 12;
+      const h = item.lines.length * 16 + 6;
 
       function makeBox(yTopBase) {
         let x1 = item.lx;
         if (item.anchor === 'middle') x1 = item.lx - w / 2;
         else if (item.anchor === 'end') x1 = item.lx - w;
-        return { x1, y1: yTopBase - 12, x2: x1 + w, y2: yTopBase - 12 + h };
+        return { x1, y1: yTopBase - 13, x2: x1 + w, y2: yTopBase - 13 + h };
       }
 
       let testY = item.ly;
-      const stepDir = item.ny >= 0 ? 16 : -16;
-      for (let attempt = 0; attempt < 10; attempt++) {
+      const stepDir = item.ny >= 0 ? 17 : -17;
+      for (let attempt = 0; attempt < 12; attempt++) {
         const box = makeBox(testY);
         const hitCircle = placedCircles.some(c => boxHitsCircle(box, c));
         const hitLabel = placedBoxes.some(b => boxesOverlap(box, b));
         if (!hitCircle && !hitLabel) break;
         testY += stepDir;
       }
-      placedBoxes.push(makeBox(testY));
+      const finalBox = makeBox(testY);
+      placedBoxes.push(finalBox);
+      expandBounds(finalBox.x1, finalBox.y1, finalBox.x2, finalBox.y2);
 
       const txt = el('text', {
         class: 'wd-lbl' + (item.isRoot ? ' wd-lbl--area' : ''),
         x: item.lx.toFixed(1),
         y: testY.toFixed(1),
-        'text-anchor': item.anchor
+        'text-anchor': item.anchor,
+        style: `font-size:${fontSize}px;`
       }, labelsLayer);
 
       item.lines.forEach((lineStr, idx) => {
-        const tspan = el('tspan', { x: item.lx.toFixed(1), dy: idx === 0 ? 0 : 15 }, txt);
+        const tspan = el('tspan', { x: item.lx.toFixed(1), dy: idx === 0 ? 0 : 16 }, txt);
         tspan.textContent = lineStr;
       });
     });
+
+    const padX = 40;
+    const padY = 34;
+    const vbX = (bounds.minX - padX).toFixed(1);
+    const vbY = (bounds.minY - padY).toFixed(1);
+    const vbW = ((bounds.maxX - bounds.minX) + padX * 2).toFixed(1);
+    const vbH = ((bounds.maxY - bounds.minY) + padY * 2).toFixed(1);
+    svg.setAttribute('viewBox', `${vbX} ${vbY} ${vbW} ${vbH}`);
 
     if (countEl) {
       countEl.textContent = `${totalNodes} nós · ${depthCount} camadas`;
     }
 
-    // Zoom vetorial (Scroll do mouse + Pinca no toque) e Pan (Arrastar)
+    // Controle intencional da camera (nao bloqueia o scroll natural da pagina)
     const cam = { x: 0, y: 0, k: 1 };
+    let interactiveUnlocked = false;
     let dragMoved = false;
     const pointers = new Map();
     let lastPan = null;
     let lastPinchDist = null;
+    let hintTimer = null;
+
+    let hud = viewportEl ? viewportEl.querySelector('.wd-map-hud') : null;
+    if (viewportEl && !hud) {
+      hud = document.createElement('div');
+      hud.className = 'wd-map-hud';
+      hud.innerHTML = `
+        <span class="wd-scroll-hint" id="wd-scroll-hint">Use Ctrl + Scroll ou "Explorar mapa" para mover</span>
+        <button type="button" class="wd-hud-btn" id="wd-toggle-explore" aria-pressed="false">Explorar mapa</button>
+        <button type="button" class="wd-hud-btn wd-hud-btn--icon" id="wd-zoom-in" aria-label="Ampliar mapa">+</button>
+        <button type="button" class="wd-hud-btn wd-hud-btn--icon" id="wd-zoom-out" aria-label="Reduzir mapa">&minus;</button>
+      `;
+      viewportEl.appendChild(hud);
+    }
+
+    const hintEl = viewportEl ? viewportEl.querySelector('#wd-scroll-hint') : null;
+    const exploreBtn = viewportEl ? viewportEl.querySelector('#wd-toggle-explore') : null;
+    const zoomInBtn = viewportEl ? viewportEl.querySelector('#wd-zoom-in') : null;
+    const zoomOutBtn = viewportEl ? viewportEl.querySelector('#wd-zoom-out') : null;
+
+    function showScrollHint() {
+      if (!hintEl) return;
+      hintEl.classList.add('is-visible');
+      clearTimeout(hintTimer);
+      hintTimer = setTimeout(() => hintEl.classList.remove('is-visible'), 2200);
+    }
+
+    function setInteractiveMode(active) {
+      interactiveUnlocked = active;
+      if (viewportEl) viewportEl.classList.toggle('is-unlocked', active);
+      if (exploreBtn) {
+        exploreBtn.setAttribute('aria-pressed', active ? 'true' : 'false');
+        exploreBtn.classList.toggle('is-active', active);
+        exploreBtn.textContent = active ? 'Travar movimento' : 'Explorar mapa';
+      }
+    }
+
+    setInteractiveMode(false);
 
     function updateResetVisibility() {
       if (!resetBtn) return;
@@ -410,7 +463,7 @@
     }
 
     function zoomAt(svgPt, factor) {
-      const nextK = Math.min(4.8, Math.max(0.55, cam.k * factor));
+      const nextK = Math.min(4.8, Math.max(0.65, cam.k * factor));
       const realFactor = nextK / cam.k;
       cam.x = svgPt.x - (svgPt.x - cam.x) * realFactor;
       cam.y = svgPt.y - (svgPt.y - cam.y) * realFactor;
@@ -418,19 +471,26 @@
       applyCamera();
     }
 
+    if (exploreBtn) exploreBtn.onclick = () => setInteractiveMode(!interactiveUnlocked);
+    if (zoomInBtn) zoomInBtn.onclick = () => { setInteractiveMode(true); zoomAt({ x: 0, y: 0 }, 1.22); };
+    if (zoomOutBtn) zoomOutBtn.onclick = () => { zoomAt({ x: 0, y: 0 }, 1 / 1.22); };
+
     svg.addEventListener('wheel', (e) => {
-      e.preventDefault();
-      const pt = toSvgPoint(e.clientX, e.clientY);
-      const factor = e.deltaY < 0 ? 1.12 : 1 / 1.12;
-      zoomAt(pt, factor);
+      if (e.ctrlKey || e.metaKey || interactiveUnlocked) {
+        e.preventDefault();
+        const pt = toSvgPoint(e.clientX, e.clientY);
+        const factor = e.deltaY < 0 ? 1.12 : 1 / 1.12;
+        zoomAt(pt, factor);
+      } else {
+        showScrollHint();
+      }
     }, { passive: false });
 
     svg.addEventListener('pointerdown', (e) => {
       pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
       dragMoved = false;
-      if (pointers.size === 1) {
-        lastPan = { x: e.clientX, y: e.clientY };
-      } else if (pointers.size === 2) {
+      if (pointers.size === 1) lastPan = { x: e.clientX, y: e.clientY };
+      else if (pointers.size === 2) {
         const pts = Array.from(pointers.values());
         lastPinchDist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
       }
@@ -441,9 +501,11 @@
       pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
 
       if (pointers.size === 1 && lastPan) {
+        if (!interactiveUnlocked) return;
         const dx = e.clientX - lastPan.x;
         const dy = e.clientY - lastPan.y;
-        if (Math.hypot(dx, dy) > 4) dragMoved = true;
+        if (!dragMoved && Math.hypot(dx, dy) < 12) return;
+        dragMoved = true;
         const p0 = toSvgPoint(lastPan.x, lastPan.y);
         const p1 = toSvgPoint(e.clientX, e.clientY);
         cam.x += (p1.x - p0.x);
@@ -469,22 +531,17 @@
       if (pointers.size === 1) {
         const rem = Array.from(pointers.values())[0];
         lastPan = { x: rem.x, y: rem.y };
-      } else {
-        lastPan = null;
-      }
+      } else lastPan = null;
     }
 
     svg.addEventListener('pointerup', endPointer);
     svg.addEventListener('pointercancel', endPointer);
-    svg.addEventListener('dblclick', () => {
-      cam.x = 0; cam.y = 0; cam.k = 1;
-      applyCamera();
-    });
 
     if (resetBtn) {
       resetBtn.addEventListener('click', () => {
         cam.x = 0; cam.y = 0; cam.k = 1;
         applyCamera();
+        setInteractiveMode(false);
       });
     }
   };

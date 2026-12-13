@@ -6,32 +6,72 @@
   <title>Waldveld — Matheus H.P. Alves</title>
   <link rel="stylesheet" href="css/style.css">
 </head>
-<body id="topo" style="background:#FFFFFF;">
+<body id="topo">
   <header class="site-header">
     <div class="header-inner">
-      <a class="brand" href="#topo">
-        <svg width="32" height="32" viewBox="0 0 32 32" style="width:32px;height:32px;display:block;" aria-hidden="true"><circle cx="16" cy="16" r="14.5" fill="none" stroke="#FFFFFF" stroke-width="1.5" /><path d="M8.5 11.2 L12.2 21.2 L16 13.4 L19.8 21.2 L23.5 11.2" fill="none" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" /></svg>
-        <span>waldveld</span>
+      <a class="brand" href="#topo" aria-label="Waldveld, página inicial">
+        <span data-wd-logo data-prefix="" data-size="64">
+          <svg class="seal-svg" width="64" height="64" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" stroke="#DFA462" stroke-width="1.6" fill="none"/><path d="M19 23 L25.5 41 L32 26 L38.5 41 L45 23" stroke="#DFA462" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/><line x1="20" y1="31" x2="44" y2="31" stroke="#DFA462" stroke-width="1.3"/><line x1="21.5" y1="34" x2="42.5" y2="34" stroke="#DFA462" stroke-width="1.3"/></svg>
+        </span>
+        <span style="font-family:'Cormorant Garamond', serif; font-weight:400; font-size:20px; letter-spacing:0.28em; color:var(--text-light);">WALDVELD</span>
       </a>
-      <nav class="site-nav">
+      <nav class="site-nav" aria-label="Navegação principal">
         <a class="nav-link" href="#sobre">Sobre</a>
         <a class="nav-link" href="#habilidades">Mapa de habilidades</a>
+        <a class="nav-link" href="#artigos">Artigos</a>
         <a class="nav-link" href="#indice-areas">Páginas por tema</a>
       </nav>
-      <a class="nav-cta header-cta-desktop" href="#contato">Falar comigo</a>
+      <a class="nav-cta" href="#contato">Falar comigo</a>
     </div>
   </header>
 
+  <!-- Carrossel Hero logo abaixo do Header -->
+  <section class="wd-hero-carousel" id="wd-hero-carousel" aria-label="Carrossel de imagens">
+    <div class="wd-carousel-track" id="wd-carousel-track">
+      <div class="wd-carousel-slide"><img src="img/carrossel/slide-1.png" alt="Destaque 1 — Waldveld"></div>
+      <div class="wd-carousel-slide"><img src="img/carrossel/slide-2.png" alt="Destaque 2 — Waldveld"></div>
+      <div class="wd-carousel-slide"><img src="img/carrossel/slide-3.png" alt="Destaque 3 — Waldveld"></div>
+      <div class="wd-carousel-slide"><img src="img/carrossel/slide-4.png" alt="Destaque 3 — Waldveld"></div>
+    </div>
+    <div class="wd-carousel-counter" id="wd-carousel-counter">01 / 04</div>
+    <div class="wd-carousel-controls">
+      <button type="button" class="wd-carousel-arrow" id="wd-carousel-prev" aria-label="Imagem anterior">&#8249;</button>
+      <button type="button" class="wd-carousel-arrow" id="wd-carousel-next" aria-label="Próxima imagem">&#8250;</button>
+      <div class="wd-carousel-dots" id="wd-carousel-dots"></div>
+    </div>
+  </section>
+
+  <!-- Faixa Ticker Institucional -->
+  <div class="hero-ticker">
+    <div class="container">
+      <div class="ticker-row" aria-label="Pilares de atuação">
+        <span>Engenharia da Computação</span>
+        <span class="dot">&middot;</span>
+        <span>Engenharia de Dados</span>
+        <span class="dot">&middot;</span>
+        <span>Saúde</span>
+        <span class="dot">&middot;</span>
+        <span>Telecomunicações</span>
+        <span class="dot">&middot;</span>
+        <span>Arquitetura &amp; Evidência</span>
+      </div>
+    </div>
+  </div>
+
   <main>
-    <section id="sobre" class="section" style="background:#FFFFFF;">
+    <!-- Faixa Sobre (Warm Paper #F4F1E9) -->
+    <section id="sobre" class="band-paper">
       <div class="container">
         <div class="about-grid">
           <figure class="about-figure">
             <div class="about-photo-frame">
-              <div class="about-photo-placeholder" aria-hidden="true"><strong>Adicione sua foto</strong><span>Defina <code>src="img/foto-perfil.jpg"</code></span></div>
+              <div class="about-photo-placeholder" aria-hidden="true">
+                <strong>Adicione sua foto</strong>
+                <span>Salve <code>img/foto-perfil.png</code></span>
+              </div>
               <img class="about-photo-img" src="" alt="Retrato de Matheus H.P. Alves">
             </div>
-            <figcaption class="about-caption">Matheus H.P. Alves — Engenharia, Dados, Saúde e Telecom</figcaption>
+            <figcaption class="about-caption">Matheus H.P. Alves &mdash; Engenharia, Dados, Saúde e Telecom</figcaption>
           </figure>
           <div class="about-copy">
             <span class="kicker">Sobre</span>
@@ -43,6 +83,7 @@
       </div>
     </section>
 
+    <!-- Faixa Mapa Radial (Soft Ivory Paper #FBFAF6 - 100% organico) -->
     <section id="habilidades" class="wd-organic-section">
       <div class="container">
         <span class="kicker">Habilidades</span>
@@ -65,23 +106,23 @@
 
           <div class="wd-bottombar">
             <div class="wd-legend">
-              <span class="wd-legend-item"><span class="wd-legend-dot" style="background:#2563EB;"></span>1º Nível · Área</span>
-              <span class="wd-legend-item"><span class="wd-legend-dot" style="background:#FFFFFF;border:2px solid #0E9F6E;"></span>2º Nível · Competência</span>
-              <span class="wd-legend-item"><span class="wd-legend-dot" style="background:#FFFFFF;border:2px solid #D97706;"></span>3º+ Nível · Especialização</span>
+              <span class="wd-legend-item"><span class="wd-legend-dot" style="background:#2563EB;"></span>1º Nível &middot; Área</span>
+              <span class="wd-legend-item"><span class="wd-legend-dot" style="background:#FBFAF6;border:2px solid #0E9F6E;"></span>2º Nível &middot; Competência</span>
+              <span class="wd-legend-item"><span class="wd-legend-dot" style="background:#FBFAF6;border:2px solid #D97706;"></span>3º+ Nível &middot; Especialização</span>
             </div>
             <span id="wd-node-count"></span>
           </div>
         </div>
 
-        <!-- Painel Configurador do Administrador (visivel apenas apos login) -->
+        <!-- Painel Configurador do Administrador -->
         <div class="wd-admin-dock" id="wd-admin-dock">
           <div class="wd-admin-head">
             <div>
               <span class="kicker" style="margin-bottom:2px;">Modo Administrador</span>
-              <h3 style="font-size:18px;font-weight:700;color:#111827;">Configurador da Árvore de Habilidades</h3>
+              <h3 style="font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:400;text-transform:uppercase;color:#0E0F0D;">Configurador da Árvore de Habilidades</h3>
             </div>
             <div style="display:flex;flex-wrap:wrap;gap:8px;">
-              <button type="button" class="wd-btn" id="adm-add-sector">+ Novo Setor (Raiz)</button>
+              <a href="admin-artigos.html" class="btn-amber" style="padding:8px 16px;font-size:11px;">Escrever Artigos &rarr;</a>`n              <button type="button" class="wd-btn" id="adm-add-sector">+ Novo Setor (Raiz)</button>
               <button type="button" class="wd-btn wd-btn--ghost" id="adm-add-child">+ Sub-ramo no selecionado</button>
               <button type="button" class="wd-btn wd-btn--ghost" id="adm-logout">Sair do Admin</button>
             </div>
@@ -90,7 +131,7 @@
           <div class="wd-admin-grid">
             <div>
               <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-                <strong style="font-size:12px;color:#374151;">Estrutura de Setores e Ramos</strong>
+                <strong style="font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:#5D5F58;">Setores e Ramos</strong>
                 <div style="display:flex;gap:4px;">
                   <button type="button" class="wd-btn wd-btn--ghost wd-btn--sm" id="adm-move-up" title="Mover acima">&uarr;</button>
                   <button type="button" class="wd-btn wd-btn--ghost wd-btn--sm" id="adm-move-down" title="Mover abaixo">&darr;</button>
@@ -101,17 +142,17 @@
 
             <div>
               <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;">
-                <span style="font-size:12px;font-weight:700;color:#111827;">Editando: <span id="adm-selected-badge"></span></span>
-                <a id="adm-open-page" href="#" target="_blank" style="font-size:12px;font-weight:600;color:#2563EB;">Abrir página desta habilidade &rarr;</a>
+                <span style="font-size:12px;font-weight:500;color:#0E0F0D;">Editando: <span id="adm-selected-badge"></span></span>
+                <a id="adm-open-page" href="#" target="_blank" style="font-size:12px;font-weight:500;color:#8A5620;">Abrir página desta habilidade &rarr;</a>
               </div>
 
               <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
                 <label class="wd-field">Título completo<input type="text" id="adm-title"></label>
-                <label class="wd-field">Nome curto (no anel / aba)<input type="text" id="adm-short"></label>
+                <label class="wd-field">Nome curto (anel / aba)<input type="text" id="adm-short"></label>
               </div>
 
               <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
-                <label class="wd-field">Subtítulo (centro do anel)<input type="text" id="adm-sub"></label>
+                <label class="wd-field">Subtítulo (centro)<input type="text" id="adm-sub"></label>
                 <label class="wd-field">Ícone vetorial
                   <select id="adm-icon">
                     <option value="cpu">Processador (cpu)</option>
@@ -140,13 +181,13 @@
                     <button type="button" class="wd-swatch" data-color="#2563EB" style="background:#2563EB;" title="Azul"></button>
                     <button type="button" class="wd-swatch" data-color="#DC2626" style="background:#DC2626;" title="Vermelho"></button>
                     <button type="button" class="wd-swatch" data-color="#0E9F6E" style="background:#0E9F6E;" title="Verde"></button>
-                    <button type="button" class="wd-swatch" data-color="#EAB308" style="background:#EAB308;" title="Amarelo"></button>
+                    <button type="button" class="wd-swatch" data-color="#DFA462" style="background:#DFA462;" title="Âmbar"></button>
                     <button type="button" class="wd-swatch" data-color="#0891B2" style="background:#0891B2;" title="Ciano"></button>
                     <button type="button" class="wd-swatch" data-color="#7C3AED" style="background:#7C3AED;" title="Roxo"></button>
-                    <button type="button" class="wd-swatch" data-color="#EA580C" style="background:#EA580C;" title="Laranja"></button>
+                    <button type="button" class="wd-swatch" data-color="#143726" style="background:#143726;" title="Floresta"></button>
                     <button type="button" class="wd-swatch" data-color="#374151" style="background:#374151;" title="Grafite"></button>
                   </div>
-                  <label style="display:inline-flex;align-items:center;gap:5px;font-weight:500;cursor:pointer;">
+                  <label style="display:inline-flex;align-items:center;gap:5px;text-transform:none;letter-spacing:0;font-weight:400;cursor:pointer;">
                     <input type="checkbox" id="adm-cascade-color" checked> Aplicar aos sub-ramos
                   </label>
                 </div>
@@ -162,10 +203,10 @@
                 <button type="button" class="wd-btn wd-btn--ghost" id="adm-reset-default">Restaurar padrão</button>
                 <button type="button" class="wd-btn wd-btn--danger" id="adm-del-node">Remover nó</button>
               </div>
-              <p id="adm-status" style="font-size:12px;font-weight:600;color:#0E9F6E;margin-top:8px;"></p>
+              <p id="adm-status" style="font-size:12px;font-weight:500;color:#143726;margin-top:8px;"></p>
 
-              <details style="margin-top:14px;border-top:1px solid #E5E7EB;padding-top:12px;">
-                <summary style="font-size:12px;font-weight:600;color:#374151;cursor:pointer;">Segurança · Alterar usuário e senha do Administrador</summary>
+              <details style="margin-top:14px;border-top:1px solid rgba(14,15,13,0.12);padding-top:12px;">
+                <summary style="font-size:11px;letter-spacing:0.12em;text-transform:uppercase;font-weight:500;color:#5D5F58;cursor:pointer;">Segurança &middot; Alterar usuário e senha do Administrador</summary>
                 <div style="display:grid;grid-template-columns:1fr 1fr auto;gap:8px;align-items:end;margin-top:10px;">
                   <label class="wd-field" style="margin:0;">Novo usuário<input type="text" id="adm-new-user" value="matheus"></label>
                   <label class="wd-field" style="margin:0;">Nova senha<input type="password" id="adm-new-pass" placeholder="Mín. 4 caracteres"></label>
@@ -178,21 +219,37 @@
       </div>
     </section>
 
-    <section id="indice-areas" class="section" style="background:#FFFFFF;">
+        <!-- Faixa Artigos & Ensaios -->
+    <section id="artigos" class="articles-band">
+      <div class="container">
+        <span class="kicker">Publicações</span>
+        <h2 class="section-title">Artigos e ensaios</h2>
+        <p class="section-lead">Notas técnicas sobre arquitetura de dados, infraestrutura Linux, saúde digital e redes.</p>
+        <div class="articles-grid" id="wd-articles-grid"></div>
+      </div>
+    </section>
+    <!-- Faixa Navegacao Direta (Black-First #131412 + Cards #1A1B18) -->
+    <section id="indice-areas" class="band-ink on-dark">
       <div class="container">
         <span class="kicker">Navegação direta</span>
         <h2 class="section-title">Páginas individuais por tema</h2>
+        <p class="section-lead">Acesse diretamente cada frente técnica e suas especializações conectadas.</p>
         <div class="quick-branches" id="quick-branches"></div>
       </div>
     </section>
 
-    <section id="contato" class="section" style="background:#FFFFFF;">
+    <!-- Faixa Contato (Botanical Forest #143726) -->
+    <section id="contato" class="band-forest-wrap on-dark">
       <div class="container">
         <div class="contact-card">
           <div class="contact-info">
             <span class="kicker">Contato</span>
             <h2 class="section-title">Falar comigo</h2>
-            <p class="contact-direct"><span>Envio direto: <a href="mailto:matheushpa25@gmail.com">matheushpa25@gmail.com</a></span><button type="button" class="btn-copy" id="copy-email-btn" data-email="matheushpa25@gmail.com">Copiar e-mail</button></p>
+            <p style="color:var(--stone-on-dark);font-size:16px;margin-top:10px;">Para projetos em engenharia de dados, infraestrutura Linux, saúde digital ou redes abertas.</p>
+            <p class="contact-direct">
+              <span>Envio direto: <a href="mailto:matheushpa25@gmail.com">matheushpa25@gmail.com</a></span>
+              <button type="button" class="btn-copy" id="copy-email-btn" data-email="matheushpa25@gmail.com">Copiar e-mail</button>
+            </p>
           </div>
           <form class="contact-form" id="contact-form" action="https://formspree.io/f/SEU_ENDPOINT_FORMSPREE" method="POST" novalidate>
             <div class="field"><label for="contato-nome">Nome</label><input id="contato-nome" name="nome" type="text" required placeholder="Seu nome"><span class="field-error" id="err-nome"></span></div>
@@ -205,7 +262,7 @@
     </section>
   </main>
 
-  <!-- Modal de Login do Administrador -->
+  <!-- Modal Login Admin -->
   <div class="wd-modal-backdrop" id="wd-login-modal" role="dialog" aria-modal="true" aria-labelledby="wd-login-title">
     <div class="wd-modal">
       <h3 id="wd-login-title">Acesso do Administrador</h3>
@@ -213,20 +270,71 @@
       <form id="wd-login-form">
         <label class="wd-field">Usuário<input type="text" id="adm-user" autocomplete="username" required placeholder="matheus"></label>
         <label class="wd-field">Senha<input type="password" id="adm-pass" autocomplete="current-password" required placeholder="••••••••"></label>
-        <p id="wd-login-error" style="color:#B91C1C;font-size:12px;font-weight:600;margin-bottom:10px;"></p>
+        <p id="wd-login-error" style="color:#DFA462;font-size:12px;font-weight:500;margin-bottom:10px;"></p>
         <div style="display:flex;justify-content:flex-end;gap:8px;">
           <button type="button" class="wd-btn wd-btn--ghost" id="wd-login-close">Cancelar</button>
-          <button type="submit" class="wd-btn">Entrar</button>
+          <button type="submit" class="btn-amber">Entrar</button>
         </div>
       </form>
     </div>
   </div>
 
+  <!-- Rodape Obsidian com Selo Marca-D'Agua -->
   <footer class="site-footer">
+    <div class="footer-watermark" style="position:absolute; left:50%; top:50%; transform:translate(-50%, -50%); opacity:0.12; pointer-events:none; width:340px; height:340px;">
+      <svg class="seal-svg" width="46" height="46" viewBox="0 0 100 100" aria-label="Waldveld logo oficial" style="flex-shrink:0;">
+  <!-- Círculos concêntricos de borda com acabamento dourado/âmbar -->
+  <circle cx="50" cy="50" r="46.5" stroke="var(--amber)" stroke-width="1.8" fill="none"/>
+  <circle cx="50" cy="50" r="43.5" stroke="var(--amber)" stroke-width="0.75" stroke-dasharray="1.5 2" fill="none"/>
+  
+  <!-- Estrela de 5 pontas no topo -->
+  <polygon points="50,14 52.2,19.5 58,19.5 53.3,23 55,28.5 50,25.3 45,28.5 46.7,23 42,19.5 47.8,19.5" fill="var(--amber)"/>
+  
+  <!-- Asas/Crestas Heráldicas Laterais -->
+  <!-- Esquerda -->
+  <path d="M37,23.5 C25,24.5 21,39 25,50 C23,43.5 22,35 30,29 C34,26 37,24.2 37,23.5 Z" fill="var(--amber)"/>
+  <path d="M19,34.5 C17,46 25,58 39,64 C31,60 19,49 19,34.5 Z" fill="var(--amber)"/>
+  <path d="M36.5,29.5 L31.5,31.5 L34.5,34.5 Z" fill="var(--amber)"/>
+  <!-- Direita -->
+  <path d="M63,23.5 C75,24.5 79,39 75,50 C77,43.5 78,35 70,29 C66,26 63,24.2 63,23.5 Z" fill="var(--amber)"/>
+  <path d="M81,34.5 C83,46 75,58 61,64 C69,60 81,49 81,34.5 Z" fill="var(--amber)"/>
+  <path d="M63.5,29.5 L68.5,31.5 L65.5,34.5 Z" fill="var(--amber)"/>
+  
+  <!-- "W" central estilizado com barra dupla transversal (₩) -->
+  <path d="M36.5,41 L43.2,56.5 L50,45.5 L56.8,56.5 L63.5,41" stroke="var(--amber)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <line x1="34" y1="45" x2="66" y2="45" stroke="var(--amber)" stroke-width="2" stroke-linecap="round"/>
+  <line x1="36" y1="49" x2="64" y2="49" stroke="var(--amber)" stroke-width="2" stroke-linecap="round"/>
+  
+  <!-- Arcos curvados inferiores de base -->
+  <path d="M26,67.5 C34.5,74 44.5,65.5 50,59.5 C55.5,65.5 65.5,74 74,67.5" stroke="var(--amber)" stroke-width="2.3" stroke-linecap="round" fill="none"/>
+  <path d="M25.5,74.5 C34,81 44.5,72 50,65.5 C55.5,72 66,81 74.5,74.5" stroke="var(--amber)" stroke-width="1.2" stroke-linecap="round" fill="none"/>
+  
+  <!-- Ícone Saúde (Cruz Médica ⊕ no canto inferior esquerdo) -->
+  <circle cx="21" cy="67.5" r="3.8" stroke="var(--amber)" stroke-width="1" fill="none"/>
+  <line x1="19" y1="67.5" x2="23" y2="67.5" stroke="var(--amber)" stroke-width="1"/>
+  <line x1="21" y1="65.5" x2="21" y2="69.5" stroke="var(--amber)" stroke-width="1"/>
+  
+  <!-- Ícone Segurança (Diamante com Fechadura no centro inferior) -->
+  <polygon points="50,65 55,71.5 50,78 45,71.5" stroke="var(--amber)" stroke-width="1.3" fill="none"/>
+  <circle cx="50" cy="70" r="1.3" fill="var(--amber)"/>
+  <polygon points="49.2,71 50.8,71 50.5,75 49.5,75" fill="var(--amber)"/>
+  
+  <!-- Ícone Telecomunicações (Antena Parabólica no canto inferior direito) -->
+  <path d="M76,66 C77.5,64.5 80,66 81,68" stroke="var(--amber)" stroke-width="1.3" stroke-linecap="round" fill="none"/>
+  <line x1="77.5" y1="65.5" x2="79.5" y2="67.5" stroke="var(--amber)" stroke-width="1.3"/>
+  <line x1="74.5" y1="67.5" x2="76" y2="69.5" stroke="var(--amber)" stroke-width="1.5" stroke-linecap="round"/>
+  
+  <!-- Nome Waldveld curvado no rodapé interno -->
+  <path id="logoTextPath" d="M19,83 A33,33 0 0,0 81,83" fill="none" stroke="none"/>
+  <text font-family="'Jost', sans-serif" font-size="6.3" font-weight="600" fill="var(--amber)" letter-spacing="0.32em">
+    <textPath href="#logoTextPath" startOffset="50%" text-anchor="middle">waldveld</textPath>
+  </text>
+</svg>
+    </div>
     <div class="container">
       <div class="footer-bottom">
-        <span>&copy; 2026 Matheus H.P. Alves · Waldveld</span>
-        <span><button type="button" data-open-admin style="background:none;border:none;color:inherit;font:inherit;cursor:pointer;text-decoration:underline;">Área Admin</button></span>
+        <span>&copy; 2026 Matheus H.P. Alves &middot; Waldveld</span>
+        <span><button type="button" data-open-admin style="background:none;border:none;color:#DFA462;font:inherit;cursor:pointer;letter-spacing:0.14em;text-transform:uppercase;">Área Admin</button></span>
       </div>
     </div>
   </footer>
@@ -235,6 +343,28 @@
   <script src="data/skills.js"></script>
   <script src="js/radial-tree.js"></script>
   <script src="js/admin.js"></script>
+  <script src="js/carousel.js"></script>
+    <script src="data/articles.js"></script>
+  <script src="js/logo.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const grid = document.getElementById('wd-articles-grid');
+      if (!grid) return;
+      let list = Array.isArray(window.WALDVELD_ARTICLES) ? window.WALDVELD_ARTICLES : [];
+      try {
+        const local = JSON.parse(localStorage.getItem('waldveld_articles_v1') || 'null');
+        if (Array.isArray(local) && local.length) list = local;
+      } catch (e) {}
+      grid.innerHTML = list.map(a => `
+        <article class="article-card">
+          <span class="article-card-meta">${a.category || 'Artigo'} &middot; ${a.readTime || ''}</span>
+          <h3><a href="artigos/${a.id}.html">${a.title}</a></h3>
+          <p>${a.subtitle || ''}</p>
+          <a class="article-card-link" href="artigos/${a.id}.html">Ler artigo completo &rarr;</a>
+        </article>
+      `).join('');
+    });
+  </script>
   <script src="js/main.js" defer></script>
 </body>
 </html>
