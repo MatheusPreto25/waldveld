@@ -1283,8 +1283,8 @@ img, svg { display: block; max-width: 100%; }
   }
 }
 
+
 /* DARK MODE DA ARVORE DE HABILIDADES */
-/* Garante leitura nitida do nome e textos na secao Sobre */
 #sobre .wd-sobre-content h1,
 #sobre .wd-sobre-content h2,
 #sobre .section-title {
@@ -1295,7 +1295,6 @@ img, svg { display: block; max-width: 100%; }
   color: #2A2C28 !important;
 }
 
-/* Botao de alternancia do tema da arvore */
 .wd-theme-btn {
   display: inline-flex;
   align-items: center;
@@ -1325,9 +1324,9 @@ img, svg { display: block; max-width: 100%; }
   border-color: #070808;
 }
 
-/* Somente o quadro da arvore fica preto (#070808) com elementos brancos (#FFFFFF) */
 .wd-viewport.is-dark-tree {
   background: #070808 !important;
+  background-color: #070808 !important;
   border-top: 1px solid rgba(255, 255, 255, 0.14) !important;
   border-bottom: 1px solid rgba(255, 255, 255, 0.14) !important;
 }
