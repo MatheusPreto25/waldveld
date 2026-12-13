@@ -1062,12 +1062,29 @@ img, svg { display: block; max-width: 100%; }
 
 
 
+
 /* LAYOUT BRONZEADO MINIMALISTA E NITIDEZ DO CARROSSEL */
 .wd-hero-carousel {
   background: #0B0B0B;
 }
 
-/* Imagens claras e nitidas sem filtro escuro pesado */
+.wd-hero-carousel .wd-slide-item {
+  transition: opacity 350ms ease !important;
+}
+
+.wd-hero-carousel .wd-slide-item.is-active {
+  opacity: 1 !important;
+  visibility: visible !important;
+  z-index: 2 !important;
+}
+
+.wd-hero-carousel .wd-slide-item:not(.is-active) {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+  z-index: 1 !important;
+}
+
 .wd-hero-carousel img {
   opacity: 1 !important;
   filter: contrast(1.06) saturate(1.04) brightness(1.04) !important;
@@ -1076,8 +1093,8 @@ img, svg { display: block; max-width: 100%; }
 
 .wd-hero-carousel::before,
 .wd-hero-carousel::after,
-.wd-hero-carousel [class*="slide"]::before,
-.wd-hero-carousel [class*="slide"]::after,
+.wd-hero-carousel .wd-slide-item::before,
+.wd-hero-carousel .wd-slide-item::after,
 .wd-hero-carousel [class*="overlay"],
 .wd-hero-carousel [class*="mask"],
 .wd-hero-carousel [class*="shade"],
@@ -1093,12 +1110,6 @@ img, svg { display: block; max-width: 100%; }
   opacity: 1 !important;
 }
 
-/* Transicao rapida de 400ms entre slides */
-.wd-hero-carousel [class*="slide"] {
-  transition: opacity 400ms ease, transform 400ms ease !important;
-}
-
-/* Remove completamente qualquer botao de seta (< ou >) */
 .wd-hero-carousel .wd-hero-arrow,
 .wd-hero-carousel [class*="arrow"],
 .wd-hero-carousel [class*="prev"],
@@ -1108,7 +1119,6 @@ img, svg { display: block; max-width: 100%; }
   pointer-events: none !important;
 }
 
-/* Barra centralizada discreta na parte inferior */
 .wd-hero-carousel .wd-hero-controls {
   position: absolute !important;
   left: 50% !important;
@@ -1124,8 +1134,8 @@ img, svg { display: block; max-width: 100%; }
   background: transparent !important;
   border: none !important;
   box-shadow: none !important;
-  opacity: 0.55;
-  transition: opacity 220ms ease;
+  opacity: 0.52;
+  transition: opacity 200ms ease;
 }
 
 .wd-hero-carousel .wd-hero-controls:hover {
@@ -1141,7 +1151,6 @@ img, svg { display: block; max-width: 100%; }
   padding: 0 !important;
 }
 
-/* Tracos horizontais pequenos e pouco evidentes em bronze/ambar (#DFA462) */
 .wd-hero-carousel .wd-hero-dot {
   width: 24px !important;
   height: 2px !important;
@@ -1151,7 +1160,7 @@ img, svg { display: block; max-width: 100%; }
   margin: 0 !important;
   border-radius: 1px !important;
   border: none !important;
-  background: rgba(223, 164, 98, 0.24) !important;
+  background: rgba(223, 164, 98, 0.22) !important;
   font-size: 0 !important;
   color: transparent !important;
   box-shadow: none !important;
@@ -1160,22 +1169,11 @@ img, svg { display: block; max-width: 100%; }
 }
 
 .wd-hero-carousel .wd-hero-dot:hover {
-  background: rgba(223, 164, 98, 0.48) !important;
+  background: rgba(223, 164, 98, 0.45) !important;
 }
 
-.wd-hero-carousel .wd-hero-dot.is-active,
-.wd-hero-carousel .wd-hero-dot.active,
-.wd-hero-carousel .wd-hero-dot[aria-selected="true"],
-.wd-hero-carousel .wd-hero-dot[aria-current="true"] {
+.wd-hero-carousel .wd-hero-dot.is-active {
   width: 32px !important;
   height: 2px !important;
-  background: rgba(223, 164, 98, 0.58) !important;
-  box-shadow: none !important;
-}
-
-/* Contador superior discreto */
-.wd-hero-carousel [class*="counter"] {
-  font-size: 10.5px !important;
-  letter-spacing: 0.24em !important;
-  color: rgba(223, 164, 98, 0.50) !important;
+  background: rgba(223, 164, 98, 0.56) !important;
 }

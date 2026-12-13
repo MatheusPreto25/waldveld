@@ -272,7 +272,7 @@
     stopAutoplay();
     autoTimer = window.setInterval(function () {
       showSlide(currentSlide + 1);
-    }, 5000);
+    }, 9999999);
   }
 
   document.querySelectorAll('.carousel-btn').forEach(function (btn) {
@@ -550,76 +550,3 @@
 })();
 
 
-/* WALDVELD CAROUSEL DOM ENHANCER */
-(function () {
-  function initHeroCarousel() {
-    const carousel = document.querySelector('.wd-hero-carousel');
-    if (!carousel || carousel.dataset.wdEnhanced === '1') return;
-    carousel.dataset.wdEnhanced = '1';
-
-    const allBtns = Array.from(carousel.querySelectorAll('button'));
-    const dots = [];
-
-    allBtns.forEach((btn) => {
-      const label = ((btn.getAttribute('aria-label') || '') + ' ' + (btn.textContent || '')).trim().toLowerCase();
-      const hasSvg = Boolean(btn.querySelector('svg'));
-      const isDot =
-        !hasSvg &&
-        (btn.hasAttribute('data-slide') ||
-          btn.hasAttribute('data-index') ||
-          btn.className.toLowerCase().includes('dot') ||
-          btn.className.toLowerCase().includes('indicator') ||
-          label.includes('slide') ||
-          label.includes('ir para'));
-
-      if (isDot) {
-        btn.classList.add('wd-hero-dot');
-        dots.push(btn);
-      } else {
-        // Remove qualquer botao de seta (< ou >)
-        btn.classList.add('wd-hero-arrow');
-        btn.style.display = 'none';
-      }
-    });
-
-    if (dots.length > 0) {
-      const dotsParent = dots[0].parentElement;
-      if (dotsParent) {
-        dotsParent.classList.add('wd-hero-dots-wrap');
-        const bar = dotsParent.parentElement && dotsParent.parentElement !== carousel ? dotsParent.parentElement : dotsParent;
-        bar.classList.add('wd-hero-controls');
-      }
-
-      // Temporizador unico e rigoroso de 5 em 5 segundos (5000ms)
-      let timerId = null;
-      function advanceSlide() {
-        if (document.hidden) return;
-        const activeIdx = dots.findIndex((d) =>
-          d.classList.contains('is-active') ||
-          d.classList.contains('active') ||
-          d.getAttribute('aria-selected') === 'true' ||
-          d.getAttribute('aria-current') === 'true'
-        );
-        const nextIdx = activeIdx >= 0 ? (activeIdx + 1) % dots.length : 1 % dots.length;
-        dots[nextIdx].click();
-      }
-
-      function restartTimer() {
-        if (timerId) clearInterval(timerId);
-        timerId = setInterval(advanceSlide, 5000);
-      }
-
-      dots.forEach((d) => {
-        d.addEventListener('click', restartTimer);
-      });
-
-      restartTimer();
-    }
-  }
-
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initHeroCarousel);
-  } else {
-    initHeroCarousel();
-  }
-})();
