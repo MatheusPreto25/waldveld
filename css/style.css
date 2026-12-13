@@ -1284,17 +1284,8 @@ img, svg { display: block; max-width: 100%; }
 }
 
 
+
 /* DARK MODE DA ARVORE DE HABILIDADES */
-#sobre .wd-sobre-content h1,
-#sobre .wd-sobre-content h2,
-#sobre .section-title {
-  color: #0E0F0D !important;
-}
-
-#sobre .wd-sobre-content p {
-  color: #2A2C28 !important;
-}
-
 .wd-theme-btn {
   display: inline-flex;
   align-items: center;
@@ -1324,14 +1315,15 @@ img, svg { display: block; max-width: 100%; }
   border-color: #070808;
 }
 
-.wd-viewport.is-dark-tree {
+/* Fundo preto puro (#070808) e elementos brancos (#FFFFFF) exclusivos no quadro da arvore */
+.wd-viewport.is-dark-tree,
+#wd-tree-mount.is-dark-tree,
+.is-dark-tree > .wd-svg {
   background: #070808 !important;
   background-color: #070808 !important;
-  border-top: 1px solid rgba(255, 255, 255, 0.14) !important;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.14) !important;
 }
 
-.wd-viewport.is-dark-tree .wd-lbl {
+.is-dark-tree .wd-lbl {
   fill: #FFFFFF !important;
   paint-order: stroke fill;
   stroke: #070808;
@@ -1339,27 +1331,43 @@ img, svg { display: block; max-width: 100%; }
   stroke-linejoin: round;
 }
 
-.wd-viewport.is-dark-tree .wd-node:hover circle:nth-child(2),
-.wd-viewport.is-dark-tree .wd-node:focus-visible circle:nth-child(2) {
+.is-dark-tree .wd-node:hover circle:nth-child(2),
+.is-dark-tree .wd-node:focus-visible circle:nth-child(2) {
   filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.55));
 }
 
-.wd-viewport.is-dark-tree .wd-hud-btn,
-.wd-viewport.is-dark-tree #wd-reset-btn {
-  background: rgba(7, 8, 8, 0.88) !important;
+.is-dark-tree .wd-hud-btn,
+.is-dark-tree #wd-reset-btn {
+  background: #070808 !important;
   color: #FFFFFF !important;
-  border: 1px solid rgba(255, 255, 255, 0.34) !important;
+  border: 1px solid rgba(255, 255, 255, 0.36) !important;
 }
 
-.wd-viewport.is-dark-tree .wd-hud-btn:hover,
-.wd-viewport.is-dark-tree .wd-hud-btn.is-active {
+.is-dark-tree .wd-hud-btn:hover,
+.is-dark-tree .wd-hud-btn.is-active {
   background: #FFFFFF !important;
   color: #070808 !important;
   border-color: #FFFFFF !important;
 }
 
-.wd-viewport.is-dark-tree .wd-scroll-hint {
-  background: rgba(7, 8, 8, 0.92) !important;
+.is-dark-tree .wd-scroll-hint {
+  background: #070808 !important;
   color: #FFFFFF !important;
   border: 1px solid rgba(255, 255, 255, 0.28) !important;
+}
+
+/* Garante que o nome na secao Sobre nunca fique preto quando o tema escuro estiver ativo */
+body.dark #sobre h1,
+body.dark #sobre h2,
+body.dark #sobre .section-title,
+body.dark-mode #sobre h1,
+body.dark-mode #sobre h2,
+body.dark-mode #sobre .section-title,
+[data-theme="dark"] #sobre h1,
+[data-theme="dark"] #sobre h2,
+[data-theme="dark"] #sobre .section-title,
+#sobre.is-dark h1,
+#sobre.is-dark h2,
+#sobre.is-dark .section-title {
+  color: #F5F3EE !important;
 }

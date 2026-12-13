@@ -83,11 +83,22 @@
     const tabsEl = options.tabsEl || null;
     const countEl = options.countEl || null;
     const resetBtn = options.resetBtn || null;
-    const viewportEl = containerEl.closest('.wd-viewport') || containerEl.parentElement;
+    const viewportEl = containerEl.closest('.wd-viewport, [class*="viewport"]') || containerEl.parentElement;
 
-    if (viewportEl) {
-      viewportEl.classList.toggle('is-dark-tree', isDark);
-    }
+    // Aplica fundo preto puro (#070808) diretamente na moldura da arvore no Dark Mode
+    [containerEl, viewportEl].forEach((box) => {
+      if (!box || box.id === 'habilidades' || box === document.body) return;
+      box.classList.toggle('is-dark-tree', isDark);
+      if (isDark) {
+        box.style.setProperty('background', '#070808', 'important');
+        box.style.setProperty('background-color', '#070808', 'important');
+        box.style.setProperty('border-color', 'rgba(255, 255, 255, 0.18)', 'important');
+      } else {
+        box.style.removeProperty('background');
+        box.style.removeProperty('background-color');
+        box.style.removeProperty('border-color');
+      }
+    });
 
     const depthCount = maxDepth(treeData, 1);
     const R_RING = 104;
@@ -115,6 +126,11 @@
       'aria-label': 'Mapa vetorial interativo de habilidades'
     }, containerEl);
 
+    if (isDark) {
+      svg.style.setProperty('background', '#070808', 'important');
+      svg.style.setProperty('background-color', '#070808', 'important');
+    }
+
     const defs = el('defs', null, svg);
     const camera = el('g', { id: 'wd-camera' }, svg);
     const wedgesLayer = el('g', null, camera);
@@ -128,7 +144,7 @@
       el('circle', {
         cx: 0, cy: 0, r: getRadius(d),
         fill: 'none',
-        stroke: isDark ? 'rgba(255, 255, 255, 0.16)' : '#E8E5DC',
+        stroke: isDark ? 'rgba(255, 255, 255, 0.22)' : '#E8E5DC',
         'stroke-width': 1.25,
         'stroke-dasharray': '4 6'
       }, guidesLayer);
@@ -151,14 +167,14 @@
     el('circle', {
       cx: 0, cy: 0, r: 86,
       fill: isDark ? '#070808' : '#FFFFFF',
-      stroke: isDark ? 'rgba(255, 255, 255, 0.45)' : '#E2DFD5',
-      'stroke-width': 1.6
+      stroke: isDark ? '#FFFFFF' : '#E2DFD5',
+      'stroke-width': 1.8
     }, ringLayer);
 
     const centerKicker = el('text', {
       x: 0, y: -22, 'text-anchor': 'middle', 'font-size': 10.5, 'font-weight': 600,
       'letter-spacing': 1.6,
-      fill: isDark ? 'rgba(255, 255, 255, 0.72)' : '#5D5F58'
+      fill: isDark ? 'rgba(255, 255, 255, 0.75)' : '#5D5F58'
     }, ringLayer);
     centerKicker.textContent = 'ÁREA · 1º NÍVEL';
 
@@ -170,7 +186,7 @@
 
     const centerSub = el('text', {
       x: 0, y: 28, 'text-anchor': 'middle', 'font-size': 12.5,
-      fill: isDark ? 'rgba(255, 255, 255, 0.78)' : '#5D5F58'
+      fill: isDark ? 'rgba(255, 255, 255, 0.80)' : '#5D5F58'
     }, ringLayer);
     centerSub.textContent = treeData[0].title;
 
@@ -196,7 +212,7 @@
       const grad = el('radialGradient', {
         id: gradId, cx: 0, cy: 0, r: maxRadius, gradientUnits: 'userSpaceOnUse'
       }, defs);
-      el('stop', { offset: '18%', 'stop-color': sectorColor, 'stop-opacity': isDark ? '0.10' : '0.11' }, grad);
+      el('stop', { offset: '18%', 'stop-color': sectorColor, 'stop-opacity': isDark ? '0.09' : '0.11' }, grad);
       el('stop', { offset: '100%', 'stop-color': sectorColor, 'stop-opacity': '0' }, grad);
 
       const wStart = startA - GAP / 2;
@@ -225,7 +241,7 @@
         d: `M ${ax1.toFixed(1)} ${ay1.toFixed(1)} A ${R_RING} ${R_RING} 0 ${arcLarge} 1 ${ax2.toFixed(1)} ${ay2.toFixed(1)}`,
         fill: 'none',
         stroke: isDark ? '#FFFFFF' : sectorColor,
-        'stroke-opacity': isDark ? '0.92' : '1',
+        'stroke-opacity': isDark ? '0.95' : '1',
         'stroke-width': 17
       }, ringLayer);
 
@@ -261,8 +277,8 @@
           x1: parentPos.x.toFixed(1), y1: parentPos.y.toFixed(1),
           x2: nx.toFixed(1), y2: ny.toFixed(1),
           stroke: strokeColor,
-          'stroke-width': isRoot ? 2.4 : (depth === 2 ? 2.0 : 1.65),
-          'stroke-opacity': isDark ? (isRoot ? 0.95 : 0.78) : (isRoot ? 0.95 : 0.82)
+          'stroke-width': isRoot ? 2.4 : (depth === 2 ? 2.0 : 1.7),
+          'stroke-opacity': isDark ? (isRoot ? 0.95 : 0.85) : (isRoot ? 0.95 : 0.82)
         }, linesLayer);
 
         const g = el('g', {

@@ -481,6 +481,7 @@ Write-Host "[OK] Arvore e todas as paginas HTML sincronizadas no projeto!" -Fore
 })();
 
 
+
 /* WALDVELD TREE DARK MODE CONTROLLER */
 (function () {
   const THEME_KEY = 'waldveld_tree_theme';
@@ -490,8 +491,21 @@ Write-Host "[OK] Arvore e todas as paginas HTML sincronizadas no projeto!" -Fore
     localStorage.setItem(THEME_KEY, dark ? 'dark' : 'light');
     const sec = document.getElementById('habilidades');
     if (sec) sec.classList.remove('is-dark-tree');
-    const vp = document.querySelector('.wd-viewport');
-    if (vp) vp.classList.toggle('is-dark-tree', dark);
+
+    const mount = document.getElementById('wd-tree-mount');
+    const vp = mount ? (mount.closest('.wd-viewport, [class*="viewport"]') || mount.parentElement) : document.querySelector('.wd-viewport');
+    [mount, vp].forEach((box) => {
+      if (!box || box.id === 'habilidades' || box === document.body) return;
+      box.classList.toggle('is-dark-tree', dark);
+      if (dark) {
+        box.style.setProperty('background', '#070808', 'important');
+        box.style.setProperty('background-color', '#070808', 'important');
+      } else {
+        box.style.removeProperty('background');
+        box.style.removeProperty('background-color');
+      }
+    });
+
     const btn = document.getElementById('wd-theme-toggle');
     if (btn) {
       btn.textContent = dark ? 'Árvore: Modo Claro' : 'Árvore: Dark Mode';
