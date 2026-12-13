@@ -479,24 +479,28 @@ Write-Host "[OK] Arvore e todas as paginas HTML sincronizadas no projeto!" -Fore
     refreshAll();
   });
 })();
+
 /* WALDVELD TREE DARK MODE CONTROLLER */
 (function () {
   const THEME_KEY = 'waldveld_tree_theme';
 
   function isDarkActive() {
-    return localStorage.getItem(THEME_KEY) !== 'light';
+    return localStorage.getItem(THEME_KEY) === 'dark';
   }
 
   function applyTreeTheme(dark) {
     localStorage.setItem(THEME_KEY, dark ? 'dark' : 'light');
+    // Mantem o restante da pagina claro e aplica dark mode apenas na viewport da arvore
     const sec = document.getElementById('habilidades');
+    if (sec) sec.classList.remove('is-dark-tree');
+
     const vp = document.querySelector('.wd-viewport');
-    if (sec) sec.classList.toggle('is-dark-tree', dark);
     if (vp) vp.classList.toggle('is-dark-tree', dark);
 
     const toggleBtn = document.getElementById('wd-theme-toggle');
     if (toggleBtn) {
-      toggleBtn.textContent = dark ? 'Modo Claro' : 'Modo Escuro';
+      toggleBtn.textContent = dark ? 'Árvore: Modo Claro' : 'Árvore: Dark Mode';
+      toggleBtn.classList.toggle('is-dark-active', dark);
       toggleBtn.setAttribute('aria-pressed', dark ? 'true' : 'false');
     }
   }
@@ -510,15 +514,14 @@ Write-Host "[OK] Arvore e todas as paginas HTML sincronizadas no projeto!" -Fore
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.id = 'wd-theme-toggle';
-      btn.className = 'wd-theme-btn';
-      btn.textContent = dark ? 'Modo Claro' : 'Modo Escuro';
+      btn.className = 'wd-theme-btn' + (dark ? ' is-dark-active' : '');
+      btn.textContent = dark ? 'Árvore: Modo Claro' : 'Árvore: Dark Mode';
       btn.setAttribute('aria-pressed', dark ? 'true' : 'false');
       adminBtn.parentElement.insertBefore(btn, adminBtn);
 
       btn.addEventListener('click', () => {
         const nextDark = !isDarkActive();
         applyTreeTheme(nextDark);
-        // Re-renderiza o SVG imediatamente com a nova paleta
         const mountEl = document.getElementById('wd-tree-mount');
         const tabsEl = document.getElementById('wd-tabs');
         const countEl = document.getElementById('wd-node-count');

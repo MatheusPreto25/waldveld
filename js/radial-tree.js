@@ -76,31 +76,7 @@
 
     const isDark = options.darkMode !== undefined
       ? Boolean(options.darkMode)
-      : (localStorage.getItem('waldveld_tree_theme') !== 'light');
-
-    const palette = isDark ? {
-      guideStroke: 'rgba(245, 243, 238, 0.08)',
-      centerFill: '#141716',
-      centerStroke: 'rgba(223, 164, 98, 0.36)',
-      kickerFill: '#DFA462',
-      titleFill: '#F5F3EE',
-      subFill: '#A5A89F',
-      wedgeOpacity: '0.22',
-      nodeFill: '#141716',
-      rootStroke: 'rgba(245, 243, 238, 0.28)',
-      labelFill: '#F5F3EE'
-    } : {
-      guideStroke: '#E8E5DC',
-      centerFill: '#FFFFFF',
-      centerStroke: '#E2DFD5',
-      kickerFill: '#5D5F58',
-      titleFill: '#0E0F0D',
-      subFill: '#5D5F58',
-      wedgeOpacity: '0.11',
-      nodeFill: '#FFFFFF',
-      rootStroke: '#FFFFFF',
-      labelFill: '#0E0F0D'
-    };
+      : (localStorage.getItem('waldveld_tree_theme') === 'dark');
 
     const onSelectNode = options.onSelectNode || null;
     const selectedId = options.selectedId || null;
@@ -108,6 +84,10 @@
     const countEl = options.countEl || null;
     const resetBtn = options.resetBtn || null;
     const viewportEl = containerEl.closest('.wd-viewport') || containerEl.parentElement;
+
+    if (viewportEl) {
+      viewportEl.classList.toggle('is-dark-tree', isDark);
+    }
 
     const depthCount = maxDepth(treeData, 1);
     const R_RING = 104;
@@ -147,7 +127,10 @@
     for (let d = 1; d <= depthCount; d++) {
       el('circle', {
         cx: 0, cy: 0, r: getRadius(d),
-        fill: 'none', stroke: palette.guideStroke, 'stroke-width': 1.25, 'stroke-dasharray': '4 6'
+        fill: 'none',
+        stroke: isDark ? 'rgba(255, 255, 255, 0.16)' : '#E8E5DC',
+        'stroke-width': 1.25,
+        'stroke-dasharray': '4 6'
       }, guidesLayer);
     }
 
@@ -165,20 +148,29 @@
     const placedCircles = [{ x: 0, y: 0, r: R_RING + 16 }];
     const pendingLabels = [];
 
-    el('circle', { cx: 0, cy: 0, r: 86, fill: palette.centerFill, stroke: palette.centerStroke, 'stroke-width': 1.6 }, ringLayer);
+    el('circle', {
+      cx: 0, cy: 0, r: 86,
+      fill: isDark ? '#070808' : '#FFFFFF',
+      stroke: isDark ? 'rgba(255, 255, 255, 0.45)' : '#E2DFD5',
+      'stroke-width': 1.6
+    }, ringLayer);
+
     const centerKicker = el('text', {
       x: 0, y: -22, 'text-anchor': 'middle', 'font-size': 10.5, 'font-weight': 600,
-      'letter-spacing': 1.6, fill: palette.kickerFill
+      'letter-spacing': 1.6,
+      fill: isDark ? 'rgba(255, 255, 255, 0.72)' : '#5D5F58'
     }, ringLayer);
     centerKicker.textContent = 'ÁREA · 1º NÍVEL';
 
     const centerTitle = el('text', {
-      x: 0, y: 5, 'text-anchor': 'middle', 'font-size': 18, 'font-weight': 600, fill: palette.titleFill
+      x: 0, y: 5, 'text-anchor': 'middle', 'font-size': 18, 'font-weight': 600,
+      fill: isDark ? '#FFFFFF' : '#0E0F0D'
     }, ringLayer);
     centerTitle.textContent = treeData[0].shortTitle || treeData[0].title;
 
     const centerSub = el('text', {
-      x: 0, y: 28, 'text-anchor': 'middle', 'font-size': 12.5, fill: palette.subFill
+      x: 0, y: 28, 'text-anchor': 'middle', 'font-size': 12.5,
+      fill: isDark ? 'rgba(255, 255, 255, 0.78)' : '#5D5F58'
     }, ringLayer);
     centerSub.textContent = treeData[0].title;
 
@@ -199,13 +191,13 @@
       const midA = (startA + endA) / 2;
       cursorAngle = endA + GAP;
 
-      const color = sector.color || '#2563EB';
+      const sectorColor = isDark ? '#FFFFFF' : (sector.color || '#2563EB');
       const gradId = 'wd-grad-' + sector.id + '-' + sIdx;
       const grad = el('radialGradient', {
         id: gradId, cx: 0, cy: 0, r: maxRadius, gradientUnits: 'userSpaceOnUse'
       }, defs);
-      el('stop', { offset: '20%', 'stop-color': color, 'stop-opacity': palette.wedgeOpacity }, grad);
-      el('stop', { offset: '100%', 'stop-color': color, 'stop-opacity': '0' }, grad);
+      el('stop', { offset: '18%', 'stop-color': sectorColor, 'stop-opacity': isDark ? '0.10' : '0.11' }, grad);
+      el('stop', { offset: '100%', 'stop-color': sectorColor, 'stop-opacity': '0' }, grad);
 
       const wStart = startA - GAP / 2;
       const wEnd = endA + GAP / 2;
@@ -231,7 +223,10 @@
       const arc = el('path', {
         class: 'wd-arc',
         d: `M ${ax1.toFixed(1)} ${ay1.toFixed(1)} A ${R_RING} ${R_RING} 0 ${arcLarge} 1 ${ax2.toFixed(1)} ${ay2.toFixed(1)}`,
-        fill: 'none', stroke: color, 'stroke-width': 17
+        fill: 'none',
+        stroke: isDark ? '#FFFFFF' : sectorColor,
+        'stroke-opacity': isDark ? '0.92' : '1',
+        'stroke-width': 17
       }, ringLayer);
 
       arc.addEventListener('mouseenter', () => activateSector(sector.id, 'ÁREA · 1º NÍVEL', sector.shortTitle || sector.title, sector.title));
@@ -241,7 +236,7 @@
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'wd-tab' + (sIdx === 0 ? ' is-active' : '');
-        btn.innerHTML = `<span class="wd-legend-dot" style="background:${color};"></span>${sector.shortTitle || sector.title}`;
+        btn.innerHTML = `<span class="wd-legend-dot" style="background:${sector.color || '#2563EB'};"></span>${sector.shortTitle || sector.title}`;
         btn.addEventListener('click', () => activateSector(sector.id, 'ÁREA · 1º NÍVEL', sector.shortTitle || sector.title, sector.title));
         tabsEl.appendChild(btn);
         tabsMap.set(sector.id, btn);
@@ -253,7 +248,7 @@
         const radius = getRadius(depth);
         const nx = Math.cos(angle) * radius;
         const ny = Math.sin(angle) * radius;
-        const nodeColor = node.color || color;
+        const strokeColor = isDark ? '#FFFFFF' : (node.color || sectorColor);
         const isRoot = depth === 1;
         const hasChildren = node.children && node.children.length > 0;
         const circleR = isRoot ? 26 : (depth === 2 ? 21 : (depth === 3 ? 18 : 16));
@@ -265,8 +260,9 @@
         el('line', {
           x1: parentPos.x.toFixed(1), y1: parentPos.y.toFixed(1),
           x2: nx.toFixed(1), y2: ny.toFixed(1),
-          stroke: nodeColor, 'stroke-width': isRoot ? 2.5 : (depth === 2 ? 2.1 : 1.7),
-          'stroke-opacity': isRoot ? 0.96 : 0.88
+          stroke: strokeColor,
+          'stroke-width': isRoot ? 2.4 : (depth === 2 ? 2.0 : 1.65),
+          'stroke-opacity': isDark ? (isRoot ? 0.95 : 0.78) : (isRoot ? 0.95 : 0.82)
         }, linesLayer);
 
         const g = el('g', {
@@ -280,19 +276,20 @@
         el('circle', {
           class: 'wd-node-halo',
           cx: 0, cy: 0, r: circleR + 7,
-          fill: 'none', stroke: nodeColor, 'stroke-width': 2.1
+          fill: 'none', stroke: strokeColor, 'stroke-width': 2.0
         }, g);
 
         el('circle', {
           cx: 0, cy: 0, r: circleR,
-          fill: isRoot ? nodeColor : palette.nodeFill,
-          stroke: isRoot ? palette.rootStroke : nodeColor,
-          'stroke-width': isRoot ? 2.6 : 2.4
+          fill: isDark ? (isRoot ? '#FFFFFF' : '#070808') : (isRoot ? strokeColor : '#FFFFFF'),
+          stroke: isDark ? '#FFFFFF' : (isRoot ? '#FFFFFF' : strokeColor),
+          'stroke-width': isRoot ? 2.6 : 2.3
         }, g);
 
         const iconFn = ICONS[node.icon] || ICONS.layers;
         const iconHolder = el('g', { transform: `scale(${iconScale})` }, g);
-        iconHolder.innerHTML = iconFn(isRoot ? '#FFFFFF' : nodeColor);
+        const iconColor = isDark ? (isRoot ? '#070808' : '#FFFFFF') : (isRoot ? '#FFFFFF' : strokeColor);
+        iconHolder.innerHTML = iconFn(iconColor);
 
         const ux = Math.cos(angle);
         const uy = Math.sin(angle);
@@ -398,7 +395,7 @@
         x: item.lx.toFixed(1),
         y: testY.toFixed(1),
         'text-anchor': item.anchor,
-        fill: palette.labelFill,
+        fill: isDark ? '#FFFFFF' : '#0E0F0D',
         style: `font-size:${fontSize}px;`
       }, labelsLayer);
 
