@@ -549,64 +549,77 @@
   }
 })();
 
+
 /* WALDVELD CAROUSEL DOM ENHANCER */
-document.addEventListener('DOMContentLoaded', () => {
-  const carousel = document.querySelector('.wd-hero-carousel');
-  if (!carousel) return;
+(function () {
+  function initHeroCarousel() {
+    const carousel = document.querySelector('.wd-hero-carousel');
+    if (!carousel || carousel.dataset.wdEnhanced === '1') return;
+    carousel.dataset.wdEnhanced = '1';
 
-  const buttons = Array.from(carousel.querySelectorAll('button'));
-  const dots = [];
-  let nextBtn = null;
+    const allBtns = Array.from(carousel.querySelectorAll('button'));
+    const dots = [];
 
-  buttons.forEach((btn) => {
-    const label = ((btn.getAttribute('aria-label') || '') + ' ' + (btn.textContent || '')).trim().toLowerCase();
-    const isArrow =
-      label.includes('anterior') ||
-      label.includes('próximo') ||
-      label.includes('proximo') ||
-      label.includes('prev') ||
-      label.includes('next') ||
-      label === '<' || label === '>' || label === '‹' || label === '›' || label === '←' || label === '→';
+    allBtns.forEach((btn) => {
+      const label = ((btn.getAttribute('aria-label') || '') + ' ' + (btn.textContent || '')).trim().toLowerCase();
+      const hasSvg = Boolean(btn.querySelector('svg'));
+      const isDot =
+        !hasSvg &&
+        (btn.hasAttribute('data-slide') ||
+          btn.hasAttribute('data-index') ||
+          btn.className.toLowerCase().includes('dot') ||
+          btn.className.toLowerCase().includes('indicator') ||
+          label.includes('slide') ||
+          label.includes('ir para'));
 
-    if (isArrow) {
-      btn.classList.add('wd-hero-arrow');
-      if (label.includes('próximo') || label.includes('proximo') || label.includes('next') || label === '>' || label === '›' || label === '→') {
-        nextBtn = btn;
+      if (isDot) {
+        btn.classList.add('wd-hero-dot');
+        dots.push(btn);
+      } else {
+        // Remove qualquer botao de seta (< ou >)
+        btn.classList.add('wd-hero-arrow');
+        btn.style.display = 'none';
       }
-    } else if (btn.hasAttribute('data-slide') || btn.hasAttribute('data-index') || label.includes('slide') || label.includes('ir para')) {
-      btn.classList.add('wd-hero-dot');
-      dots.push(btn);
-    }
-  });
+    });
 
-  if (dots.length > 0) {
-    const dotsParent = dots[0].parentElement;
-    if (dotsParent) {
-      dotsParent.classList.add('wd-hero-dots-wrap');
-      const bar = dotsParent.parentElement && dotsParent.parentElement !== carousel ? dotsParent.parentElement : dotsParent;
-      bar.classList.add('wd-hero-controls');
-    }
-
-    // Garante passagem exata a cada 5 segundos mesmo que o script original use outro temporizador
-    let lastAdvance = Date.now();
-    dots.forEach((d) => d.addEventListener('click', () => { lastAdvance = Date.now(); }));
-
-    setInterval(() => {
-      if (document.hidden) return;
-      if (Date.now() - lastAdvance < 4800) return;
-      lastAdvance = Date.now();
-      const activeIdx = dots.findIndex((d) =>
-        d.classList.contains('is-active') ||
-        d.classList.contains('active') ||
-        d.getAttribute('aria-selected') === 'true' ||
-        d.getAttribute('aria-current') === 'true'
-      );
-      if (activeIdx >= 0) {
-        const nextDot = dots[(activeIdx + 1) % dots.length];
-        nextDot.click();
-      } else if (nextBtn) {
-        nextBtn.click();
+    if (dots.length > 0) {
+      const dotsParent = dots[0].parentElement;
+      if (dotsParent) {
+        dotsParent.classList.add('wd-hero-dots-wrap');
+        const bar = dotsParent.parentElement && dotsParent.parentElement !== carousel ? dotsParent.parentElement : dotsParent;
+        bar.classList.add('wd-hero-controls');
       }
-    }, 1000);
+
+      // Temporizador unico e rigoroso de 5 em 5 segundos (5000ms)
+      let timerId = null;
+      function advanceSlide() {
+        if (document.hidden) return;
+        const activeIdx = dots.findIndex((d) =>
+          d.classList.contains('is-active') ||
+          d.classList.contains('active') ||
+          d.getAttribute('aria-selected') === 'true' ||
+          d.getAttribute('aria-current') === 'true'
+        );
+        const nextIdx = activeIdx >= 0 ? (activeIdx + 1) % dots.length : 1 % dots.length;
+        dots[nextIdx].click();
+      }
+
+      function restartTimer() {
+        if (timerId) clearInterval(timerId);
+        timerId = setInterval(advanceSlide, 5000);
+      }
+
+      dots.forEach((d) => {
+        d.addEventListener('click', restartTimer);
+      });
+
+      restartTimer();
+    }
   }
-});
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initHeroCarousel);
+  } else {
+    initHeroCarousel();
+  }
+})();

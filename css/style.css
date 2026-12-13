@@ -1061,19 +1061,19 @@ img, svg { display: block; max-width: 100%; }
 }
 
 
+
 /* LAYOUT BRONZEADO MINIMALISTA E NITIDEZ DO CARROSSEL */
 .wd-hero-carousel {
   background: #0B0B0B;
 }
 
-/* Imagens mais claras e nitidas, sem escurecimento excessivo */
+/* Imagens claras e nitidas sem filtro escuro pesado */
 .wd-hero-carousel img {
   opacity: 1 !important;
-  filter: contrast(1.06) saturate(1.05) brightness(1.05) !important;
+  filter: contrast(1.06) saturate(1.04) brightness(1.04) !important;
   image-rendering: -webkit-optimize-contrast;
 }
 
-/* Remove filtros escuros pesados sobre a foto, mantendo apenas borda sutil */
 .wd-hero-carousel::before,
 .wd-hero-carousel::after,
 .wd-hero-carousel [class*="slide"]::before,
@@ -1085,95 +1085,97 @@ img, svg { display: block; max-width: 100%; }
 .wd-hero-carousel [class*="vignette"] {
   background: linear-gradient(
     180deg,
-    rgba(11, 11, 11, 0.14) 0%,
+    rgba(11, 11, 11, 0.12) 0%,
     rgba(11, 11, 11, 0.00) 15%,
-    rgba(11, 11, 11, 0.00) 84%,
-    rgba(11, 11, 11, 0.24) 100%
+    rgba(11, 11, 11, 0.00) 85%,
+    rgba(11, 11, 11, 0.22) 100%
   ) !important;
   opacity: 1 !important;
 }
 
-/* Transicao rapida de 450ms entre slides */
+/* Transicao rapida de 400ms entre slides */
 .wd-hero-carousel [class*="slide"] {
-  transition: opacity 450ms ease, transform 450ms ease !important;
+  transition: opacity 400ms ease, transform 400ms ease !important;
 }
 
-/* Oculta os botoes redondos de seta (< e >) */
-.wd-hero-carousel .wd-hero-arrow {
+/* Remove completamente qualquer botao de seta (< ou >) */
+.wd-hero-carousel .wd-hero-arrow,
+.wd-hero-carousel [class*="arrow"],
+.wd-hero-carousel [class*="prev"],
+.wd-hero-carousel [class*="next"] {
   display: none !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
 }
 
-/* Barra centralizada com os 4 tracos bronzeados na parte inferior */
+/* Barra centralizada discreta na parte inferior */
 .wd-hero-carousel .wd-hero-controls {
   position: absolute !important;
   left: 50% !important;
   right: auto !important;
-  bottom: 22px !important;
+  bottom: 18px !important;
   transform: translateX(-50%) !important;
-  z-index: 12 !important;
+  z-index: 15 !important;
   display: flex !important;
   align-items: center !important;
   justify-content: center !important;
-  gap: 12px !important;
-  padding: 6px 14px !important;
+  gap: 8px !important;
+  padding: 4px 10px !important;
   background: transparent !important;
   border: none !important;
   box-shadow: none !important;
-  opacity: 0.76;
+  opacity: 0.55;
   transition: opacity 220ms ease;
 }
 
 .wd-hero-carousel .wd-hero-controls:hover {
-  opacity: 1;
+  opacity: 0.85;
 }
 
 .wd-hero-carousel .wd-hero-dots-wrap {
   display: flex !important;
   align-items: center !important;
-  gap: 12px !important;
+  gap: 8px !important;
   background: transparent !important;
   border: none !important;
   padding: 0 !important;
 }
 
-/* Tracos horizontais na cor bronze/ambar (#DFA462) */
+/* Tracos horizontais pequenos e pouco evidentes em bronze/ambar (#DFA462) */
 .wd-hero-carousel .wd-hero-dot {
-  width: 38px !important;
-  height: 2.5px !important;
-  min-width: 38px !important;
-  min-height: 2.5px !important;
+  width: 24px !important;
+  height: 2px !important;
+  min-width: 24px !important;
+  min-height: 2px !important;
   padding: 0 !important;
   margin: 0 !important;
-  border-radius: 2px !important;
+  border-radius: 1px !important;
   border: none !important;
-  background: rgba(223, 164, 98, 0.30) !important;
+  background: rgba(223, 164, 98, 0.24) !important;
   font-size: 0 !important;
   color: transparent !important;
+  box-shadow: none !important;
   cursor: pointer !important;
-  transition: width 240ms ease, background 240ms ease, box-shadow 240ms ease !important;
+  transition: width 220ms ease, background 220ms ease !important;
 }
 
 .wd-hero-carousel .wd-hero-dot:hover {
-  background: rgba(223, 164, 98, 0.68) !important;
+  background: rgba(223, 164, 98, 0.48) !important;
 }
 
 .wd-hero-carousel .wd-hero-dot.is-active,
 .wd-hero-carousel .wd-hero-dot.active,
 .wd-hero-carousel .wd-hero-dot[aria-selected="true"],
 .wd-hero-carousel .wd-hero-dot[aria-current="true"] {
-  width: 48px !important;
-  height: 3px !important;
-  background: rgba(223, 164, 98, 0.92) !important;
-  box-shadow: 0 0 8px rgba(223, 164, 98, 0.28);
+  width: 32px !important;
+  height: 2px !important;
+  background: rgba(223, 164, 98, 0.58) !important;
+  box-shadow: none !important;
 }
 
-@media (max-width: 640px) {
-  .wd-hero-carousel .wd-hero-dot {
-    width: 26px !important;
-    min-width: 26px !important;
-  }
-  .wd-hero-carousel .wd-hero-dot.is-active,
-  .wd-hero-carousel .wd-hero-dot.active {
-    width: 34px !important;
-  }
+/* Contador superior discreto */
+.wd-hero-carousel [class*="counter"] {
+  font-size: 10.5px !important;
+  letter-spacing: 0.24em !important;
+  color: rgba(223, 164, 98, 0.50) !important;
 }
