@@ -1178,113 +1178,6 @@ img, svg { display: block; max-width: 100%; }
   background: rgba(223, 164, 98, 0.56) !important;
 }
 
-/* SECAO SOBRE - QUADRO UNICO DE FOTO */
-#sobre,
-.wd-sobre-editorial {
-  padding: 56px 0 64px 0 !important;
-}
-
-#sobre .container {
-  max-width: 1380px !important;
-  width: 100% !important;
-  margin: 0 auto !important;
-  padding: 0 36px !important;
-}
-
-.wd-sobre-layout {
-  display: grid !important;
-  grid-template-columns: 280px minmax(0, 1fr) !important;
-  column-gap: 48px !important;
-  row-gap: 24px !important;
-  align-items: start !important;
-  width: 100% !important;
-}
-
-.wd-sobre-media {
-  display: block !important;
-  width: 280px !important;
-  margin: 0 !important;
-}
-
-.wd-sobre-photo {
-  display: block !important;
-  width: 280px !important;
-  height: 350px !important;
-  border-radius: 4px !important;
-  overflow: hidden !important;
-  background: #EAE6DD !important;
-  border: 1px solid rgba(14, 15, 13, 0.16) !important;
-  box-shadow: 0 8px 22px rgba(14, 15, 13, 0.05) !important;
-}
-
-.wd-sobre-photo img {
-  display: block !important;
-  width: 100% !important;
-  height: 100% !important;
-  object-fit: cover !important;
-  object-position: center top !important;
-  border-radius: 4px !important;
-  margin: 0 !important;
-}
-
-.wd-sobre-caption {
-  margin-top: 10px !important;
-  font-size: 10.5px !important;
-  line-height: 1.5 !important;
-  letter-spacing: 0.16em !important;
-  text-transform: uppercase !important;
-  color: #6B6D66 !important;
-}
-
-.wd-sobre-content {
-  display: block !important;
-  width: 100% !important;
-  min-width: 0 !important;
-  text-align: left !important;
-}
-
-.wd-sobre-content .kicker {
-  display: block !important;
-  margin-bottom: 10px !important;
-  letter-spacing: 0.22em !important;
-}
-
-.wd-sobre-content h1,
-.wd-sobre-content h2,
-.wd-sobre-content .section-title {
-  font-size: clamp(32px, 3.2vw, 44px) !important;
-  line-height: 1.12 !important;
-  margin: 0 0 20px 0 !important;
-  padding-bottom: 16px !important;
-  border-bottom: 1px solid rgba(14, 15, 13, 0.12) !important;
-  width: 100% !important;
-}
-
-.wd-sobre-content p {
-  max-width: 82ch !important;
-  font-size: 16px !important;
-  line-height: 1.72 !important;
-  margin: 0 0 14px 0 !important;
-}
-
-@media (max-width: 860px) {
-  #sobre .container {
-    padding: 0 22px !important;
-  }
-  .wd-sobre-layout {
-    grid-template-columns: 1fr !important;
-  }
-  .wd-sobre-media,
-  .wd-sobre-photo {
-    width: 260px !important;
-  }
-  .wd-sobre-photo {
-    height: 325px !important;
-  }
-}
-
-
-
 /* DARK MODE DA ARVORE DE HABILIDADES */
 .wd-theme-btn {
   display: inline-flex;
@@ -1370,4 +1263,124 @@ body.dark-mode #sobre .section-title,
 #sobre.is-dark h2,
 #sobre.is-dark .section-title {
   color: #F5F3EE !important;
+}
+/* SECAO SOBRE - FOTO CIRCULAR E CONTRASTE DO NOME */
+#sobre,
+.wd-sobre-editorial {
+  padding: 56px 0 64px 0 !important;
+}
+
+#sobre .container {
+  max-width: 1380px !important;
+  width: 100% !important;
+  margin: 0 auto !important;
+  padding: 0 36px !important;
+}
+
+.wd-sobre-layout {
+  display: grid !important;
+  grid-template-columns: 260px minmax(0, 1fr) !important;
+  column-gap: 52px !important;
+  row-gap: 24px !important;
+  align-items: center !important;
+  width: 100% !important;
+}
+
+.wd-sobre-media {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  width: 260px !important;
+  margin: 0 !important;
+}
+
+/* Circulo perfeito para a foto de perfil */
+.wd-sobre-photo {
+  display: block !important;
+  width: 260px !important;
+  height: 260px !important;
+  aspect-ratio: 1 / 1 !important;
+  border-radius: 50% !important;
+  overflow: hidden !important;
+  background: #161816 !important;
+  border: 1.5px solid rgba(223, 164, 98, 0.42) !important;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35) !important;
+}
+
+.wd-sobre-photo img {
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  object-position: center top !important;
+  border-radius: 50% !important;
+  margin: 0 !important;
+}
+
+.wd-sobre-caption {
+  margin-top: 14px !important;
+  text-align: center !important;
+  font-size: 10.5px !important;
+  line-height: 1.5 !important;
+  letter-spacing: 0.16em !important;
+  text-transform: uppercase !important;
+  color: #9A9C94 !important;
+}
+
+.wd-sobre-content {
+  display: block !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  text-align: left !important;
+}
+
+.wd-sobre-content .kicker {
+  display: block !important;
+  margin-bottom: 10px !important;
+  letter-spacing: 0.22em !important;
+  color: #DFA462 !important;
+}
+
+/* Garante leitura nitida do nome MATHEUS H.P. ALVES */
+#sobre .wd-sobre-content h1,
+#sobre .wd-sobre-content h2,
+#sobre .section-title,
+.wd-sobre-content h1,
+.wd-sobre-content h2,
+.wd-sobre-content .section-title {
+  color: #F5F3EE !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  font-size: clamp(32px, 3.2vw, 44px) !important;
+  line-height: 1.12 !important;
+  margin: 0 0 20px 0 !important;
+  padding-bottom: 16px !important;
+  border-bottom: 1px solid rgba(245, 243, 238, 0.16) !important;
+  width: 100% !important;
+}
+
+#sobre .wd-sobre-content p,
+.wd-sobre-content p {
+  color: #D8D6CE !important;
+  max-width: 82ch !important;
+  font-size: 16px !important;
+  line-height: 1.72 !important;
+  margin: 0 0 14px 0 !important;
+}
+
+@media (max-width: 860px) {
+  #sobre .container {
+    padding: 0 22px !important;
+  }
+  .wd-sobre-layout {
+    grid-template-columns: 1fr !important;
+    justify-items: center !important;
+  }
+  .wd-sobre-media,
+  .wd-sobre-photo {
+    width: 220px !important;
+  }
+  .wd-sobre-photo {
+    height: 220px !important;
+  }
 }
