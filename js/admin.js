@@ -479,3 +479,68 @@ Write-Host "[OK] Arvore e todas as paginas HTML sincronizadas no projeto!" -Fore
     refreshAll();
   });
 })();
+/* WALDVELD TREE DARK MODE CONTROLLER */
+(function () {
+  const THEME_KEY = 'waldveld_tree_theme';
+
+  function isDarkActive() {
+    return localStorage.getItem(THEME_KEY) !== 'light';
+  }
+
+  function applyTreeTheme(dark) {
+    localStorage.setItem(THEME_KEY, dark ? 'dark' : 'light');
+    const sec = document.getElementById('habilidades');
+    const vp = document.querySelector('.wd-viewport');
+    if (sec) sec.classList.toggle('is-dark-tree', dark);
+    if (vp) vp.classList.toggle('is-dark-tree', dark);
+
+    const toggleBtn = document.getElementById('wd-theme-toggle');
+    if (toggleBtn) {
+      toggleBtn.textContent = dark ? 'Modo Claro' : 'Modo Escuro';
+      toggleBtn.setAttribute('aria-pressed', dark ? 'true' : 'false');
+    }
+  }
+
+  function initThemeControls() {
+    const dark = isDarkActive();
+    applyTreeTheme(dark);
+
+    const adminBtn = document.querySelector('[data-open-admin]');
+    if (adminBtn && adminBtn.parentElement && !document.getElementById('wd-theme-toggle')) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.id = 'wd-theme-toggle';
+      btn.className = 'wd-theme-btn';
+      btn.textContent = dark ? 'Modo Claro' : 'Modo Escuro';
+      btn.setAttribute('aria-pressed', dark ? 'true' : 'false');
+      adminBtn.parentElement.insertBefore(btn, adminBtn);
+
+      btn.addEventListener('click', () => {
+        const nextDark = !isDarkActive();
+        applyTreeTheme(nextDark);
+        // Re-renderiza o SVG imediatamente com a nova paleta
+        const mountEl = document.getElementById('wd-tree-mount');
+        const tabsEl = document.getElementById('wd-tabs');
+        const countEl = document.getElementById('wd-node-count');
+        const resetBtn = document.getElementById('wd-reset-btn');
+        let treeData = window.WALDVELD_SKILLS_DEFAULT || [];
+        try {
+          const raw = localStorage.getItem('waldveld_skills_tree_v2');
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed) && parsed.length > 0) treeData = parsed;
+          }
+        } catch (e) {}
+        if (mountEl && window.renderWaldveldTree) {
+          window.renderWaldveldTree(mountEl, treeData, { tabsEl, countEl, resetBtn, darkMode: nextDark });
+        }
+      });
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initThemeControls);
+  } else {
+    initThemeControls();
+  }
+})();

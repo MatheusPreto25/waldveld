@@ -29,7 +29,6 @@
     return node;
   }
 
-  // Peso angular proporcional ao volume real de sub-ramos (garante que ramos paralelos nunca colidam)
   function countLeaves(node) {
     if (!node.children || node.children.length === 0) return 1;
     const sum = node.children.reduce((acc, ch) => acc + countLeaves(ch), 0);
@@ -74,6 +73,34 @@
 
   window.renderWaldveldTree = function (containerEl, treeData, options = {}) {
     if (!containerEl || !Array.isArray(treeData) || treeData.length === 0) return;
+
+    const isDark = options.darkMode !== undefined
+      ? Boolean(options.darkMode)
+      : (localStorage.getItem('waldveld_tree_theme') !== 'light');
+
+    const palette = isDark ? {
+      guideStroke: 'rgba(245, 243, 238, 0.08)',
+      centerFill: '#141716',
+      centerStroke: 'rgba(223, 164, 98, 0.36)',
+      kickerFill: '#DFA462',
+      titleFill: '#F5F3EE',
+      subFill: '#A5A89F',
+      wedgeOpacity: '0.22',
+      nodeFill: '#141716',
+      rootStroke: 'rgba(245, 243, 238, 0.28)',
+      labelFill: '#F5F3EE'
+    } : {
+      guideStroke: '#E8E5DC',
+      centerFill: '#FFFFFF',
+      centerStroke: '#E2DFD5',
+      kickerFill: '#5D5F58',
+      titleFill: '#0E0F0D',
+      subFill: '#5D5F58',
+      wedgeOpacity: '0.11',
+      nodeFill: '#FFFFFF',
+      rootStroke: '#FFFFFF',
+      labelFill: '#0E0F0D'
+    };
 
     const onSelectNode = options.onSelectNode || null;
     const selectedId = options.selectedId || null;
@@ -120,7 +147,7 @@
     for (let d = 1; d <= depthCount; d++) {
       el('circle', {
         cx: 0, cy: 0, r: getRadius(d),
-        fill: 'none', stroke: '#E8E5DC', 'stroke-width': 1.25, 'stroke-dasharray': '4 6'
+        fill: 'none', stroke: palette.guideStroke, 'stroke-width': 1.25, 'stroke-dasharray': '4 6'
       }, guidesLayer);
     }
 
@@ -138,20 +165,20 @@
     const placedCircles = [{ x: 0, y: 0, r: R_RING + 16 }];
     const pendingLabels = [];
 
-    el('circle', { cx: 0, cy: 0, r: 86, fill: '#FFFFFF', stroke: '#E2DFD5', 'stroke-width': 1.6 }, ringLayer);
+    el('circle', { cx: 0, cy: 0, r: 86, fill: palette.centerFill, stroke: palette.centerStroke, 'stroke-width': 1.6 }, ringLayer);
     const centerKicker = el('text', {
       x: 0, y: -22, 'text-anchor': 'middle', 'font-size': 10.5, 'font-weight': 600,
-      'letter-spacing': 1.6, fill: '#5D5F58'
+      'letter-spacing': 1.6, fill: palette.kickerFill
     }, ringLayer);
     centerKicker.textContent = 'ÁREA · 1º NÍVEL';
 
     const centerTitle = el('text', {
-      x: 0, y: 5, 'text-anchor': 'middle', 'font-size': 18, 'font-weight': 600, fill: '#0E0F0D'
+      x: 0, y: 5, 'text-anchor': 'middle', 'font-size': 18, 'font-weight': 600, fill: palette.titleFill
     }, ringLayer);
     centerTitle.textContent = treeData[0].shortTitle || treeData[0].title;
 
     const centerSub = el('text', {
-      x: 0, y: 28, 'text-anchor': 'middle', 'font-size': 12.5, fill: '#5D5F58'
+      x: 0, y: 28, 'text-anchor': 'middle', 'font-size': 12.5, fill: palette.subFill
     }, ringLayer);
     centerSub.textContent = treeData[0].title;
 
@@ -177,7 +204,7 @@
       const grad = el('radialGradient', {
         id: gradId, cx: 0, cy: 0, r: maxRadius, gradientUnits: 'userSpaceOnUse'
       }, defs);
-      el('stop', { offset: '22%', 'stop-color': color, 'stop-opacity': '0.11' }, grad);
+      el('stop', { offset: '20%', 'stop-color': color, 'stop-opacity': palette.wedgeOpacity }, grad);
       el('stop', { offset: '100%', 'stop-color': color, 'stop-opacity': '0' }, grad);
 
       const wStart = startA - GAP / 2;
@@ -220,7 +247,6 @@
         tabsMap.set(sector.id, btn);
       }
 
-      // Renderizacao recursiva estritamente confinada ao setor angular [aStart, aEnd] do no pai
       function renderNode(node, depth, aStart, aEnd, parentPos) {
         totalNodes++;
         const angle = (aStart + aEnd) / 2;
@@ -240,7 +266,7 @@
           x1: parentPos.x.toFixed(1), y1: parentPos.y.toFixed(1),
           x2: nx.toFixed(1), y2: ny.toFixed(1),
           stroke: nodeColor, 'stroke-width': isRoot ? 2.5 : (depth === 2 ? 2.1 : 1.7),
-          'stroke-opacity': isRoot ? 0.95 : 0.82
+          'stroke-opacity': isRoot ? 0.96 : 0.88
         }, linesLayer);
 
         const g = el('g', {
@@ -259,9 +285,9 @@
 
         el('circle', {
           cx: 0, cy: 0, r: circleR,
-          fill: isRoot ? nodeColor : '#FFFFFF',
-          stroke: isRoot ? '#FFFFFF' : nodeColor,
-          'stroke-width': isRoot ? 2.8 : 2.4
+          fill: isRoot ? nodeColor : palette.nodeFill,
+          stroke: isRoot ? palette.rootStroke : nodeColor,
+          'stroke-width': isRoot ? 2.6 : 2.4
         }, g);
 
         const iconFn = ICONS[node.icon] || ICONS.layers;
@@ -274,8 +300,6 @@
         let lx = nx, ly = ny, anchor = 'middle';
 
         if (hasChildren) {
-          // Nos intermediarios (com sub-ramos) posicionam o rotulo acima/abaixo do circulo
-          // para nunca cruzar as linhas que irradiam para os filhos
           anchor = 'middle';
           if (uy < 0) {
             ly = isRoot ? (ny + circleR + 19) : (ny - circleR - 12 - (lines.length - 1) * 16);
@@ -283,7 +307,6 @@
             ly = isRoot ? (ny - circleR - 12 - (lines.length - 1) * 16) : (ny + circleR + 19);
           }
         } else {
-          // Folhas externas irradiam o rotulo para fora sem obstrucoes
           if (Math.abs(ux) < 0.28) {
             anchor = 'middle';
             if (uy < 0) ly = ny - circleR - 12 - (lines.length - 1) * 16;
@@ -323,7 +346,6 @@
           }
         });
 
-        // Subdivide o setor angular [aStart, aEnd] proporcionalmente entre todos os filhos paralelos
         if (hasChildren) {
           const availableSpan = aEnd - aStart;
           const siblingPad = node.children.length > 1 ? Math.min(0.04, (availableSpan * 0.14) / node.children.length) : 0;
@@ -376,6 +398,7 @@
         x: item.lx.toFixed(1),
         y: testY.toFixed(1),
         'text-anchor': item.anchor,
+        fill: palette.labelFill,
         style: `font-size:${fontSize}px;`
       }, labelsLayer);
 
@@ -397,7 +420,6 @@
       countEl.textContent = `${totalNodes} nós · ${depthCount} camadas`;
     }
 
-    // Controle intencional da camera (nao bloqueia o scroll natural da pagina)
     const cam = { x: 0, y: 0, k: 1 };
     let interactiveUnlocked = false;
     let dragMoved = false;
