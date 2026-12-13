@@ -1177,124 +1177,108 @@ img, svg { display: block; max-width: 100%; }
   height: 2px !important;
   background: rgba(223, 164, 98, 0.56) !important;
 }
-/* LAYOUT EDITORIAL SECAO SOBRE E FOTO QUADRADA */
+
+/* SECAO SOBRE - QUADRO UNICO DE FOTO */
 #sobre,
 .wd-sobre-editorial {
-  padding-top: 56px !important;
-  padding-bottom: 64px !important;
+  padding: 56px 0 64px 0 !important;
 }
 
-/* Alinha a secao mais a esquerda, acompanhando a largura do cabecalho */
-#sobre .container,
-.wd-sobre-editorial .container {
+#sobre .container {
   max-width: 1380px !important;
   width: 100% !important;
-  padding-left: 36px !important;
-  padding-right: 36px !important;
+  margin: 0 auto !important;
+  padding: 0 36px !important;
 }
 
-/* Grid de 2 colunas alinhadas ao topo: foto a esquerda e texto amplo a direita */
-#sobre .container > div,
-.wd-sobre-editorial .container > div {
+.wd-sobre-layout {
   display: grid !important;
-  grid-template-columns: minmax(250px, 300px) minmax(0, 1fr) !important;
+  grid-template-columns: 280px minmax(0, 1fr) !important;
   column-gap: 48px !important;
   row-gap: 24px !important;
   align-items: start !important;
-  justify-items: stretch !important;
   width: 100% !important;
-  max-width: none !important;
 }
 
-/* Retira a borda curvada e deixa a moldura da foto mais quadrada */
-#sobre [class*="photo"],
-#sobre [class*="foto"],
-#sobre [class*="avatar"],
-#sobre [class*="portrait"],
-#sobre [class*="media"],
-#sobre [class*="card"],
-#sobre figure,
-#sobre img,
-#sobre .container > div > div:first-child,
-#sobre .container > div > div:first-child > div {
-  border-radius: 4px !important;
-}
-
-#sobre .container > div > div:first-child {
-  width: 100% !important;
-  max-width: 300px !important;
+.wd-sobre-media {
+  display: block !important;
+  width: 280px !important;
   margin: 0 !important;
 }
 
-#sobre [class*="photo"],
-#sobre [class*="foto"],
-#sobre [class*="portrait"],
-#sobre [class*="media"],
-#sobre .container > div > div:first-child > div:first-child {
-  aspect-ratio: 4 / 5;
-  width: 100% !important;
-  border: 1px solid rgba(14, 15, 13, 0.14) !important;
-  box-shadow: 0 8px 24px rgba(14, 15, 13, 0.05) !important;
+.wd-sobre-photo {
+  display: block !important;
+  width: 280px !important;
+  height: 350px !important;
+  border-radius: 4px !important;
   overflow: hidden !important;
+  background: #EAE6DD !important;
+  border: 1px solid rgba(14, 15, 13, 0.16) !important;
+  box-shadow: 0 8px 22px rgba(14, 15, 13, 0.05) !important;
 }
 
-#sobre img {
+.wd-sobre-photo img {
+  display: block !important;
   width: 100% !important;
   height: 100% !important;
   object-fit: cover !important;
   object-position: center top !important;
-  display: block !important;
+  border-radius: 4px !important;
+  margin: 0 !important;
 }
 
-/* Bloco de texto alinhado ao topo da foto e estendido horizontalmente */
-#sobre .container > div > div:last-child {
-  align-self: start !important;
+.wd-sobre-caption {
+  margin-top: 10px !important;
+  font-size: 10.5px !important;
+  line-height: 1.5 !important;
+  letter-spacing: 0.16em !important;
+  text-transform: uppercase !important;
+  color: #6B6D66 !important;
+}
+
+.wd-sobre-content {
+  display: block !important;
   width: 100% !important;
-  max-width: none !important;
-  padding-top: 2px !important;
+  min-width: 0 !important;
   text-align: left !important;
 }
 
-#sobre .kicker,
-#sobre .container > div > div:last-child > span:first-child {
+.wd-sobre-content .kicker {
   display: block !important;
   margin-bottom: 10px !important;
   letter-spacing: 0.22em !important;
 }
 
-#sobre h1,
-#sobre h2,
-#sobre .section-title {
+.wd-sobre-content h1,
+.wd-sobre-content h2,
+.wd-sobre-content .section-title {
   font-size: clamp(32px, 3.2vw, 44px) !important;
   line-height: 1.12 !important;
-  margin-top: 0 !important;
-  margin-bottom: 20px !important;
+  margin: 0 0 20px 0 !important;
   padding-bottom: 16px !important;
   border-bottom: 1px solid rgba(14, 15, 13, 0.12) !important;
   width: 100% !important;
 }
 
-#sobre p {
+.wd-sobre-content p {
   max-width: 82ch !important;
   font-size: 16px !important;
   line-height: 1.72 !important;
-  margin-bottom: 14px !important;
+  margin: 0 0 14px 0 !important;
 }
 
 @media (max-width: 860px) {
-  #sobre .container,
-  .wd-sobre-editorial .container {
-    padding-left: 22px !important;
-    padding-right: 22px !important;
+  #sobre .container {
+    padding: 0 22px !important;
   }
-
-  #sobre .container > div,
-  .wd-sobre-editorial .container > div {
+  .wd-sobre-layout {
     grid-template-columns: 1fr !important;
-    row-gap: 28px !important;
   }
-
-  #sobre .container > div > div:first-child {
-    max-width: 280px !important;
+  .wd-sobre-media,
+  .wd-sobre-photo {
+    width: 260px !important;
+  }
+  .wd-sobre-photo {
+    height: 325px !important;
   }
 }
