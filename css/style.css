@@ -1059,31 +1059,47 @@ img, svg { display: block; max-width: 100%; }
   font-size: 14px;
   margin: 20px 0;
 }
-/* REFINAMENTO SUTIL DO CAMPO DE SELECAO DO CARROSSEL */
+
+/* LAYOUT BRONZEADO MINIMALISTA E NITIDEZ DO CARROSSEL */
+.hero-carousel,
+.carousel {
+  background: #0B0B0B;
+}
+
+/* Remove filtros escuros pesados sobre a foto e preserva nitidez */
+.hero-slide img,
+.carousel-slide img,
+.slide img,
+.hero-slide picture img {
+  opacity: 1 !important;
+  filter: contrast(1.05) saturate(1.04) brightness(1.03) !important;
+  image-rendering: -webkit-optimize-contrast;
+}
+
+.hero-slide::before,
+.hero-slide::after,
+.carousel-slide::before,
+.carousel-slide::after,
+.hero-overlay,
+.carousel-overlay,
+.slide-overlay {
+  background: linear-gradient(
+    180deg,
+    rgba(11, 11, 11, 0.16) 0%,
+    rgba(11, 11, 11, 0.00) 16%,
+    rgba(11, 11, 11, 0.00) 82%,
+    rgba(11, 11, 11, 0.24) 100%
+  ) !important;
+  opacity: 1 !important;
+}
+
+/* Transicao limpa de 500ms entre slides */
 .hero-slide,
 .carousel-slide {
-  transition: opacity 450ms ease, transform 450ms ease !important;
+  transition: opacity 500ms ease, transform 500ms ease !important;
 }
 
-.hero-controls,
-.carousel-controls,
-.hero-nav,
-.carousel-nav {
-  gap: 8px !important;
-  opacity: 0.42;
-  transition: opacity 240ms ease;
-}
-
-.hero-carousel:hover .hero-controls,
-.hero-carousel:hover .carousel-controls,
-.hero:hover .hero-controls,
-.hero-controls:hover,
-.carousel-controls:hover,
-.hero-controls:focus-within,
-.carousel-controls:focus-within {
-  opacity: 0.88;
-}
-
+/* Oculta os botoes redondos de seta para manter o visual limpo */
 .hero-arrow,
 .carousel-arrow,
 .carousel-btn,
@@ -1091,54 +1107,71 @@ img, svg { display: block; max-width: 100%; }
 .hero-next,
 .carousel-prev,
 .carousel-next {
-  width: 28px !important;
-  height: 28px !important;
-  min-width: 28px !important;
-  min-height: 28px !important;
-  padding: 0 !important;
-  font-size: 12px !important;
-  background: rgba(11, 11, 11, 0.18) !important;
-  border: 1px solid rgba(255, 255, 255, 0.14) !important;
-  color: rgba(245, 243, 238, 0.65) !important;
-  box-shadow: none !important;
-  backdrop-filter: blur(4px);
-  transition: border-color 180ms ease, color 180ms ease, background 180ms ease !important;
+  display: none !important;
 }
 
-.hero-arrow:hover,
-.carousel-arrow:hover,
-.carousel-btn:hover,
-.hero-prev:hover,
-.hero-next:hover,
-.carousel-prev:hover,
-.carousel-next:hover {
-  background: rgba(11, 11, 11, 0.36) !important;
-  border-color: rgba(223, 164, 98, 0.45) !important;
-  color: rgba(245, 243, 238, 0.92) !important;
+/* Centraliza os 4 tracos horizontais na parte inferior da imagem */
+.hero-controls,
+.carousel-controls,
+.hero-nav,
+.carousel-nav {
+  position: absolute !important;
+  left: 50% !important;
+  right: auto !important;
+  bottom: 20px !important;
+  transform: translateX(-50%) !important;
+  z-index: 6 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 12px !important;
+  padding: 6px 12px !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  opacity: 0.78;
+  transition: opacity 220ms ease;
+}
+
+.hero-controls:hover,
+.carousel-controls:hover {
+  opacity: 1;
 }
 
 .hero-dots,
 .carousel-dots,
 .hero-indicators,
 .carousel-indicators {
-  gap: 6px !important;
-  padding: 0 4px !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 12px !important;
+  padding: 0 !important;
   background: transparent !important;
   border: none !important;
 }
 
+/* Tracos horizontais na cor bronze/ambar da plataforma (#DFA462) */
 .hero-dot,
 .carousel-dot,
 .hero-indicator,
 .carousel-indicator {
-  width: 5px !important;
-  height: 5px !important;
-  min-width: 5px !important;
+  width: 38px !important;
+  height: 2.5px !important;
+  min-width: 38px !important;
+  min-height: 2.5px !important;
   padding: 0 !important;
-  border-radius: 999px !important;
-  background: rgba(255, 255, 255, 0.22) !important;
+  border-radius: 2px !important;
   border: none !important;
-  transition: width 260ms ease, background 260ms ease, opacity 260ms ease !important;
+  background: rgba(223, 164, 98, 0.30) !important;
+  cursor: pointer !important;
+  transition: background 240ms ease, width 240ms ease, transform 200ms ease !important;
+}
+
+.hero-dot:hover,
+.carousel-dot:hover,
+.hero-indicator:hover,
+.carousel-indicator:hover {
+  background: rgba(223, 164, 98, 0.68) !important;
 }
 
 .hero-dot.is-active,
@@ -1149,15 +1182,33 @@ img, svg { display: block; max-width: 100%; }
 .hero-indicator.active,
 .carousel-indicator.is-active,
 .carousel-indicator.active {
-  width: 18px !important;
+  width: 48px !important;
   height: 3px !important;
-  background: rgba(223, 164, 98, 0.72) !important;
+  background: rgba(223, 164, 98, 0.92) !important;
+  box-shadow: 0 0 8px rgba(223, 164, 98, 0.28);
 }
 
+/* Contador superior discreto em tom bronze claro */
 .hero-counter,
 .slide-counter,
 .carousel-counter {
   font-size: 11px !important;
-  letter-spacing: 0.22em !important;
-  color: rgba(245, 243, 238, 0.45) !important;
+  letter-spacing: 0.24em !important;
+  color: rgba(223, 164, 98, 0.65) !important;
+}
+
+@media (max-width: 640px) {
+  .hero-dot,
+  .carousel-dot,
+  .hero-indicator,
+  .carousel-indicator {
+    width: 26px !important;
+    min-width: 26px !important;
+  }
+  .hero-dot.is-active,
+  .hero-dot.active,
+  .carousel-dot.is-active,
+  .carousel-dot.active {
+    width: 34px !important;
+  }
 }

@@ -272,7 +272,7 @@
     stopAutoplay();
     autoTimer = window.setInterval(function () {
       showSlide(currentSlide + 1);
-    }, 3500);
+    }, 5000);
   }
 
   document.querySelectorAll('.carousel-btn').forEach(function (btn) {
@@ -292,7 +292,7 @@
   });
 
   if (carousel) {
-    carousel.addEventListener('mouseenter', stopAutoplay);
+    carousel.addEventListener('pointerdown', stopAutoplay);
     carousel.addEventListener('mouseleave', startAutoplay);
     carousel.addEventListener('focusin', stopAutoplay);
     carousel.addEventListener('focusout', startAutoplay);
