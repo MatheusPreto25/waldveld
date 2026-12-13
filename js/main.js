@@ -548,3 +548,65 @@
     });
   }
 })();
+
+/* WALDVELD CAROUSEL DOM ENHANCER */
+document.addEventListener('DOMContentLoaded', () => {
+  const carousel = document.querySelector('.wd-hero-carousel');
+  if (!carousel) return;
+
+  const buttons = Array.from(carousel.querySelectorAll('button'));
+  const dots = [];
+  let nextBtn = null;
+
+  buttons.forEach((btn) => {
+    const label = ((btn.getAttribute('aria-label') || '') + ' ' + (btn.textContent || '')).trim().toLowerCase();
+    const isArrow =
+      label.includes('anterior') ||
+      label.includes('próximo') ||
+      label.includes('proximo') ||
+      label.includes('prev') ||
+      label.includes('next') ||
+      label === '<' || label === '>' || label === '‹' || label === '›' || label === '←' || label === '→';
+
+    if (isArrow) {
+      btn.classList.add('wd-hero-arrow');
+      if (label.includes('próximo') || label.includes('proximo') || label.includes('next') || label === '>' || label === '›' || label === '→') {
+        nextBtn = btn;
+      }
+    } else if (btn.hasAttribute('data-slide') || btn.hasAttribute('data-index') || label.includes('slide') || label.includes('ir para')) {
+      btn.classList.add('wd-hero-dot');
+      dots.push(btn);
+    }
+  });
+
+  if (dots.length > 0) {
+    const dotsParent = dots[0].parentElement;
+    if (dotsParent) {
+      dotsParent.classList.add('wd-hero-dots-wrap');
+      const bar = dotsParent.parentElement && dotsParent.parentElement !== carousel ? dotsParent.parentElement : dotsParent;
+      bar.classList.add('wd-hero-controls');
+    }
+
+    // Garante passagem exata a cada 5 segundos mesmo que o script original use outro temporizador
+    let lastAdvance = Date.now();
+    dots.forEach((d) => d.addEventListener('click', () => { lastAdvance = Date.now(); }));
+
+    setInterval(() => {
+      if (document.hidden) return;
+      if (Date.now() - lastAdvance < 4800) return;
+      lastAdvance = Date.now();
+      const activeIdx = dots.findIndex((d) =>
+        d.classList.contains('is-active') ||
+        d.classList.contains('active') ||
+        d.getAttribute('aria-selected') === 'true' ||
+        d.getAttribute('aria-current') === 'true'
+      );
+      if (activeIdx >= 0) {
+        const nextDot = dots[(activeIdx + 1) % dots.length];
+        nextDot.click();
+      } else if (nextBtn) {
+        nextBtn.click();
+      }
+    }, 1000);
+  }
+});
