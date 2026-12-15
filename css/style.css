@@ -1509,59 +1509,62 @@ header button:hover,
     min-height: 92px !important;
   }
 }
-/* HEADER DOURADO E SECAO SOBRE NO FINAL DA PAGINA */
-/* 1. Emblema / icone do header e logomarca WALDVELD em dourado */
+
+/* TEXTOS DO HEADER EM DOURADO E LOGO ORIGINAL */
+/* 1. Mantem a logo em suas cores originais (sem filtro) */
 header img,
 header .logo img,
 header .brand img,
-.site-header img {
-  filter: sepia(1) saturate(3.5) hue-rotate(8deg) brightness(1.03) contrast(1.06) !important;
-  transition: filter 200ms ease, transform 200ms ease !important;
+.site-header img,
+footer img,
+.site-footer img {
+  filter: none !important;
 }
 
-header img:hover,
-.site-header img:hover {
-  filter: sepia(1) saturate(3.9) hue-rotate(10deg) brightness(1.10) contrast(1.06) !important;
-}
-
-header svg,
-.site-header svg {
-  color: #D4AF37 !important;
-}
-
-header svg path,
-header svg circle,
-header svg rect,
-header svg polygon,
-header svg line,
-header svg polyline,
-.site-header svg path,
-.site-header svg circle,
-.site-header svg rect,
-.site-header svg polygon,
-.site-header svg line {
-  stroke: #D4AF37 !important;
-}
-
-header svg [fill]:not([fill="none"]),
-header svg text,
-.site-header svg [fill]:not([fill="none"]),
-.site-header svg text {
-  fill: #E8C766 !important;
-}
-
-/* Nome WALDVELD e destaques do menu superior em tom dourado elegante */
+/* 2. Elementos textuais do header em dourado metalico */
+header a,
+header span,
 header .brand-name,
 header .logo-text,
-header a[href="#topo"],
+header nav a,
+.site-header a,
+.site-header span,
+.site-header nav a {
+  color: #D4AF37 !important;
+  transition: color 180ms ease !important;
+}
+
+/* Destaque dourado claro para o titulo WALDVELD */
+header .brand-name,
+header .logo-text,
+header a[href="#topo"] span,
+header a[href="index.html"] span,
+header a[href="./"] span,
 .site-header .brand-name {
   color: #E8C766 !important;
 }
 
 header nav a:hover,
 header nav a:focus-visible,
+header a:hover,
 .site-header nav a:hover {
-  color: #E8C766 !important;
+  color: #F5DC8A !important;
+}
+
+/* Mantem texto escuro legivel dentro do botao dourado FALAR COMIGO */
+header a[href*="contato"],
+header a[href*="contato"] *,
+header a[href*="falar"],
+header a[href*="falar"] *,
+header .btn,
+header .btn *,
+header .btn-gold,
+header .btn-gold *,
+header .cta-btn,
+header .cta-btn *,
+header button,
+header button * {
+  color: #0B0B0A !important;
 }
 
 header,
@@ -1569,40 +1572,37 @@ header,
   border-bottom: 1px solid rgba(212, 175, 55, 0.24) !important;
 }
 
-/* 2. Faixa escura de pilares abaixo do carrossel e elementos visuais em paletas escuras */
+/* 3. Textos da faixa escura abaixo do carrossel e do rodape em dourado */
+.hero-pillars,
+.hero-pillars span,
+.hero-pillars a,
+.pillars-bar,
+.pillars-bar span,
+.pillars-bar a,
+.domain-bar,
+.domain-bar span,
+.domain-bar a,
+[class*="pillar"] span,
+[class*="pillar"] a,
+[class*="ticker"] span,
+[class*="ticker"] a,
+.wd-hero-carousel + div span,
+.wd-hero-carousel + div a,
+footer a,
+footer span,
+footer .brand-name,
+.site-footer a,
+.site-footer span {
+  color: #D4AF37 !important;
+}
+
 .hero-pillars,
 .pillars-bar,
 .domain-bar,
-.sub-hero,
 [class*="pillar"],
 [class*="ticker"] {
   border-top: 1px solid rgba(212, 175, 55, 0.22) !important;
   border-bottom: 1px solid rgba(212, 175, 55, 0.22) !important;
-}
-
-.hero-pillars svg,
-.pillars-bar svg,
-.domain-bar svg,
-footer svg,
-.site-footer svg,
-[class*="dark"] svg {
-  color: #D4AF37 !important;
-}
-
-.hero-pillars svg path,
-.pillars-bar svg path,
-footer svg path,
-footer svg circle,
-footer svg rect,
-footer svg line,
-.site-footer svg path,
-.site-footer svg circle {
-  stroke: #D4AF37 !important;
-}
-
-footer img,
-.site-footer img {
-  filter: sepia(1) saturate(3.4) hue-rotate(8deg) brightness(1.02) !important;
 }
 
 footer,
@@ -1610,7 +1610,7 @@ footer,
   border-top: 1px solid rgba(212, 175, 55, 0.26) !important;
 }
 
-/* 3. Secao Sobre posicionada ao final da pagina como bloco editorial de autor */
+/* 4. Preserva a secao Sobre posicionada ao final da pagina */
 #sobre,
 .wd-sobre-editorial {
   margin-top: 32px !important;
@@ -1620,4 +1620,99 @@ footer,
 
 #sobre .wd-sobre-layout {
   max-width: 1120px !important;
+}
+/* COMPETENCIAS EM PRETO ESCURO E OVAL EM BRANCO */
+#habilidades {
+  background: #0B0B0A !important;
+  background-color: #0B0B0A !important;
+  color: #F5F3EE !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+
+#habilidades .container {
+  background: transparent !important;
+}
+
+#habilidades .kicker {
+  color: rgba(255, 255, 255, 0.65) !important;
+}
+
+#habilidades .section-title,
+#habilidades h2,
+#habilidades h3 {
+  color: #F5F3EE !important;
+}
+
+#habilidades .section-lead,
+#habilidades p {
+  color: #A5A89F !important;
+}
+
+/* Barra de controles e lado direito das competencias em preto escuro */
+#habilidades .wd-toolbar,
+#habilidades .wd-controls,
+#habilidades .wd-bar,
+#habilidades [class*="toolbar"],
+#habilidades [class*="controls"] {
+  background: #0B0B0A !important;
+  color: #F5F3EE !important;
+}
+
+#habilidades .wd-hint,
+#habilidades #wd-node-count,
+#habilidades span {
+  color: #A5A89F !important;
+}
+
+/* Abas de areas a esquerda em modo escuro */
+#habilidades .wd-tab {
+  background: #121413 !important;
+  color: #E6E4DC !important;
+  border: 1px solid rgba(255, 255, 255, 0.18) !important;
+}
+
+#habilidades .wd-tab:hover {
+  background: #1A1D1B !important;
+  border-color: rgba(255, 255, 255, 0.45) !important;
+  color: #FFFFFF !important;
+}
+
+#habilidades .wd-tab.is-active {
+  background: #1B1E1C !important;
+  border-color: #FFFFFF !important;
+  color: #FFFFFF !important;
+}
+
+/* Botao oval ARVORE: MODO CLARO / DARK MODE */
+#habilidades .wd-theme-btn,
+#wd-theme-toggle {
+  background: #121413 !important;
+  color: #FFFFFF !important;
+  border: 1px solid rgba(255, 255, 255, 0.34) !important;
+}
+
+#habilidades .wd-theme-btn:hover,
+#wd-theme-toggle:hover {
+  background: #1F2220 !important;
+  border-color: #FFFFFF !important;
+  color: #FFFFFF !important;
+}
+
+/* Botao oval AREA ADMIN em branco (substituindo o dourado/amarelo) */
+#habilidades [data-open-admin],
+[data-open-admin],
+#habilidades .wd-admin-btn {
+  background: transparent !important;
+  color: #FFFFFF !important;
+  border: 1px solid rgba(255, 255, 255, 0.80) !important;
+  box-shadow: none !important;
+  transition: background 180ms ease, color 180ms ease, border-color 180ms ease !important;
+}
+
+#habilidades [data-open-admin]:hover,
+[data-open-admin]:hover,
+#habilidades .wd-admin-btn:hover {
+  background: #FFFFFF !important;
+  color: #0B0B0A !important;
+  border-color: #FFFFFF !important;
 }
