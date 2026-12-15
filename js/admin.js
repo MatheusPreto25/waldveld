@@ -88,7 +88,7 @@
     <div class="header-inner">
       <a class="brand" href="../index.html" aria-label="Waldveld, página inicial">
         <span data-wd-logo data-prefix="../" data-size="52">
-          <svg width="52" height="52" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" stroke="#DFA462" stroke-width="1.6" fill="none"/><path d="M19 23 L25.5 41 L32 26 L38.5 41 L45 23" stroke="#DFA462" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+          <svg width="52" height="52" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" stroke="#D4AF37" stroke-width="1.6" fill="none"/><path d="M19 23 L25.5 41 L32 26 L38.5 41 L45 23" stroke="#D4AF37" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
         </span>
         <span style="font-family:'Cormorant Garamond', serif; font-weight:400; font-size:17px; letter-spacing:0.26em; color:var(--text-light);">WALDVELD</span>
       </a>

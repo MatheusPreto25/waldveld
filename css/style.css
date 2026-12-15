@@ -15,7 +15,7 @@
   --stone-on-light: #5D5F58;
   --line-on-dark: rgba(244, 241, 233, 0.14);
   --line-on-light: rgba(14, 15, 13, 0.14);
-  --amber: #DFA462;
+  --amber: #D4AF37;
   --amber-deep: #C6863F;
   --amber-ink: #8A5620;
 
@@ -711,7 +711,7 @@ img, svg { display: block; max-width: 100%; }
 }
 .contact-direct a {
   color: var(--amber);
-  border-bottom: 1px solid rgba(223, 164, 98, 0.45);
+  border-bottom: 1px solid rgba(212, 175, 55, 0.45);
 }
 .btn-copy {
   background: transparent;
@@ -1160,7 +1160,7 @@ img, svg { display: block; max-width: 100%; }
   margin: 0 !important;
   border-radius: 1px !important;
   border: none !important;
-  background: rgba(223, 164, 98, 0.22) !important;
+  background: rgba(212, 175, 55, 0.22) !important;
   font-size: 0 !important;
   color: transparent !important;
   box-shadow: none !important;
@@ -1169,13 +1169,13 @@ img, svg { display: block; max-width: 100%; }
 }
 
 .wd-hero-carousel .wd-hero-dot:hover {
-  background: rgba(223, 164, 98, 0.45) !important;
+  background: rgba(212, 175, 55, 0.45) !important;
 }
 
 .wd-hero-carousel .wd-hero-dot.is-active {
   width: 32px !important;
   height: 2px !important;
-  background: rgba(223, 164, 98, 0.56) !important;
+  background: rgba(212, 175, 55, 0.56) !important;
 }
 
 /* DARK MODE DA ARVORE DE HABILIDADES */
@@ -1303,7 +1303,7 @@ body.dark-mode #sobre .section-title,
   border-radius: 50% !important;
   overflow: hidden !important;
   background: #161816 !important;
-  border: 1.5px solid rgba(223, 164, 98, 0.42) !important;
+  border: 1.5px solid rgba(212, 175, 55, 0.42) !important;
   box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35) !important;
 }
 
@@ -1338,7 +1338,7 @@ body.dark-mode #sobre .section-title,
   display: block !important;
   margin-bottom: 10px !important;
   letter-spacing: 0.22em !important;
-  color: #DFA462 !important;
+  color: #D4AF37 !important;
 }
 
 /* Garante leitura nitida do nome MATHEUS H.P. ALVES */
@@ -1383,4 +1383,241 @@ body.dark-mode #sobre .section-title,
   .wd-sobre-photo {
     height: 220px !important;
   }
+}
+/* DOURADO METALICO E FOTO DE PERFIL REDUZIDA */
+:root {
+  --gold: #D4AF37;
+  --gold-light: #E8C766;
+  --gold-dark: #AA821C;
+}
+
+/* Botao FALAR COMIGO e botoes dourados principais com acabamento metalico */
+header a[href*="contato"],
+header a[href*="falar"],
+header .btn,
+header button,
+.btn-gold,
+.btn-primary,
+.cta-btn {
+  background: linear-gradient(135deg, #E8C766 0%, #D4AF37 52%, #B58E22 100%) !important;
+  color: #0B0B0A !important;
+  border: 1px solid rgba(246, 224, 150, 0.55) !important;
+  box-shadow: 0 4px 14px rgba(212, 175, 55, 0.22) !important;
+  font-weight: 600 !important;
+  transition: filter 180ms ease, transform 180ms ease, box-shadow 180ms ease !important;
+}
+
+header a[href*="contato"]:hover,
+header a[href*="falar"]:hover,
+header .btn:hover,
+header button:hover,
+.btn-gold:hover,
+.btn-primary:hover,
+.cta-btn:hover {
+  filter: brightness(1.07);
+  box-shadow: 0 6px 20px rgba(212, 175, 55, 0.36) !important;
+}
+
+/* Indicadores do carrossel em dourado */
+.wd-hero-carousel .wd-hero-dot {
+  background: rgba(212, 175, 55, 0.28) !important;
+}
+
+.wd-hero-carousel .wd-hero-dot:hover {
+  background: rgba(212, 175, 55, 0.58) !important;
+}
+
+.wd-hero-carousel .wd-hero-dot.is-active {
+  background: #D4AF37 !important;
+  box-shadow: 0 0 8px rgba(212, 175, 55, 0.40) !important;
+}
+
+/* Kickers e acentos em dourado */
+.kicker,
+.wd-sobre-content .kicker {
+  color: #D4AF37 !important;
+}
+
+/* Secao Sobre: espacamento limpo e foto circular bem menor (108px) */
+#sobre,
+.wd-sobre-editorial {
+  padding: 76px 0 68px 0 !important;
+}
+
+.wd-sobre-layout {
+  display: grid !important;
+  grid-template-columns: 140px minmax(0, 1fr) !important;
+  column-gap: 32px !important;
+  row-gap: 18px !important;
+  align-items: start !important;
+}
+
+.wd-sobre-media {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  width: 140px !important;
+  margin: 0 !important;
+}
+
+.wd-sobre-photo {
+  display: block !important;
+  width: 108px !important;
+  height: 108px !important;
+  min-width: 108px !important;
+  min-height: 108px !important;
+  aspect-ratio: 1 / 1 !important;
+  border-radius: 50% !important;
+  overflow: hidden !important;
+  background: #141614 !important;
+  border: 1.5px solid rgba(212, 175, 55, 0.58) !important;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.42) !important;
+}
+
+.wd-sobre-photo img {
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  object-position: center 22% !important;
+  border-radius: 50% !important;
+}
+
+.wd-sobre-caption {
+  margin-top: 10px !important;
+  text-align: center !important;
+  font-size: 9.5px !important;
+  line-height: 1.45 !important;
+  letter-spacing: 0.14em !important;
+  text-transform: uppercase !important;
+  color: #9A9C94 !important;
+  max-width: 140px !important;
+}
+
+@media (max-width: 860px) {
+  .wd-sobre-layout {
+    grid-template-columns: 1fr !important;
+    justify-items: center !important;
+  }
+  .wd-sobre-media {
+    width: 120px !important;
+  }
+  .wd-sobre-photo {
+    width: 92px !important;
+    height: 92px !important;
+    min-width: 92px !important;
+    min-height: 92px !important;
+  }
+}
+/* HEADER DOURADO E SECAO SOBRE NO FINAL DA PAGINA */
+/* 1. Emblema / icone do header e logomarca WALDVELD em dourado */
+header img,
+header .logo img,
+header .brand img,
+.site-header img {
+  filter: sepia(1) saturate(3.5) hue-rotate(8deg) brightness(1.03) contrast(1.06) !important;
+  transition: filter 200ms ease, transform 200ms ease !important;
+}
+
+header img:hover,
+.site-header img:hover {
+  filter: sepia(1) saturate(3.9) hue-rotate(10deg) brightness(1.10) contrast(1.06) !important;
+}
+
+header svg,
+.site-header svg {
+  color: #D4AF37 !important;
+}
+
+header svg path,
+header svg circle,
+header svg rect,
+header svg polygon,
+header svg line,
+header svg polyline,
+.site-header svg path,
+.site-header svg circle,
+.site-header svg rect,
+.site-header svg polygon,
+.site-header svg line {
+  stroke: #D4AF37 !important;
+}
+
+header svg [fill]:not([fill="none"]),
+header svg text,
+.site-header svg [fill]:not([fill="none"]),
+.site-header svg text {
+  fill: #E8C766 !important;
+}
+
+/* Nome WALDVELD e destaques do menu superior em tom dourado elegante */
+header .brand-name,
+header .logo-text,
+header a[href="#topo"],
+.site-header .brand-name {
+  color: #E8C766 !important;
+}
+
+header nav a:hover,
+header nav a:focus-visible,
+.site-header nav a:hover {
+  color: #E8C766 !important;
+}
+
+header,
+.site-header {
+  border-bottom: 1px solid rgba(212, 175, 55, 0.24) !important;
+}
+
+/* 2. Faixa escura de pilares abaixo do carrossel e elementos visuais em paletas escuras */
+.hero-pillars,
+.pillars-bar,
+.domain-bar,
+.sub-hero,
+[class*="pillar"],
+[class*="ticker"] {
+  border-top: 1px solid rgba(212, 175, 55, 0.22) !important;
+  border-bottom: 1px solid rgba(212, 175, 55, 0.22) !important;
+}
+
+.hero-pillars svg,
+.pillars-bar svg,
+.domain-bar svg,
+footer svg,
+.site-footer svg,
+[class*="dark"] svg {
+  color: #D4AF37 !important;
+}
+
+.hero-pillars svg path,
+.pillars-bar svg path,
+footer svg path,
+footer svg circle,
+footer svg rect,
+footer svg line,
+.site-footer svg path,
+.site-footer svg circle {
+  stroke: #D4AF37 !important;
+}
+
+footer img,
+.site-footer img {
+  filter: sepia(1) saturate(3.4) hue-rotate(8deg) brightness(1.02) !important;
+}
+
+footer,
+.site-footer {
+  border-top: 1px solid rgba(212, 175, 55, 0.26) !important;
+}
+
+/* 3. Secao Sobre posicionada ao final da pagina como bloco editorial de autor */
+#sobre,
+.wd-sobre-editorial {
+  margin-top: 32px !important;
+  padding: 64px 0 72px 0 !important;
+  border-top: 1px solid rgba(212, 175, 55, 0.26) !important;
+}
+
+#sobre .wd-sobre-layout {
+  max-width: 1120px !important;
 }

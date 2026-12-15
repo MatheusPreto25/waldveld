@@ -4,14 +4,14 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Waldveld — Matheus H.P. Alves</title>
-  <link rel="stylesheet" href="css/style.css?v=14">
+  <link rel="stylesheet" href="css/style.css?v=16">
 </head>
 <body id="topo">
   <header class="site-header">
     <div class="header-inner">
       <a class="brand" href="#topo" aria-label="Waldveld, página inicial">
         <span data-wd-logo data-prefix="" data-size="64">
-          <svg class="seal-svg" width="64" height="64" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" stroke="#DFA462" stroke-width="1.6" fill="none"/><path d="M19 23 L25.5 41 L32 26 L38.5 41 L45 23" stroke="#DFA462" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/><line x1="20" y1="31" x2="44" y2="31" stroke="#DFA462" stroke-width="1.3"/><line x1="21.5" y1="34" x2="42.5" y2="34" stroke="#DFA462" stroke-width="1.3"/></svg>
+          <svg class="seal-svg" width="64" height="64" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" stroke="#D4AF37" stroke-width="1.6" fill="none"/><path d="M19 23 L25.5 41 L32 26 L38.5 41 L45 23" stroke="#D4AF37" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/><line x1="20" y1="31" x2="44" y2="31" stroke="#D4AF37" stroke-width="1.3"/><line x1="21.5" y1="34" x2="42.5" y2="34" stroke="#D4AF37" stroke-width="1.3"/></svg>
         </span>
         <span style="font-family:'Cormorant Garamond', serif; font-weight:400; font-size:20px; letter-spacing:0.28em; color:var(--text-light);">WALDVELD</span>
       </a>
@@ -60,24 +60,6 @@
 
   <main>
     <!-- Faixa Sobre (Warm Paper #F4F1E9) -->
-    <section id="sobre" class="about-section wd-sobre-editorial">
-    <div class="container">
-      <div class="wd-sobre-layout">
-        <div class="wd-sobre-media">
-          <div class="wd-sobre-photo">
-            <img src="img/foto-perfil.png" alt="Retrato de Matheus H.P. Alves">
-          </div>
-          <p class="wd-sobre-caption">MATHEUS H.P. ALVES · ENGENHARIA, DADOS, SAÚDE E TELECOM</p>
-        </div>
-        <div class="wd-sobre-content">
-          <span class="kicker">Sobre</span>
-          <h1 class="section-title">Matheus H.P. Alves</h1>
-          <p>Atuo na interseção entre Engenharia da Computação, Engenharia de Dados, Saúde e Telecomunicações, conectando infraestrutura confiável a decisões orientadas por evidências.</p>
-          <p>Use o scroll do mouse (ou pinça no celular/iPad) sobre o mapa abaixo para ampliar qualquer ramo vetorialmente, ou clique em um nó para abrir sua página dedicada.</p>
-        </div>
-      </div>
-    </div>
-  </section>
 
     <!-- Faixa Mapa Radial (Soft Ivory Paper #FBFAF6 - 100% organico) -->
     <section id="habilidades" class="wd-organic-section">
@@ -177,7 +159,7 @@
                     <button type="button" class="wd-swatch" data-color="#2563EB" style="background:#2563EB;" title="Azul"></button>
                     <button type="button" class="wd-swatch" data-color="#DC2626" style="background:#DC2626;" title="Vermelho"></button>
                     <button type="button" class="wd-swatch" data-color="#0E9F6E" style="background:#0E9F6E;" title="Verde"></button>
-                    <button type="button" class="wd-swatch" data-color="#DFA462" style="background:#DFA462;" title="Âmbar"></button>
+                    <button type="button" class="wd-swatch" data-color="#D4AF37" style="background:#D4AF37;" title="Âmbar"></button>
                     <button type="button" class="wd-swatch" data-color="#0891B2" style="background:#0891B2;" title="Ciano"></button>
                     <button type="button" class="wd-swatch" data-color="#7C3AED" style="background:#7C3AED;" title="Roxo"></button>
                     <button type="button" class="wd-swatch" data-color="#143726" style="background:#143726;" title="Floresta"></button>
@@ -256,7 +238,26 @@
         </div>
       </div>
     </section>
-  </main>
+  
+<section id="sobre" class="about-section wd-sobre-editorial">
+    <div class="container">
+      <div class="wd-sobre-layout">
+        <div class="wd-sobre-media">
+          <div class="wd-sobre-photo">
+            <img src="img/foto-perfil.png" alt="Retrato de Matheus H.P. Alves">
+          </div>
+          <p class="wd-sobre-caption">MATHEUS H.P. ALVES · ENGENHARIA, DADOS, SAÚDE E TELECOM</p>
+        </div>
+        <div class="wd-sobre-content">
+          <span class="kicker">Sobre</span>
+          <h1 class="section-title">Matheus H.P. Alves</h1>
+          <p>Atuo na interseção entre Engenharia da Computação, Engenharia de Dados, Saúde e Telecomunicações, conectando infraestrutura confiável a decisões orientadas por evidências.</p>
+          <p>Use o scroll do mouse (ou pinça no celular/iPad) sobre o mapa abaixo para ampliar qualquer ramo vetorialmente, ou clique em um nó para abrir sua página dedicada.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
 
   <!-- Modal Login Admin -->
   <div class="wd-modal-backdrop" id="wd-login-modal" role="dialog" aria-modal="true" aria-labelledby="wd-login-title">
@@ -266,7 +267,7 @@
       <form id="wd-login-form">
         <label class="wd-field">Usuário<input type="text" id="adm-user" autocomplete="username" required placeholder="matheus"></label>
         <label class="wd-field">Senha<input type="password" id="adm-pass" autocomplete="current-password" required placeholder="••••••••"></label>
-        <p id="wd-login-error" style="color:#DFA462;font-size:12px;font-weight:500;margin-bottom:10px;"></p>
+        <p id="wd-login-error" style="color:#D4AF37;font-size:12px;font-weight:500;margin-bottom:10px;"></p>
         <div style="display:flex;justify-content:flex-end;gap:8px;">
           <button type="button" class="wd-btn wd-btn--ghost" id="wd-login-close">Cancelar</button>
           <button type="submit" class="btn-amber">Entrar</button>
@@ -330,7 +331,7 @@
     <div class="container">
       <div class="footer-bottom">
         <span>&copy; 2026 Matheus H.P. Alves &middot; Waldveld</span>
-        <span><button type="button" data-open-admin style="background:none;border:none;color:#DFA462;font:inherit;cursor:pointer;letter-spacing:0.14em;text-transform:uppercase;">Área Admin</button></span>
+        <span><button type="button" data-open-admin style="background:none;border:none;color:#D4AF37;font:inherit;cursor:pointer;letter-spacing:0.14em;text-transform:uppercase;">Área Admin</button></span>
       </div>
     </div>
   </footer>
@@ -361,7 +362,7 @@
       `).join('');
     });
   </script>
-  <script src="js/main.js?v=7" defer></script>
+  <script src="js/main.js?v=16" defer></script>
   <script src="js/carousel-5s.js?v=7"></script>
 </body>
 </html>
