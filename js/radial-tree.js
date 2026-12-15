@@ -2,9 +2,9 @@
   const SVG_NS = 'http://www.w3.org/2000/svg';
 
   const ICONS = {
-    cpu: (c) => `<rect x="-8" y="-8" width="16" height="16" rx="2.5" fill="none" stroke="${c}" stroke-width="1.8"/><circle cx="0" cy="0" r="2.5" fill="${c}"/>`,
+    cpu: (c) => `<rect x="-8" y="-8" width="16" height="16" rx="1.5" fill="none" stroke="${c}" stroke-width="1.8"/><circle cx="0" cy="0" r="2.5" fill="${c}"/>`,
     code: (c) => `<path d="M-7 -4 L-2 0 L-7 4 M0 4 L7 4" fill="none" stroke="${c}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>`,
-    server: (c) => `<rect x="-8" y="-7" width="16" height="6" rx="1.5" fill="none" stroke="${c}" stroke-width="1.8"/><rect x="-8" y="1" width="16" height="6" rx="1.5" fill="none" stroke="${c}" stroke-width="1.8"/>`,
+    server: (c) => `<rect x="-8" y="-7" width="16" height="6" rx="1" fill="none" stroke="${c}" stroke-width="1.8"/><rect x="-8" y="1" width="16" height="6" rx="1" fill="none" stroke="${c}" stroke-width="1.8"/>`,
     shield: (c) => `<path d="M0 -9 L7 -6 V0 C7 5 0 9 0 9 C0 9 -7 5 -7 0 V-6 Z" fill="none" stroke="${c}" stroke-width="1.8"/>`,
     database: (c) => `<ellipse cx="0" cy="-6" rx="8" ry="3" fill="none" stroke="${c}" stroke-width="1.8"/><path d="M-8 -6 V0 C-8 2 8 2 8 0 V-6 M-8 0 V6 C-8 8 8 8 8 6 V0" fill="none" stroke="${c}" stroke-width="1.8"/>`,
     heart: (c) => `<path d="M0 -8 V8 M-8 0 H8" stroke="${c}" stroke-width="2.4" stroke-linecap="round"/>`,
@@ -76,7 +76,7 @@
 
     const isDark = options.darkMode !== undefined
       ? Boolean(options.darkMode)
-      : (localStorage.getItem('waldveld_tree_theme') === 'dark');
+      : (localStorage.getItem('waldveld_tree_theme') !== 'light');
 
     const onSelectNode = options.onSelectNode || null;
     const selectedId = options.selectedId || null;
@@ -85,14 +85,13 @@
     const resetBtn = options.resetBtn || null;
     const viewportEl = containerEl.closest('.wd-viewport, [class*="viewport"]') || containerEl.parentElement;
 
-    // Aplica fundo preto puro (#070808) diretamente na moldura da arvore no Dark Mode
     [containerEl, viewportEl].forEach((box) => {
       if (!box || box.id === 'habilidades' || box === document.body) return;
       box.classList.toggle('is-dark-tree', isDark);
       if (isDark) {
-        box.style.setProperty('background', '#070808', 'important');
-        box.style.setProperty('background-color', '#070808', 'important');
-        box.style.setProperty('border-color', 'rgba(255, 255, 255, 0.18)', 'important');
+        box.style.setProperty('background', '#04070A', 'important');
+        box.style.setProperty('background-color', '#04070A', 'important');
+        box.style.setProperty('border-color', 'rgba(0, 243, 255, 0.24)', 'important');
       } else {
         box.style.removeProperty('background');
         box.style.removeProperty('background-color');
@@ -127,8 +126,7 @@
     }, containerEl);
 
     if (isDark) {
-      svg.style.setProperty('background', '#070808', 'important');
-      svg.style.setProperty('background-color', '#070808', 'important');
+      svg.style.setProperty('background', '#04070A', 'important');
     }
 
     const defs = el('defs', null, svg);
@@ -140,14 +138,30 @@
     const nodesLayer = el('g', null, camera);
     const labelsLayer = el('g', null, camera);
 
+    // Aneis HUD de radar e reticulas
     for (let d = 1; d <= depthCount; d++) {
       el('circle', {
         cx: 0, cy: 0, r: getRadius(d),
         fill: 'none',
-        stroke: isDark ? 'rgba(255, 255, 255, 0.22)' : '#E8E5DC',
-        'stroke-width': 1.25,
-        'stroke-dasharray': '4 6'
+        stroke: isDark ? 'rgba(0, 243, 255, 0.22)' : '#E8E5DC',
+        'stroke-width': 1.2,
+        'stroke-dasharray': isDark ? '6 6' : '4 6'
       }, guidesLayer);
+    }
+
+    if (isDark) {
+      el('circle', {
+        cx: 0, cy: 0, r: R_RING + 26,
+        fill: 'none',
+        stroke: 'rgba(0, 243, 255, 0.34)',
+        'stroke-width': 1,
+        'stroke-dasharray': '14 8 2 8'
+      }, guidesLayer);
+
+      // Eixos de mira HUD
+      const axisLen = getRadius(depthCount) + 40;
+      el('line', { x1: -axisLen, y1: 0, x2: axisLen, y2: 0, stroke: 'rgba(0, 243, 255, 0.08)', 'stroke-width': 1 }, guidesLayer);
+      el('line', { x1: 0, y1: -axisLen, x2: 0, y2: axisLen, stroke: 'rgba(0, 243, 255, 0.08)', 'stroke-width': 1 }, guidesLayer);
     }
 
     const GAP = treeData.length > 1 ? 0.09 : 0;
@@ -166,17 +180,17 @@
 
     el('circle', {
       cx: 0, cy: 0, r: 86,
-      fill: isDark ? '#070808' : '#FFFFFF',
-      stroke: isDark ? '#FFFFFF' : '#E2DFD5',
-      'stroke-width': 1.8
+      fill: isDark ? '#050A0F' : '#FFFFFF',
+      stroke: isDark ? '#00F3FF' : '#E2DFD5',
+      'stroke-width': isDark ? 1.8 : 1.6
     }, ringLayer);
 
     const centerKicker = el('text', {
       x: 0, y: -22, 'text-anchor': 'middle', 'font-size': 10.5, 'font-weight': 600,
-      'letter-spacing': 1.6,
-      fill: isDark ? 'rgba(255, 255, 255, 0.75)' : '#5D5F58'
+      'letter-spacing': 1.8,
+      fill: isDark ? '#00F3FF' : '#5D5F58'
     }, ringLayer);
-    centerKicker.textContent = 'ÁREA · 1º NÍVEL';
+    centerKicker.textContent = 'SYS // 01';
 
     const centerTitle = el('text', {
       x: 0, y: 5, 'text-anchor': 'middle', 'font-size': 18, 'font-weight': 600,
@@ -186,7 +200,7 @@
 
     const centerSub = el('text', {
       x: 0, y: 28, 'text-anchor': 'middle', 'font-size': 12.5,
-      fill: isDark ? 'rgba(255, 255, 255, 0.80)' : '#5D5F58'
+      fill: isDark ? '#8CEEFF' : '#5D5F58'
     }, ringLayer);
     centerSub.textContent = treeData[0].title;
 
@@ -207,12 +221,12 @@
       const midA = (startA + endA) / 2;
       cursorAngle = endA + GAP;
 
-      const sectorColor = isDark ? '#FFFFFF' : (sector.color || '#2563EB');
+      const sectorColor = isDark ? '#00F3FF' : (sector.color || '#2563EB');
       const gradId = 'wd-grad-' + sector.id + '-' + sIdx;
       const grad = el('radialGradient', {
         id: gradId, cx: 0, cy: 0, r: maxRadius, gradientUnits: 'userSpaceOnUse'
       }, defs);
-      el('stop', { offset: '18%', 'stop-color': sectorColor, 'stop-opacity': isDark ? '0.09' : '0.11' }, grad);
+      el('stop', { offset: '18%', 'stop-color': sectorColor, 'stop-opacity': isDark ? '0.16' : '0.11' }, grad);
       el('stop', { offset: '100%', 'stop-color': sectorColor, 'stop-opacity': '0' }, grad);
 
       const wStart = startA - GAP / 2;
@@ -240,20 +254,20 @@
         class: 'wd-arc',
         d: `M ${ax1.toFixed(1)} ${ay1.toFixed(1)} A ${R_RING} ${R_RING} 0 ${arcLarge} 1 ${ax2.toFixed(1)} ${ay2.toFixed(1)}`,
         fill: 'none',
-        stroke: isDark ? '#FFFFFF' : sectorColor,
-        'stroke-opacity': isDark ? '0.95' : '1',
+        stroke: isDark ? '#00F3FF' : sectorColor,
+        'stroke-opacity': isDark ? '0.92' : '1',
         'stroke-width': 17
       }, ringLayer);
 
-      arc.addEventListener('mouseenter', () => activateSector(sector.id, 'ÁREA · 1º NÍVEL', sector.shortTitle || sector.title, sector.title));
-      arc.addEventListener('click', () => activateSector(sector.id, 'ÁREA · 1º NÍVEL', sector.shortTitle || sector.title, sector.title));
+      arc.addEventListener('mouseenter', () => activateSector(sector.id, 'SYS // 01', sector.shortTitle || sector.title, sector.title));
+      arc.addEventListener('click', () => activateSector(sector.id, 'SYS // 01', sector.shortTitle || sector.title, sector.title));
 
       if (tabsEl) {
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'wd-tab' + (sIdx === 0 ? ' is-active' : '');
-        btn.innerHTML = `<span class="wd-legend-dot" style="background:${sector.color || '#2563EB'};"></span>${sector.shortTitle || sector.title}`;
-        btn.addEventListener('click', () => activateSector(sector.id, 'ÁREA · 1º NÍVEL', sector.shortTitle || sector.title, sector.title));
+        btn.innerHTML = `<span class="wd-legend-dot" style="background:${isDark ? '#00F3FF' : (sector.color || '#2563EB')};"></span>${sector.shortTitle || sector.title}`;
+        btn.addEventListener('click', () => activateSector(sector.id, 'SYS // 01', sector.shortTitle || sector.title, sector.title));
         tabsEl.appendChild(btn);
         tabsMap.set(sector.id, btn);
       }
@@ -264,7 +278,7 @@
         const radius = getRadius(depth);
         const nx = Math.cos(angle) * radius;
         const ny = Math.sin(angle) * radius;
-        const strokeColor = isDark ? '#FFFFFF' : (node.color || sectorColor);
+        const strokeColor = isDark ? '#00F3FF' : (node.color || sectorColor);
         const isRoot = depth === 1;
         const hasChildren = node.children && node.children.length > 0;
         const circleR = isRoot ? 26 : (depth === 2 ? 21 : (depth === 3 ? 18 : 16));
@@ -277,8 +291,8 @@
           x1: parentPos.x.toFixed(1), y1: parentPos.y.toFixed(1),
           x2: nx.toFixed(1), y2: ny.toFixed(1),
           stroke: strokeColor,
-          'stroke-width': isRoot ? 2.4 : (depth === 2 ? 2.0 : 1.7),
-          'stroke-opacity': isDark ? (isRoot ? 0.95 : 0.85) : (isRoot ? 0.95 : 0.82)
+          'stroke-width': isRoot ? 2.2 : (depth === 2 ? 1.8 : 1.5),
+          'stroke-opacity': isDark ? (isRoot ? 0.92 : 0.72) : (isRoot ? 0.95 : 0.82)
         }, linesLayer);
 
         const g = el('g', {
@@ -292,19 +306,20 @@
         el('circle', {
           class: 'wd-node-halo',
           cx: 0, cy: 0, r: circleR + 7,
-          fill: 'none', stroke: strokeColor, 'stroke-width': 2.0
+          fill: 'none', stroke: strokeColor, 'stroke-width': 1.8,
+          'stroke-dasharray': isDark ? '5 3' : 'none'
         }, g);
 
         el('circle', {
           cx: 0, cy: 0, r: circleR,
-          fill: isDark ? (isRoot ? '#FFFFFF' : '#070808') : (isRoot ? strokeColor : '#FFFFFF'),
-          stroke: isDark ? '#FFFFFF' : (isRoot ? '#FFFFFF' : strokeColor),
-          'stroke-width': isRoot ? 2.6 : 2.3
+          fill: isDark ? (isRoot ? '#00F3FF' : '#04070A') : (isRoot ? strokeColor : '#FFFFFF'),
+          stroke: isDark ? '#00F3FF' : (isRoot ? '#FFFFFF' : strokeColor),
+          'stroke-width': isRoot ? 2.4 : 2.1
         }, g);
 
         const iconFn = ICONS[node.icon] || ICONS.layers;
         const iconHolder = el('g', { transform: `scale(${iconScale})` }, g);
-        const iconColor = isDark ? (isRoot ? '#070808' : '#FFFFFF') : (isRoot ? '#FFFFFF' : strokeColor);
+        const iconColor = isDark ? (isRoot ? '#04070A' : '#00F3FF') : (isRoot ? '#FFFFFF' : strokeColor);
         iconHolder.innerHTML = iconFn(iconColor);
 
         const ux = Math.cos(angle);
@@ -337,7 +352,7 @@
 
         pendingLabels.push({ lx, ly, anchor, lines, isRoot, depth, ny });
 
-        const kickerLabel = depth === 1 ? 'ÁREA · 1º NÍVEL' : `${depth}º NÍVEL · RAMO`;
+        const kickerLabel = depth === 1 ? 'SYS // 01' : `NODE // 0${depth}`;
         const handleHover = () => activateSector(sector.id, kickerLabel, node.shortTitle || node.title, node.subtitle || sector.title);
 
         g.addEventListener('mouseenter', handleHover);
@@ -411,7 +426,7 @@
         x: item.lx.toFixed(1),
         y: testY.toFixed(1),
         'text-anchor': item.anchor,
-        fill: isDark ? '#FFFFFF' : '#0E0F0D',
+        fill: isDark ? '#F0F6FC' : '#0E0F0D',
         style: `font-size:${fontSize}px;`
       }, labelsLayer);
 
@@ -430,7 +445,7 @@
     svg.setAttribute('viewBox', `${vbX} ${vbY} ${vbW} ${vbH}`);
 
     if (countEl) {
-      countEl.textContent = `${totalNodes} nós · ${depthCount} camadas`;
+      countEl.textContent = `[ ${totalNodes} NODES // ${depthCount} LAYERS ]`;
     }
 
     const cam = { x: 0, y: 0, k: 1 };
