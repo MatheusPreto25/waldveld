@@ -1652,39 +1652,39 @@ footer,
   border-color: #FFFFFF !important;
 }
 
-/* CYBERPUNK TACTICAL HUD THEME - WALDVELD */
-@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Rajdhani:wght@500;600;700&display=swap');
+
+/* MINIMALIST MONOCHROME HUD THEME - WALDVELD */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
 
 :root {
-  --cyber-bg: #04070A;
-  --cyber-surface: #070D14;
-  --cyber-panel: #0A131D;
-  --cyber-cyan: #00F3FF;
-  --cyber-cyan-dim: rgba(0, 243, 255, 0.24);
-  --cyber-cyan-glow: rgba(0, 243, 255, 0.42);
-  --cyber-text: #F0F6FC;
-  --cyber-muted: #8FA3B8;
+  --hud-bg: #030303;
+  --hud-surface: #070707;
+  --hud-line: rgba(255, 255, 255, 0.14);
+  --hud-line-strong: rgba(255, 255, 255, 0.45);
+  --hud-white: #FFFFFF;
+  --hud-silver: #A1A5AC;
+  --hud-muted: #6E7279;
 }
 
-/* Base escura com grade HUD sutil em todo o blog */
+/* Base preta pura e minimalista sem grade carregada */
 html, body {
-  background-color: #04070A !important;
-  background-image:
-    linear-gradient(rgba(0, 243, 255, 0.03) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(0, 243, 255, 0.03) 1px, transparent 1px) !important;
-  background-size: 44px 44px !important;
-  color: #F0F6FC !important;
+  background: #030303 !important;
+  background-color: #030303 !important;
+  background-image: none !important;
+  color: #F3F4F6 !important;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif !important;
 }
 
 main, section, article {
   background-color: transparent !important;
-  color: #F0F6FC !important;
+  color: #F3F4F6 !important;
 }
 
-/* Tipografia HUD nos titulos e tags tecnicas */
+/* Tipografia limpa, geometrica e espacada */
 h1, h2, h3, .section-title {
-  font-family: 'Rajdhani', 'Segoe UI', sans-serif !important;
-  letter-spacing: 0.08em !important;
+  font-family: 'Inter', sans-serif !important;
+  font-weight: 400 !important;
+  letter-spacing: 0.12em !important;
   text-transform: uppercase !important;
   color: #FFFFFF !important;
 }
@@ -1701,26 +1701,28 @@ time {
 }
 
 .kicker {
-  color: #00F3FF !important;
-  letter-spacing: 0.22em !important;
+  color: #9CA3AF !important;
+  font-size: 11px !important;
+  letter-spacing: 0.24em !important;
 }
 
 .kicker::before {
-  content: "// ";
-  color: rgba(0, 243, 255, 0.65);
+  content: "";
 }
 
 p {
-  color: #B4C2D0 !important;
+  color: #A1A5AC !important;
+  font-weight: 300 !important;
+  line-height: 1.75 !important;
 }
 
-/* 1. Header Cyberpunk HUD: logo original, WALDVELD em branco, links em ciano */
+/* 1. Header minimalista: logo original, WALDVELD em branco, links em prata/branco */
 header,
 .site-header {
-  background: rgba(4, 7, 10, 0.92) !important;
-  backdrop-filter: blur(10px) !important;
-  border-bottom: 1px solid rgba(0, 243, 255, 0.28) !important;
-  box-shadow: 0 4px 24px rgba(0, 243, 255, 0.06) !important;
+  background: rgba(3, 3, 3, 0.94) !important;
+  backdrop-filter: blur(8px) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12) !important;
+  box-shadow: none !important;
 }
 
 header img,
@@ -1732,16 +1734,17 @@ footer img,
 
 header nav a,
 .site-header nav a {
-  color: #00F3FF !important;
-  font-size: 11.5px !important;
-  letter-spacing: 0.16em !important;
-  transition: color 180ms ease, text-shadow 180ms ease !important;
+  color: #9CA3AF !important;
+  font-size: 11px !important;
+  letter-spacing: 0.18em !important;
+  text-shadow: none !important;
+  transition: color 180ms ease !important;
 }
 
 header nav a:hover,
 .site-header nav a:hover {
   color: #FFFFFF !important;
-  text-shadow: 0 0 10px rgba(0, 243, 255, 0.75) !important;
+  text-shadow: none !important;
 }
 
 /* Nome WALDVELD em branco puro */
@@ -1760,26 +1763,28 @@ header a[href="index.html"] *,
 .site-header .brand,
 .site-header .brand * {
   color: #FFFFFF !important;
-  font-family: 'Rajdhani', sans-serif !important;
-  font-weight: 700 !important;
-  letter-spacing: 0.24em !important;
+  font-family: 'Inter', sans-serif !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.28em !important;
 }
 
-/* Botao FALAR COMIGO com recorte chanfrado cyberpunk */
+/* Botao FALAR COMIGO: linha fina branca minimalista */
 header a[href*="contato"],
 header a[href*="falar"],
 header .btn,
 header .cta-btn,
 header button {
-  background: #00F3FF !important;
-  color: #04070A !important;
-  border: 1px solid #8CEEFF !important;
+  background: transparent !important;
+  color: #FFFFFF !important;
+  border: 1px solid rgba(255, 255, 255, 0.72) !important;
   border-radius: 2px !important;
-  clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px) !important;
+  clip-path: none !important;
   font-family: 'JetBrains Mono', monospace !important;
-  font-weight: 600 !important;
-  box-shadow: 0 0 18px rgba(0, 243, 255, 0.32) !important;
-  transition: filter 180ms ease, box-shadow 180ms ease !important;
+  font-size: 11px !important;
+  font-weight: 400 !important;
+  letter-spacing: 0.16em !important;
+  box-shadow: none !important;
+  transition: background 180ms ease, color 180ms ease, border-color 180ms ease !important;
 }
 
 header a[href*="contato"] *,
@@ -1787,45 +1792,48 @@ header a[href*="falar"] *,
 header .btn *,
 header .cta-btn *,
 header button * {
-  color: #04070A !important;
+  color: inherit !important;
 }
 
 header a[href*="contato"]:hover,
 header a[href*="falar"]:hover,
 header .btn:hover,
 header button:hover {
-  filter: brightness(1.12);
-  box-shadow: 0 0 26px rgba(0, 243, 255, 0.58) !important;
+  background: #FFFFFF !important;
+  color: #030303 !important;
+  border-color: #FFFFFF !important;
+  filter: none !important;
+  box-shadow: none !important;
 }
 
-/* 2. Carrossel: indicadores finos em ciano neon */
+/* 2. Carrossel e faixa de pilares minimalistas */
 .wd-hero-carousel {
-  border-bottom: 1px solid rgba(0, 243, 255, 0.26) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12) !important;
 }
 
 .wd-hero-carousel .wd-hero-dot {
-  background: rgba(0, 243, 255, 0.26) !important;
+  background: rgba(255, 255, 255, 0.24) !important;
   border-radius: 0 !important;
+  box-shadow: none !important;
 }
 
 .wd-hero-carousel .wd-hero-dot:hover {
-  background: rgba(0, 243, 255, 0.62) !important;
+  background: rgba(255, 255, 255, 0.55) !important;
 }
 
 .wd-hero-carousel .wd-hero-dot.is-active {
-  background: #00F3FF !important;
-  box-shadow: 0 0 10px rgba(0, 243, 255, 0.65) !important;
+  background: #FFFFFF !important;
+  box-shadow: none !important;
 }
 
-/* Faixa de pilares abaixo do carrossel */
 .hero-pillars,
 .pillars-bar,
 .domain-bar,
 [class*="pillar"],
 [class*="ticker"] {
-  background: #060B11 !important;
-  border-top: 1px solid rgba(0, 243, 255, 0.22) !important;
-  border-bottom: 1px solid rgba(0, 243, 255, 0.22) !important;
+  background: #030303 !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.12) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12) !important;
 }
 
 .hero-pillars span,
@@ -1838,42 +1846,46 @@ header button:hover {
 [class*="pillar"] a,
 [class*="ticker"] span,
 [class*="ticker"] a {
-  color: #00F3FF !important;
+  color: #9CA3AF !important;
   font-family: 'JetBrains Mono', monospace !important;
-  font-size: 11px !important;
+  font-size: 10.5px !important;
+  letter-spacing: 0.18em !important;
 }
 
 /* 3. Secao Mapa Radial de Competencias (#habilidades) */
 #habilidades {
-  background: #04070A !important;
-  border-top: 1px solid rgba(0, 243, 255, 0.22) !important;
-  border-bottom: 1px solid rgba(0, 243, 255, 0.22) !important;
+  background: #030303 !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.10) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.10) !important;
 }
 
 #habilidades .wd-tab {
-  background: #070D14 !important;
-  color: #B4C2D0 !important;
-  border: 1px solid rgba(0, 243, 255, 0.24) !important;
+  background: transparent !important;
+  color: #9CA3AF !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
   border-radius: 2px !important;
   font-family: 'JetBrains Mono', monospace !important;
+  font-size: 11px !important;
+  box-shadow: none !important;
 }
 
 #habilidades .wd-tab:hover,
 #habilidades .wd-tab.is-active {
-  background: rgba(0, 243, 255, 0.12) !important;
-  border-color: #00F3FF !important;
+  background: rgba(255, 255, 255, 0.08) !important;
+  border-color: rgba(255, 255, 255, 0.72) !important;
   color: #FFFFFF !important;
-  box-shadow: 0 0 12px rgba(0, 243, 255, 0.22) !important;
+  box-shadow: none !important;
 }
 
 #habilidades .wd-theme-btn,
 #wd-theme-toggle {
-  background: #070D14 !important;
-  color: #00F3FF !important;
-  border: 1px solid rgba(0, 243, 255, 0.42) !important;
+  background: transparent !important;
+  color: #D1D5DB !important;
+  border: 1px solid rgba(255, 255, 255, 0.24) !important;
   border-radius: 2px !important;
   font-family: 'JetBrains Mono', monospace !important;
-  font-size: 11px !important;
+  font-size: 10.5px !important;
+  letter-spacing: 0.14em !important;
   height: 36px;
   padding: 0 14px;
   cursor: pointer;
@@ -1881,72 +1893,78 @@ header button:hover {
 
 #habilidades .wd-theme-btn:hover,
 #wd-theme-toggle:hover {
-  background: rgba(0, 243, 255, 0.14) !important;
-  border-color: #00F3FF !important;
+  border-color: #FFFFFF !important;
+  color: #FFFFFF !important;
+  background: rgba(255, 255, 255, 0.06) !important;
 }
 
 #habilidades [data-open-admin],
 [data-open-admin] {
   background: transparent !important;
   color: #FFFFFF !important;
-  border: 1px solid rgba(255, 255, 255, 0.75) !important;
+  border: 1px solid rgba(255, 255, 255, 0.65) !important;
   border-radius: 2px !important;
   font-family: 'JetBrains Mono', monospace !important;
+  font-size: 10.5px !important;
+  letter-spacing: 0.14em !important;
 }
 
 #habilidades [data-open-admin]:hover,
 [data-open-admin]:hover {
   background: #FFFFFF !important;
-  color: #04070A !important;
+  color: #030303 !important;
 }
 
 #habilidades .wd-hint,
 #habilidades #wd-node-count {
-  color: #00F3FF !important;
+  color: #8E9299 !important;
+  font-size: 11px !important;
 }
 
 .wd-viewport.is-dark-tree,
 #wd-tree-mount.is-dark-tree {
-  background: radial-gradient(circle at 50% 50%, #091522 0%, #04070A 100%) !important;
-  border-top: 1px solid rgba(0, 243, 255, 0.24) !important;
-  border-bottom: 1px solid rgba(0, 243, 255, 0.24) !important;
+  background: #030303 !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.14) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14) !important;
 }
 
 .is-dark-tree .wd-lbl {
-  fill: #F0F6FC !important;
+  fill: #F3F4F6 !important;
   font-family: 'JetBrains Mono', monospace !important;
   paint-order: stroke fill;
-  stroke: #04070A;
+  stroke: #030303;
   stroke-width: 3.5px;
 }
 
 .is-dark-tree .wd-hud-btn,
 .is-dark-tree #wd-reset-btn {
-  background: rgba(7, 13, 20, 0.90) !important;
-  color: #00F3FF !important;
-  border: 1px solid rgba(0, 243, 255, 0.42) !important;
+  background: rgba(3, 3, 3, 0.90) !important;
+  color: #E5E7EB !important;
+  border: 1px solid rgba(255, 255, 255, 0.28) !important;
   border-radius: 2px !important;
   font-family: 'JetBrains Mono', monospace !important;
+  font-size: 11px !important;
 }
 
 .is-dark-tree .wd-hud-btn:hover,
 .is-dark-tree .wd-hud-btn.is-active {
-  background: #00F3FF !important;
-  color: #04070A !important;
+  background: #FFFFFF !important;
+  color: #030303 !important;
+  border-color: #FFFFFF !important;
 }
 
-/* 4. Cartoes de artigos / paginas por tema em estilo painel HUD */
+/* 4. Cartoes de artigos e temas com wireframe minimalista de 1px */
 article,
 .card,
 .post-card,
 .article-card,
 .topic-card,
 [class*="card"] {
-  background: rgba(7, 13, 20, 0.86) !important;
-  border: 1px solid rgba(0, 243, 255, 0.22) !important;
-  border-radius: 3px !important;
-  box-shadow: inset 0 0 24px rgba(0, 243, 255, 0.03) !important;
-  transition: border-color 200ms ease, transform 200ms ease, box-shadow 200ms ease !important;
+  background: #060606 !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  border-radius: 2px !important;
+  box-shadow: none !important;
+  transition: border-color 180ms ease, background 180ms ease !important;
 }
 
 article:hover,
@@ -1954,25 +1972,26 @@ article:hover,
 .post-card:hover,
 .article-card:hover,
 .topic-card:hover {
-  border-color: #00F3FF !important;
-  box-shadow: 0 8px 28px rgba(0, 243, 255, 0.14) !important;
-  transform: translateY(-2px);
+  background: #0A0A0A !important;
+  border-color: rgba(255, 255, 255, 0.55) !important;
+  box-shadow: none !important;
+  transform: none !important;
 }
 
 article a,
 .card a,
 .post-card a,
 .article-card a {
-  color: #00F3FF !important;
+  color: #FFFFFF !important;
 }
 
-/* 5. Secao Sobre no final da pagina: dossie de autor com foto reduzida (108px) */
+/* 5. Secao Sobre no final da pagina: assinatura minimalista com foto reduzida (108px) */
 #sobre,
 .wd-sobre-editorial {
-  margin-top: 36px !important;
+  margin-top: 32px !important;
   padding: 64px 0 72px 0 !important;
-  background: #05090E !important;
-  border-top: 1px solid rgba(0, 243, 255, 0.26) !important;
+  background: #030303 !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.14) !important;
 }
 
 .wd-sobre-layout {
@@ -1998,8 +2017,8 @@ article a,
   min-height: 108px !important;
   border-radius: 50% !important;
   overflow: hidden !important;
-  border: 1.5px solid #00F3FF !important;
-  box-shadow: 0 0 18px rgba(0, 243, 255, 0.28) !important;
+  border: 1px solid rgba(255, 255, 255, 0.45) !important;
+  box-shadow: none !important;
 }
 
 .wd-sobre-photo img {
@@ -2014,7 +2033,7 @@ article a,
   margin-top: 10px !important;
   text-align: center !important;
   font-size: 9.5px !important;
-  color: #00F3FF !important;
+  color: #8E9299 !important;
   max-width: 140px !important;
 }
 
@@ -2022,14 +2041,14 @@ article a,
 #sobre .wd-sobre-content h2,
 #sobre .section-title {
   color: #FFFFFF !important;
-  border-bottom: 1px solid rgba(0, 243, 255, 0.22) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14) !important;
 }
 
-/* 6. Rodape */
+/* 6. Rodape minimalista */
 footer,
 .site-footer {
-  background: #030508 !important;
-  border-top: 1px solid rgba(0, 243, 255, 0.26) !important;
+  background: #030303 !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.14) !important;
 }
 
 footer .brand,
@@ -2040,7 +2059,11 @@ footer .brand-name {
 
 footer a:not(.brand),
 footer span {
-  color: #00F3FF !important;
+  color: #9CA3AF !important;
+}
+
+footer a:not(.brand):hover {
+  color: #FFFFFF !important;
 }
 
 @media (max-width: 860px) {

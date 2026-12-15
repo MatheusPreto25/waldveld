@@ -483,6 +483,7 @@ Write-Host "[OK] Arvore e todas as paginas HTML sincronizadas no projeto!" -Fore
 
 
 
+
 /* WALDVELD TREE DARK MODE CONTROLLER */
 (function () {
   const THEME_KEY = 'waldveld_tree_theme';
@@ -496,8 +497,8 @@ Write-Host "[OK] Arvore e todas as paginas HTML sincronizadas no projeto!" -Fore
       if (!box || box.id === 'habilidades' || box === document.body) return;
       box.classList.toggle('is-dark-tree', dark);
       if (dark) {
-        box.style.setProperty('background', '#04070A', 'important');
-        box.style.setProperty('background-color', '#04070A', 'important');
+        box.style.setProperty('background', '#030303', 'important');
+        box.style.setProperty('background-color', '#030303', 'important');
       } else {
         box.style.removeProperty('background');
         box.style.removeProperty('background-color');
@@ -506,7 +507,7 @@ Write-Host "[OK] Arvore e todas as paginas HTML sincronizadas no projeto!" -Fore
 
     const btn = document.getElementById('wd-theme-toggle');
     if (btn) {
-      btn.textContent = dark ? 'HUD: MODO CLARO' : 'HUD: MODO DARK';
+      btn.textContent = dark ? 'MODO CLARO' : 'MODO ESCURO';
       btn.classList.toggle('is-dark-active', dark);
       btn.setAttribute('aria-pressed', dark ? 'true' : 'false');
     }
@@ -521,7 +522,7 @@ Write-Host "[OK] Arvore e todas as paginas HTML sincronizadas no projeto!" -Fore
       btn.type = 'button';
       btn.id = 'wd-theme-toggle';
       btn.className = 'wd-theme-btn' + (dark ? ' is-dark-active' : '');
-      btn.textContent = dark ? 'HUD: MODO CLARO' : 'HUD: MODO DARK';
+      btn.textContent = dark ? 'MODO CLARO' : 'MODO ESCURO';
       adminBtn.parentElement.insertBefore(btn, adminBtn);
       btn.addEventListener('click', () => {
         const next = !isDark();
