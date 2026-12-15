@@ -2072,6 +2072,7 @@ footer a:not(.brand):hover {
     justify-items: center !important;
   }
 }
+
 /* ESTUDIO EDITORIAL, LEITOR E VIDEOS YOUTUBE HUD */
 .wd-filter-bar {
   display: flex;
@@ -2169,12 +2170,30 @@ footer a:not(.brand):hover {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 8px;
   padding-top: 12px;
   border-top: 1px solid rgba(255, 255, 255, 0.10);
   font-family: 'JetBrains Mono', monospace;
   font-size: 10.5px;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.12em;
   color: #FFFFFF;
+}
+
+.wd-inline-link-btn {
+  background: transparent !important;
+  border: 1px solid rgba(255, 255, 255, 0.22) !important;
+  color: #FFFFFF !important;
+  font-family: 'JetBrains Mono', monospace !important;
+  font-size: 10px !important;
+  letter-spacing: 0.12em !important;
+  padding: 5px 9px !important;
+  cursor: pointer;
+}
+
+.wd-inline-link-btn:hover {
+  background: #FFFFFF !important;
+  color: #030303 !important;
+  border-color: #FFFFFF !important;
 }
 
 .wd-empty-hud {
@@ -2219,11 +2238,18 @@ footer a:not(.brand):hover {
   transform: scale(1.02);
 }
 
-.wd-video-stage iframe {
+.wd-video-stage iframe,
+.wd-cinema-stage iframe,
+.wd-vid-preview-box iframe {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
+  border: 0;
+}
+
+.wd-vid-preview-box > div {
+  position: relative;
 }
 
 .wd-video-overlay {
@@ -2237,7 +2263,7 @@ footer a:not(.brand):hover {
 
 .wd-play-badge {
   padding: 9px 16px;
-  background: rgba(3, 3, 3, 0.88);
+  background: rgba(3, 3, 3, 0.90);
   border: 1px solid #FFFFFF;
   color: #FFFFFF;
   font-family: 'JetBrains Mono', monospace;
@@ -2259,6 +2285,33 @@ footer a:not(.brand):hover {
 
 .wd-video-info {
   padding: 18px 20px 20px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  justify-content: space-between;
+}
+
+/* Modal Cinema Interno */
+.wd-cinema-box {
+  width: 100%;
+  max-width: 980px;
+  background: #050505;
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.wd-cinema-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #000000;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.wd-cinema-details {
+  padding: 18px 22px;
 }
 
 .wd-modal-backdrop {

@@ -64,7 +64,7 @@
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
     } catch (e) {
-      alert('Aviso: armazenamento local cheio. Baixe o arquivo content-data.js para salvar seus dados.');
+      alert('Aviso: armazenamento local cheio. Baixe o arquivo content-data.js para backup.');
     }
     renderPublicArticles();
     renderPublicVideos();
@@ -105,7 +105,7 @@
     const str = input.trim();
     if (/^[a-zA-Z0-9_-]{11}$/.test(str)) return str;
     const patterns = [
-      /(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/|youtube\.com\/shorts\/|youtube\.com\/v\/)([a-zA-Z0-9_-]{11})/,
+      /(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/|youtube\.com\/shorts\/|youtube\.com\/live\/|youtube\.com\/v\/)([a-zA-Z0-9_-]{11})/,
       /[?&]v=([a-zA-Z0-9_-]{11})/
     ];
     for (const rx of patterns) {
@@ -113,6 +113,20 @@
       if (m && m[1]) return m[1];
     }
     return null;
+  }
+
+  function buildYouTubeIframe(ytId, autoplay) {
+    const auto = autoplay ? '1' : '0';
+    return `
+      <iframe
+        src="https://www.youtube.com/embed/${ytId}?autoplay=${auto}&rel=0&modestbranding=1&playsinline=1"
+        title="Player de vídeo incorporado"
+        frameborder="0"
+        referrerpolicy="strict-origin-when-cross-origin"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        allowfullscreen>
+      </iframe>
+    `;
   }
 
   /* =========================================================
@@ -238,7 +252,79 @@
   }
 
   /* =========================================================
-     3. VITRINE PÚBLICA DE VÍDEOS DO YOUTUBE (#videos)
+     3. PLAYER CINEMA INTERNO (PARA ASSISTIR EM TELA AMPLA NA PÁGINA)
+     ========================================================= */
+  function openVideoCinema(videoId) {
+    const vid = (state.videos || []).find(v => v.id === videoId);
+    if (!vid) return;
+
+    // Pausa eventuais players inline abertos nos cartoes para nao duplicar audio
+    document.querySelectorAll('.wd-video-stage.is-playing').forEach(st => {
+      const yid = st.getAttribute('data-play-yt');
+      const dur = st.getAttribute('data-dur') || '';
+      st.classList.remove('is-playing');
+      st.innerHTML = `
+        <img src="https://i.ytimg.com/vi/${yid}/hqdefault.jpg" onerror="this.src='https://i.ytimg.com/vi/${yid}/mqdefault.jpg'" alt="Capa do vídeo" loading="lazy">
+        <div class="wd-video-overlay">
+          <span class="wd-play-badge">&#9654; ASSISTIR AQUI</span>
+          ${dur ? `<span class="wd-dur-badge">${dur}</span>` : ''}
+        </div>
+      `;
+    });
+
+    let cinema = document.getElementById('wd-cinema-modal');
+    if (!cinema) {
+      cinema = document.createElement('div');
+      cinema.id = 'wd-cinema-modal';
+      cinema.className = 'wd-modal-backdrop';
+      document.body.appendChild(cinema);
+    }
+
+    const secObj = getSectorObj(vid.sector);
+    const playlist = state.videos || [];
+    const curIndex = playlist.findIndex(v => v.id === videoId);
+    const nextVid = playlist.length > 1 ? playlist[(curIndex + 1) % playlist.length] : null;
+
+    cinema.innerHTML = `
+      <div class="wd-cinema-box" role="dialog" aria-modal="true">
+        <div class="wd-reader-topbar">
+          <div class="wd-reader-meta">
+            <span class="wd-sector-tag">${secObj.label.toUpperCase()}</span>
+            <span>REPRODUÇÃO INTERNA · WALDVELD</span>
+          </div>
+          <div style="display:flex; gap:8px;">
+            ${nextVid ? `<button type="button" class="wd-btn-outline" id="wd-cinema-next">PRÓXIMO VÍDEO &rarr;</button>` : ''}
+            <button type="button" class="wd-hud-close" id="wd-close-cinema">FECHAR [ESC]</button>
+          </div>
+        </div>
+        <div class="wd-cinema-stage">
+          ${buildYouTubeIframe(vid.youtubeId, true)}
+        </div>
+        <div class="wd-cinema-details">
+          <h2 class="wd-card-title" style="font-size:20px !important; margin-bottom:8px !important;">${vid.title}</h2>
+          ${vid.description ? `<p class="wd-card-excerpt" style="margin-bottom:0 !important;">${vid.description}</p>` : ''}
+        </div>
+      </div>
+    `;
+
+    cinema.classList.add('is-open');
+    document.body.style.overflow = 'hidden';
+
+    const closeCinema = () => {
+      cinema.classList.remove('is-open');
+      cinema.innerHTML = '';
+      document.body.style.overflow = '';
+    };
+
+    cinema.querySelector('#wd-close-cinema').onclick = closeCinema;
+    if (nextVid) {
+      cinema.querySelector('#wd-cinema-next').onclick = () => openVideoCinema(nextVid.id);
+    }
+    cinema.onclick = (e) => { if (e.target === cinema) closeCinema(); };
+  }
+
+  /* =========================================================
+     4. VITRINE PÚBLICA DE VÍDEOS DO YOUTUBE (#videos)
      ========================================================= */
   function renderPublicVideos() {
     let sec = document.getElementById('videos');
@@ -250,7 +336,7 @@
         <div class="container">
           <span class="kicker">TRANSMISSÕES & MÍDIA</span>
           <h2 class="section-title">VÍDEOS NO YOUTUBE</h2>
-          <p class="section-lead">Análises técnicas, arquitetura de sistemas, dados e demonstrações práticas.</p>
+          <p class="section-lead">Assista diretamente nesta página — análises técnicas, arquitetura de sistemas, dados e demonstrações.</p>
           <div id="wd-public-videos-wrap"></div>
         </div>
       `;
@@ -285,22 +371,27 @@
       : `<div class="wd-videos-grid">${filtered.map(v => {
           const secObj = getSectorObj(v.sector);
           const thumb = `https://i.ytimg.com/vi/${v.youtubeId}/hqdefault.jpg`;
+          const fallbackThumb = `https://i.ytimg.com/vi/${v.youtubeId}/mqdefault.jpg`;
           return `
-            <div class="wd-video-card" data-yt-id="${v.youtubeId}">
-              <div class="wd-video-stage" data-play-yt="${v.youtubeId}">
-                <img src="${thumb}" alt="${v.title}" loading="lazy">
+            <div class="wd-video-card" data-vid-card="${v.id}">
+              <div class="wd-video-stage" data-play-yt="${v.youtubeId}" data-dur="${v.duration || ''}" title="Clique para assistir diretamente aqui">
+                <img src="${thumb}" onerror="this.src='${fallbackThumb}'" alt="${v.title}" loading="lazy">
                 <div class="wd-video-overlay">
-                  <span class="wd-play-badge">&#9654; REPRODUZIR</span>
+                  <span class="wd-play-badge">&#9654; ASSISTIR AQUI</span>
                   ${v.duration ? `<span class="wd-dur-badge">${v.duration}</span>` : ''}
                 </div>
               </div>
               <div class="wd-video-info">
                 <div class="wd-card-meta">
                   <span class="wd-sector-tag">${secObj.short}</span>
-                  <a href="https://www.youtube.com/watch?v=${v.youtubeId}" target="_blank" rel="noopener">YOUTUBE &#8599;</a>
+                  <span>PLAYER INTERNO</span>
                 </div>
-                <h3 class="wd-card-title">${v.title}</h3>
+                <h3 class="wd-card-title wd-vid-trigger" data-inline-trigger="${v.id}" style="cursor:pointer;">${v.title}</h3>
                 ${v.description ? `<p class="wd-card-excerpt">${v.description}</p>` : ''}
+                <div class="wd-card-footer">
+                  <button type="button" class="wd-inline-link-btn" data-inline-trigger="${v.id}">ASSISTIR NO CARD &#9654;</button>
+                  <button type="button" class="wd-inline-link-btn" data-cinema-trigger="${v.id}">MODO CINEMA &#9974;</button>
+                </div>
               </div>
             </div>
           `;
@@ -318,25 +409,38 @@
       });
     });
 
+    function playInlineInCard(cardEl) {
+      if (!cardEl) return;
+      const stage = cardEl.querySelector('.wd-video-stage');
+      if (!stage || stage.classList.contains('is-playing')) return;
+      const ytId = stage.getAttribute('data-play-yt');
+      stage.innerHTML = buildYouTubeIframe(ytId, true);
+      stage.classList.add('is-playing');
+    }
+
     wrap.querySelectorAll('[data-play-yt]').forEach(stage => {
       stage.addEventListener('click', () => {
-        const ytId = stage.getAttribute('data-play-yt');
-        stage.innerHTML = `
-          <iframe
-            src="https://www.youtube.com/embed/${ytId}?autoplay=1&rel=0"
-            title="YouTube video player"
-            frameborder="0"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-            allowfullscreen>
-          </iframe>
-        `;
-        stage.classList.add('is-playing');
+        playInlineInCard(stage.closest('.wd-video-card'));
+      });
+    });
+
+    wrap.querySelectorAll('[data-inline-trigger]').forEach(el => {
+      el.addEventListener('click', () => {
+        const vidId = el.getAttribute('data-inline-trigger');
+        const card = wrap.querySelector(`[data-vid-card="${vidId}"]`);
+        playInlineInCard(card);
+      });
+    });
+
+    wrap.querySelectorAll('[data-cinema-trigger]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        openVideoCinema(btn.getAttribute('data-cinema-trigger'));
       });
     });
   }
 
   /* =========================================================
-     4. ESTÚDIO ADMINISTRATIVO UNIFICADO
+     5. ESTÚDIO ADMINISTRATIVO UNIFICADO
      ========================================================= */
   function openStudioModal() {
     let modal = document.getElementById('wd-studio-modal');
@@ -453,7 +557,6 @@
                 </div>
               </div>
 
-              <!-- Barra Completa de Formatação -->
               <div class="wd-rich-toolbar" id="wd-rich-toolbar">
                 <select id="wd-tb-font" class="wd-tb-select" title="Família da Fonte">
                   <option value="Inter, sans-serif">Fonte: Inter</option>
@@ -512,7 +615,7 @@
 
                 <button type="button" class="wd-tb-btn" data-cmd="indent" title="Aumentar Indentação (Tab)">&#8614; Recuar+</button>
                 <button type="button" class="wd-tb-btn" data-cmd="outdent" title="Diminuir Indentação (Shift+Tab)">&#8612; Recuar-</button>
-                <button type="button" class="wd-tb-btn" id="wd-tb-firstindent" title="Recuo de Primeira Linha (ABNT/Editorial)">&para; Recuo 1ª Linha</button>
+                <button type="button" class="wd-tb-btn" id="wd-tb-firstindent" title="Recuo de Primeira Linha">&para; Recuo 1ª Linha</button>
 
                 <span class="wd-tb-sep"></span>
 
@@ -557,7 +660,7 @@
             <section class="wd-editor-main" style="max-width: 820px;">
               <div class="wd-editor-meta-grid">
                 <div style="grid-column: span 3;">
-                  <label class="wd-lbl-mini">LINK DO VÍDEO NO YOUTUBE (URL OU ID)</label>
+                  <label class="wd-lbl-mini">LINK DO VÍDEO NO YOUTUBE (URL, SHORTS, LIVE OU ID)</label>
                   <input type="text" id="wd-vid-url" class="wd-hud-input" placeholder="Ex: https://www.youtube.com/watch?v=...">
                 </div>
                 <div>
@@ -581,11 +684,11 @@
               </div>
 
               <div class="wd-vid-preview-box" id="wd-vid-preview-box">
-                <span>COLE UM LINK DO YOUTUBE ACIMA PARA VISUALIZAR O PLAYER</span>
+                <span>COLE UM LINK DO YOUTUBE ACIMA PARA TESTAR O PLAYER INTERNO</span>
               </div>
 
               <div class="wd-editor-bottombar">
-                <span style="font-size:11px; color:#9CA3AF;">Os vídeos salvos aparecem na seção #videos da página inicial.</span>
+                <span style="font-size:11px; color:#9CA3AF;">O visitante assiste diretamente na seção #videos sem sair do site.</span>
                 <div style="display:flex; gap:10px;">
                   <button type="button" id="wd-delete-vid-btn" class="wd-btn-danger">EXCLUIR VÍDEO</button>
                   <button type="button" id="wd-save-vid-btn" class="wd-btn-solid">SALVAR VÍDEO NA PÁGINA</button>
@@ -865,7 +968,7 @@
       const ytId = parseYouTubeId(raw);
       if (ytId) {
         canvasEl.focus();
-        document.execCommand('insertHTML', false, `<div style="position:relative; padding-bottom:56.25%; height:0; margin:20px 0; border:1px solid rgba(255,255,255,0.2);"><iframe src="https://www.youtube.com/embed/${ytId}" style="position:absolute; top:0; left:0; width:100%; height:100%;" frameborder="0" allowfullscreen></iframe></div><p></p>`);
+        document.execCommand('insertHTML', false, `<div class="wd-embed-frame" style="position:relative; padding-bottom:56.25%; height:0; margin:20px 0; border:1px solid rgba(255,255,255,0.2);"><iframe src="https://www.youtube.com/embed/${ytId}?rel=0&modestbranding=1&playsinline=1" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" style="position:absolute; top:0; left:0; width:100%; height:100%;" frameborder="0" allowfullscreen></iframe></div><p></p>`);
         updateEditorStats();
       } else if (raw) {
         alert('Link do YouTube inválido.');
@@ -984,11 +1087,13 @@
     function updateVideoPreview(rawUrl) {
       const ytId = parseYouTubeId(rawUrl);
       if (!ytId) {
-        vidPreviewEl.innerHTML = '<span>COLE UM LINK VÁLIDO DO YOUTUBE PARA VISUALIZAR O PLAYER</span>';
+        vidPreviewEl.innerHTML = '<span>COLE UM LINK VÁLIDO DO YOUTUBE PARA VISUALIZAR O PLAYER INTERNO</span>';
         return;
       }
       vidPreviewEl.innerHTML = `
-        <iframe src="https://www.youtube.com/embed/${ytId}" frameborder="0" allowfullscreen style="width:100%; height:260px; border:1px solid rgba(255,255,255,0.2);"></iframe>
+        <div style="width:100%; height:260px; border:1px solid rgba(255,255,255,0.2);">
+          ${buildYouTubeIframe(ytId, false)}
+        </div>
       `;
     }
 
@@ -1167,6 +1272,12 @@
         const reader = document.getElementById('wd-reader-modal');
         if (reader && reader.classList.contains('is-open')) {
           reader.classList.remove('is-open');
+          document.body.style.overflow = '';
+        }
+        const cinema = document.getElementById('wd-cinema-modal');
+        if (cinema && cinema.classList.contains('is-open')) {
+          cinema.classList.remove('is-open');
+          cinema.innerHTML = '';
           document.body.style.overflow = '';
         }
       }
