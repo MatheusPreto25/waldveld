@@ -1510,7 +1510,6 @@ header button:hover,
   }
 }
 
-/* TEXTOS DO HEADER EM DOURADO E LOGO ORIGINAL */
 /* 1. Mantem a logo em suas cores originais (sem filtro) */
 header img,
 header .logo img,
@@ -1715,4 +1714,195 @@ footer,
   background: #FFFFFF !important;
   color: #0B0B0A !important;
   border-color: #FFFFFF !important;
+}
+/* WALDVELD EM BRANCO E TEXTOS SOBRE PRETO EM VERDE TECH */
+:root {
+  --tech-green: #34D399;
+  --tech-green-bright: #6EE7B7;
+  --tech-green-solid: #10B981;
+}
+
+/* 1. Mantem a logo em suas cores originais */
+header img,
+header .logo img,
+header .brand img,
+.site-header img,
+footer img,
+.site-footer img {
+  filter: none !important;
+}
+
+/* 2. Links e textos secundarios do header em verde tech */
+header a,
+header span,
+header nav a,
+header nav span,
+.site-header a,
+.site-header span,
+.site-header nav a {
+  color: #34D399 !important;
+  transition: color 180ms ease !important;
+}
+
+header nav a:hover,
+header nav a:focus-visible,
+.site-header nav a:hover {
+  color: #6EE7B7 !important;
+}
+
+/* 3. Nome WALDVELD especificamente em branco puro (#FFFFFF) */
+header > div > a:first-of-type,
+header > div > a:first-of-type *,
+header .brand,
+header .brand *,
+header .logo,
+header .logo *,
+header .brand-name,
+header .logo-text,
+header a[href="#topo"],
+header a[href="#topo"] *,
+header a[href="index.html"],
+header a[href="index.html"] *,
+header a[href="./"],
+header a[href="./"] *,
+.site-header .brand,
+.site-header .brand *,
+.site-header .logo,
+.site-header .logo * {
+  color: #FFFFFF !important;
+}
+
+/* Botao FALAR COMIGO do header harmonizado em verde tech */
+header a[href*="contato"],
+header a[href*="falar"],
+header .btn,
+header .btn-gold,
+header .cta-btn,
+header button {
+  background: linear-gradient(135deg, #34D399 0%, #10B981 100%) !important;
+  color: #05110B !important;
+  border: 1px solid rgba(110, 231, 183, 0.55) !important;
+  box-shadow: 0 4px 14px rgba(16, 185, 129, 0.22) !important;
+}
+
+header a[href*="contato"] *,
+header a[href*="falar"] *,
+header .btn *,
+header .btn-gold *,
+header .cta-btn *,
+header button * {
+  color: #05110B !important;
+}
+
+header,
+.site-header {
+  border-bottom: 1px solid rgba(52, 211, 153, 0.22) !important;
+}
+
+/* 4. Faixa escura abaixo do carrossel e indicadores do carrossel em verde tech */
+.hero-pillars,
+.hero-pillars span,
+.hero-pillars a,
+.pillars-bar,
+.pillars-bar span,
+.pillars-bar a,
+.domain-bar,
+.domain-bar span,
+.domain-bar a,
+[class*="pillar"] span,
+[class*="pillar"] a,
+[class*="ticker"] span,
+[class*="ticker"] a,
+.wd-hero-carousel + div span,
+.wd-hero-carousel + div a,
+.wd-hero-carousel + section span,
+.wd-hero-carousel + section a {
+  color: #34D399 !important;
+}
+
+.hero-pillars,
+.pillars-bar,
+.domain-bar,
+[class*="pillar"],
+[class*="ticker"] {
+  border-top: 1px solid rgba(52, 211, 153, 0.20) !important;
+  border-bottom: 1px solid rgba(52, 211, 153, 0.20) !important;
+}
+
+.wd-hero-carousel .wd-hero-dot {
+  background: rgba(52, 211, 153, 0.28) !important;
+}
+
+.wd-hero-carousel .wd-hero-dot:hover {
+  background: rgba(52, 211, 153, 0.60) !important;
+}
+
+.wd-hero-carousel .wd-hero-dot.is-active {
+  background: #34D399 !important;
+  box-shadow: 0 0 8px rgba(52, 211, 153, 0.42) !important;
+}
+
+/* 5. Secao de competencias (#habilidades): kicker e textos auxiliares em verde tech, titulos em branco */
+#habilidades .kicker {
+  color: #34D399 !important;
+}
+
+#habilidades .section-title,
+#habilidades h2 {
+  color: #FFFFFF !important;
+}
+
+#habilidades .wd-hint,
+#habilidades #wd-node-count,
+#habilidades .wd-toolbar span:not(.wd-legend-dot) {
+  color: #34D399 !important;
+}
+
+/* 6. Secao Sobre e Rodape: nomes em branco e textos/links auxiliares em verde tech */
+#sobre,
+.wd-sobre-editorial {
+  margin-top: 32px !important;
+  padding: 64px 0 72px 0 !important;
+  border-top: 1px solid rgba(52, 211, 153, 0.22) !important;
+}
+
+#sobre .wd-sobre-layout {
+  max-width: 1120px !important;
+}
+
+#sobre .kicker,
+.wd-sobre-content .kicker {
+  color: #34D399 !important;
+}
+
+#sobre .wd-sobre-content h1,
+#sobre .wd-sobre-content h2,
+#sobre .section-title {
+  color: #FFFFFF !important;
+}
+
+.wd-sobre-photo {
+  border-color: rgba(52, 211, 153, 0.45) !important;
+}
+
+footer,
+.site-footer {
+  border-top: 1px solid rgba(52, 211, 153, 0.24) !important;
+}
+
+footer .brand,
+footer .brand *,
+footer .logo,
+footer .logo *,
+footer .brand-name,
+.site-footer .brand,
+.site-footer .brand * {
+  color: #FFFFFF !important;
+}
+
+footer a:not(.brand):not(.logo),
+footer span,
+.site-footer a:not(.brand):not(.logo),
+.site-footer span {
+  color: #34D399 !important;
 }
