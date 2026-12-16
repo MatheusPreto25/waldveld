@@ -1301,7 +1301,7 @@ footer,
   header > div > a:first-of-type img, header .brand img { height: 50px !important; min-height: 50px !important; }
 }
 
-/* FULL-EDGE HEADER & FULL-BLEED HERO OVERRIDE */
+/* CLEAN FULL-BLEED BACKGROUND SLIDESHOW */
 body .wd-status-inner {
   max-width: 100% !important;
   width: 100% !important;
@@ -1323,7 +1323,6 @@ body .site-header > div {
   box-sizing: border-box !important;
 }
 
-/* Joga Logo WK + WaldVeld Kern bem para a extremidade esquerda */
 body header > div > a:first-of-type,
 body header .brand,
 body header .logo,
@@ -1340,58 +1339,57 @@ body header a[href="index.html"] {
   flex-shrink: 0 !important;
 }
 
-/* Hero Full-Bleed: imagens ocupando 100% do fundo atras do bloco textual */
+/* Container principal do Hero */
 body .wd-editorial-hero-wrap {
   position: relative !important;
-  display: block !important;
+  isolation: isolate !important;
+  display: flex !important;
+  align-items: center !important;
   width: 100% !important;
   max-width: 100% !important;
-  min-height: 560px !important;
+  min-height: 550px !important;
   margin: 0 !important;
   padding: 0 !important;
   overflow: hidden !important;
-  background: #06080B !important;
+  background: #07090D !important;
   border-bottom: 1px solid var(--line) !important;
   box-sizing: border-box !important;
 }
 
-body .wd-hero-vr,
-body .wd-hero-frame,
-body .wd-frame-badge,
-body .wd-brk {
+body .wd-editorial-hero-wrap::before,
+body .wd-editorial-hero-wrap::after,
+body .wd-hero-content-inner::before,
+body .wd-hero-content-inner::after {
   display: none !important;
+  content: none !important;
 }
 
-body .wd-hero-bg-layer {
-  position: absolute !important;
-  inset: 0 !important;
-  width: 100% !important;
-  height: 100% !important;
-  z-index: 0 !important;
+/* Carrossel original oculto fora da tela apenas para fornecer as URLs das imagens */
+body .wd-hero-carousel {
+  position: fixed !important;
+  left: -9999px !important;
+  top: -9999px !important;
+  width: 1px !important;
+  height: 1px !important;
+  opacity: 0 !important;
   pointer-events: none !important;
   overflow: hidden !important;
 }
 
-body .wd-hero-bg-layer .wd-hero-carousel,
-body .wd-hero-bg-layer .wd-hero-carousel > div,
-body .wd-hero-bg-layer .wd-slides,
-body .wd-hero-bg-layer .wd-slide,
-body .wd-hero-bg-layer figure,
-body .wd-hero-bg-layer picture {
+/* CAMADA 1 (FUNDO): Apenas imagens decorativas passando, zero interacao */
+body .wd-bleed-stage {
   position: absolute !important;
   inset: 0 !important;
   width: 100% !important;
   height: 100% !important;
-  max-width: none !important;
-  max-height: none !important;
-  margin: 0 !important;
-  padding: 0 !important;
-  border: 0 !important;
-  border-radius: 0 !important;
-  background: transparent !important;
+  z-index: 1 !important;
+  pointer-events: none !important;
+  user-select: none !important;
+  -webkit-user-select: none !important;
+  overflow: hidden !important;
 }
 
-body .wd-hero-bg-layer img {
+body .wd-bleed-img {
   position: absolute !important;
   inset: 0 !important;
   width: 100% !important;
@@ -1400,85 +1398,88 @@ body .wd-hero-bg-layer img {
   max-height: none !important;
   object-fit: cover !important;
   object-position: center center !important;
-  display: block !important;
-  filter: brightness(0.66) contrast(1.06) !important;
-  -webkit-filter: brightness(0.66) contrast(1.06) !important;
-}
-
-/* Remove qualquer texto, badge, contador (03/04) ou bolinha sobre as fotos */
-body .wd-hero-bg-layer button,
-body .wd-hero-bg-layer [role="button"],
-body .wd-hero-bg-layer [class*="dot"],
-body .wd-hero-bg-layer [class*="arrow"],
-body .wd-hero-bg-layer [class*="prev"],
-body .wd-hero-bg-layer [class*="next"],
-body .wd-hero-bg-layer [class*="count"],
-body .wd-hero-bg-layer [class*="caption"],
-body .wd-hero-bg-layer [class*="label"],
-body .wd-hero-bg-layer [class*="badge"],
-body .wd-hero-bg-layer [class*="meta"],
-body .wd-hero-bg-layer [class*="box"],
-body .wd-hero-bg-layer figcaption,
-body .wd-hero-bg-layer span,
-body .wd-hero-bg-layer p,
-body .wd-hero-bg-layer h1,
-body .wd-hero-bg-layer h2,
-body .wd-hero-bg-layer h3,
-body .wd-hero-bg-layer svg {
-  display: none !important;
+  pointer-events: none !important;
+  user-select: none !important;
+  -webkit-user-drag: none !important;
   opacity: 0 !important;
-  visibility: hidden !important;
+  transform: scale(1.03);
+  transition: opacity 1.5s ease-in-out, transform 8s ease-out !important;
+  filter: brightness(0.62) contrast(1.05) !important;
+  -webkit-filter: brightness(0.62) contrast(1.05) !important;
 }
 
-/* Sombra / degrade preto reforçado para destacar o texto acima das fotos */
-body .wd-hero-bg-scrim {
+body .wd-bleed-img.is-visible {
+  opacity: 1 !important;
+  transform: scale(1);
+}
+
+/* CAMADA 2 (MEIO): Sombra/degrade preto atras do texto e na frente das imagens */
+body .wd-bleed-scrim {
   position: absolute !important;
   inset: 0 !important;
   z-index: 2 !important;
   pointer-events: none !important;
+  user-select: none !important;
   background:
-    radial-gradient(
-      ellipse at 72% 45%,
-      rgba(6, 8, 11, 0.34) 0%,
-      rgba(6, 8, 11, 0.84) 75%,
-      rgba(6, 8, 11, 0.94) 100%
-    ),
     linear-gradient(
       90deg,
-      rgba(6, 8, 11, 0.96) 0%,
-      rgba(6, 8, 11, 0.88) 42%,
-      rgba(6, 8, 11, 0.62) 74%,
-      rgba(6, 8, 11, 0.74) 100%
+      rgba(7, 9, 13, 0.88) 0%,
+      rgba(7, 9, 13, 0.72) 45%,
+      rgba(7, 9, 13, 0.36) 78%,
+      rgba(7, 9, 13, 0.50) 100%
     ),
     linear-gradient(
       180deg,
-      rgba(6, 8, 11, 0.78) 0%,
-      rgba(6, 8, 11, 0.30) 50%,
-      rgba(11, 13, 17, 0.97) 100%
+      rgba(7, 9, 13, 0.60) 0%,
+      rgba(7, 9, 13, 0.12) 48%,
+      rgba(11, 13, 17, 0.90) 100%
     ) !important;
 }
 
-/* Bloco textual posicionado sobre o fundo com margem esquerda confortavel */
+/* CAMADA 3 (FRENTE): Bloco textual 100% nitido, solido e acima de tudo */
 body .wd-hero-content-inner {
   position: relative !important;
-  z-index: 3 !important;
+  z-index: 50 !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  pointer-events: auto !important;
   width: 100% !important;
   max-width: 1260px !important;
   margin: 0 auto !important;
-  padding: 74px 36px 70px !important;
+  padding: 76px 36px 72px !important;
   box-sizing: border-box !important;
+}
+
+body .wd-hero-content-inner * {
+  opacity: 1 !important;
+  visibility: visible !important;
 }
 
 body .wd-hero-text-block {
   max-width: 680px !important;
 }
 
+body .wd-hero-chip {
+  color: #E6C786 !important;
+  border-color: rgba(201, 169, 110, 0.65) !important;
+  background: rgba(11, 13, 17, 0.72) !important;
+}
+
 body .wd-hero-headline {
-  color: #F4F1EA !important;
-  text-shadow: 0 4px 28px rgba(0, 0, 0, 0.92), 0 1px 4px rgba(0, 0, 0, 0.95) !important;
+  color: #FFFFFF !important;
+  font-weight: 600 !important;
+  text-shadow: 0 3px 22px rgba(0, 0, 0, 0.95), 0 1px 3px rgba(0, 0, 0, 0.95) !important;
 }
 
 body .wd-hero-dek {
-  color: #E2E6EE !important;
-  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.9) !important;
+  color: #E9EDF5 !important;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.92) !important;
+}
+
+body .wd-hero-byline strong {
+  color: #FFFFFF !important;
+}
+
+body .wd-hero-byline .wd-mono-lbl {
+  color: #C4CBD8 !important;
 }

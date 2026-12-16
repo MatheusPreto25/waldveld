@@ -309,53 +309,79 @@
     initEditorialBlogLayout();
   }
 
-  function enforceFullBleedHero() {
+  function initCleanBleedSlideshow() {
+    const heroWrap = document.querySelector('.wd-editorial-hero-wrap');
     const carousel = document.querySelector('.wd-hero-carousel');
-    if (!carousel) return;
+    if (!heroWrap || !carousel) return;
 
-    // Remove definitivamente textos, badges ("Em destaque"), contadores ("03/04") e bolinhas
-    carousel.querySelectorAll('button, [class*="dot"], [class*="count"], [class*="badge"], [class*="caption"], [class*="label"], [class*="meta"], [class*="box"], figcaption, span, p, h1, h2, h3, svg').forEach(el => {
-      if (!el.querySelector('img')) {
-        el.remove();
-      }
-    });
+    const oldBg = heroWrap.querySelector('.wd-hero-bg-layer');
+    if (oldBg) {
+      document.body.appendChild(carousel);
+      oldBg.remove();
+    }
 
-    // Forca dimensao total de ponta a ponta no carrossel e nos slides
-    carousel.style.cssText = 'position:absolute !important;inset:0 !important;width:100% !important;height:100% !important;max-width:none !important;max-height:none !important;margin:0 !important;padding:0 !important;border:0 !important;';
+    const contentInner = heroWrap.querySelector('.wd-hero-content-inner');
 
-    carousel.querySelectorAll('div, figure, picture').forEach(box => {
-      if (box.querySelector('img')) {
-        box.style.position = 'absolute';
-        box.style.inset = '0';
-        box.style.width = '100%';
-        box.style.height = '100%';
-        box.style.maxWidth = 'none';
-        box.style.maxHeight = 'none';
-        box.style.margin = '0';
-        box.style.padding = '0';
-        box.style.border = '0';
-      }
-    });
+    let stage = heroWrap.querySelector('.wd-bleed-stage');
+    if (!stage) {
+      stage = document.createElement('div');
+      stage.className = 'wd-bleed-stage';
+      stage.setAttribute('aria-hidden', 'true');
+    }
 
+    let scrim = heroWrap.querySelector('.wd-bleed-scrim');
+    if (!scrim) {
+      scrim = document.createElement('div');
+      scrim.className = 'wd-bleed-scrim';
+      scrim.setAttribute('aria-hidden', 'true');
+    }
+
+    // Garante a ordem exata no DOM: 1. Fotos -> 2. Degrade -> 3. Texto na frente
+    heroWrap.appendChild(stage);
+    heroWrap.appendChild(scrim);
+    if (contentInner) {
+      heroWrap.appendChild(contentInner);
+    }
+
+    const urls = [];
     carousel.querySelectorAll('img').forEach(img => {
-      img.style.position = 'absolute';
-      img.style.inset = '0';
-      img.style.width = '100%';
-      img.style.height = '100%';
-      img.style.maxWidth = 'none';
-      img.style.maxHeight = 'none';
-      img.style.objectFit = 'cover';
-      img.style.objectPosition = 'center center';
+      const src = img.getAttribute('src') || img.currentSrc || img.getAttribute('data-src');
+      if (src && !urls.includes(src)) {
+        urls.push(src);
+      }
     });
+
+    if (urls.length === 0) return;
+
+    stage.innerHTML = '';
+    const slides = urls.map((src, index) => {
+      const im = document.createElement('img');
+      im.src = src;
+      im.alt = '';
+      im.draggable = false;
+      im.setAttribute('aria-hidden', 'true');
+      im.className = 'wd-bleed-img' + (index === 0 ? ' is-visible' : '');
+      stage.appendChild(im);
+      return im;
+    });
+
+    if (slides.length > 1) {
+      let current = 0;
+      setInterval(() => {
+        slides[current].classList.remove('is-visible');
+        current = (current + 1) % slides.length;
+        slides[current].classList.add('is-visible');
+      }, 5000);
+    }
   }
 
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', () => {
-      enforceFullBleedHero();
-      setTimeout(enforceFullBleedHero, 250);
+      initCleanBleedSlideshow();
+      setTimeout(initCleanBleedSlideshow, 300);
     });
   } else {
-    enforceFullBleedHero();
-    setTimeout(enforceFullBleedHero, 250);
+    initCleanBleedSlideshow();
+    setTimeout(initCleanBleedSlideshow, 300);
   }
 })();
