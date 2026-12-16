@@ -290,7 +290,7 @@
         <div class="wd-reader-topbar">
           <div class="wd-reader-meta">
             <span class="wd-sector-tag">${secObj.label.toUpperCase()}</span>
-            <span>REPRODUÇÃO INTERNA · WALDVELD</span>
+            <span>REPRODUÇÃO INTERNA · WaldVeld Kern</span>
           </div>
           <div style="display:flex; gap:8px;">
             ${nextVid ? `<button type="button" class="wd-btn-outline" id="wd-cinema-next">PRÓXIMO VÍDEO &rarr;</button>` : ''}
@@ -507,7 +507,7 @@
       <div class="wd-studio-shell">
         <div class="wd-studio-header">
           <div style="display:flex; align-items:center; gap:14px; flex-wrap:wrap;">
-            <span class="wd-sector-tag">WALDVELD // STUDIO</span>
+            <span class="wd-sector-tag">WaldVeld Kern // STUDIO</span>
             <div class="wd-studio-tabs">
               <button type="button" class="wd-st-tab is-active" data-st-tab="articles">1. ESCREVER ARTIGOS</button>
               <button type="button" class="wd-st-tab" data-st-tab="videos">2. VÍDEOS YOUTUBE</button>
