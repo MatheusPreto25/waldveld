@@ -308,4 +308,54 @@
   } else {
     initEditorialBlogLayout();
   }
+
+  function enforceFullBleedHero() {
+    const carousel = document.querySelector('.wd-hero-carousel');
+    if (!carousel) return;
+
+    // Remove definitivamente textos, badges ("Em destaque"), contadores ("03/04") e bolinhas
+    carousel.querySelectorAll('button, [class*="dot"], [class*="count"], [class*="badge"], [class*="caption"], [class*="label"], [class*="meta"], [class*="box"], figcaption, span, p, h1, h2, h3, svg').forEach(el => {
+      if (!el.querySelector('img')) {
+        el.remove();
+      }
+    });
+
+    // Forca dimensao total de ponta a ponta no carrossel e nos slides
+    carousel.style.cssText = 'position:absolute !important;inset:0 !important;width:100% !important;height:100% !important;max-width:none !important;max-height:none !important;margin:0 !important;padding:0 !important;border:0 !important;';
+
+    carousel.querySelectorAll('div, figure, picture').forEach(box => {
+      if (box.querySelector('img')) {
+        box.style.position = 'absolute';
+        box.style.inset = '0';
+        box.style.width = '100%';
+        box.style.height = '100%';
+        box.style.maxWidth = 'none';
+        box.style.maxHeight = 'none';
+        box.style.margin = '0';
+        box.style.padding = '0';
+        box.style.border = '0';
+      }
+    });
+
+    carousel.querySelectorAll('img').forEach(img => {
+      img.style.position = 'absolute';
+      img.style.inset = '0';
+      img.style.width = '100%';
+      img.style.height = '100%';
+      img.style.maxWidth = 'none';
+      img.style.maxHeight = 'none';
+      img.style.objectFit = 'cover';
+      img.style.objectPosition = 'center center';
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', () => {
+      enforceFullBleedHero();
+      setTimeout(enforceFullBleedHero, 250);
+    });
+  } else {
+    enforceFullBleedHero();
+    setTimeout(enforceFullBleedHero, 250);
+  }
 })();

@@ -320,22 +320,121 @@ header .btn:hover {
 }
 
 /* =========================================================
-   2. HERO EDITORIAL EM 2 COLUNAS (INSPIRADO NO BLOG WK)
+   2. HERO EDITORIAL FULL-BLEED COM IMAGENS DE FUNDO
    ========================================================= */
 .wd-editorial-hero-wrap {
-  max-width: 1240px;
-  margin: 0 auto;
-  padding: 44px 24px 40px;
-  display: grid;
-  grid-template-columns: 1.15fr 1px 1fr;
-  gap: 36px;
-  align-items: center;
-  border-bottom: 1px solid var(--line);
+  position: relative !important;
+  width: 100% !important;
+  max-width: none !important;
+  min-height: 540px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  overflow: hidden !important;
+  background: #080A0E !important;
+  border-bottom: 1px solid var(--line) !important;
 }
 
-.wd-hero-vr {
-  background: var(--line);
-  align-self: stretch;
+/* Camada das imagens de ponta a ponta */
+.wd-hero-bg-layer {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  z-index: 0 !important;
+  pointer-events: none !important;
+  overflow: hidden !important;
+}
+
+.wd-hero-bg-layer .wd-hero-carousel,
+.wd-hero-bg-layer .wd-hero-carousel > div,
+.wd-hero-bg-layer .wd-slides,
+.wd-hero-bg-layer .wd-slide,
+.wd-hero-bg-layer figure,
+.wd-hero-bg-layer picture {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+  max-height: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+}
+
+.wd-hero-bg-layer img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  object-position: center center !important;
+  display: block !important;
+  filter: brightness(0.76) contrast(1.04) !important;
+  -webkit-filter: brightness(0.76) contrast(1.04) !important;
+}
+
+/* Oculta qualquer texto, contador, bolinha ou botao sobre as imagens */
+.wd-hero-bg-layer button,
+.wd-hero-bg-layer [role="button"],
+.wd-hero-bg-layer [class*="dot"],
+.wd-hero-bg-layer [class*="arrow"],
+.wd-hero-bg-layer [class*="prev"],
+.wd-hero-bg-layer [class*="next"],
+.wd-hero-bg-layer [class*="count"],
+.wd-hero-bg-layer [class*="caption"],
+.wd-hero-bg-layer [class*="label"],
+.wd-hero-bg-layer [class*="badge"],
+.wd-hero-bg-layer [class*="meta"],
+.wd-hero-bg-layer [class*="box"],
+.wd-hero-bg-layer figcaption,
+.wd-hero-bg-layer span,
+.wd-hero-bg-layer p,
+.wd-hero-bg-layer h1,
+.wd-hero-bg-layer h2,
+.wd-hero-bg-layer h3,
+.wd-hero-bg-layer svg {
+  display: none !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
+}
+
+/* Degrade preto sobre as imagens para casar com o bloco textual */
+.wd-hero-bg-scrim {
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: 2 !important;
+  pointer-events: none !important;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(8, 10, 14, 0.94) 0%,
+      rgba(8, 10, 14, 0.84) 44%,
+      rgba(8, 10, 14, 0.52) 78%,
+      rgba(8, 10, 14, 0.68) 100%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(8, 10, 14, 0.74) 0%,
+      rgba(8, 10, 14, 0.25) 48%,
+      rgba(11, 13, 17, 0.96) 100%
+    ) !important;
+}
+
+/* Conteudo textual alinhado sobre o fundo */
+.wd-hero-content-inner {
+  position: relative !important;
+  z-index: 3 !important;
+  width: 100% !important;
+  max-width: 1240px !important;
+  margin: 0 auto !important;
+  padding: 68px 24px 64px !important;
+}
+
+.wd-hero-text-block {
+  max-width: 670px;
 }
 
 .wd-hero-chip {
@@ -344,133 +443,94 @@ header .btn:hover {
   font-size: 10.5px;
   letter-spacing: 0.15em;
   text-transform: uppercase;
-  color: var(--accent);
-  border: 1px solid var(--accent);
-  background: var(--accent-soft);
-  padding: 4px 10px;
-  margin-bottom: 16px;
+  color: #DFC28B;
+  border: 1px solid rgba(201, 169, 110, 0.55);
+  background: rgba(11, 13, 17, 0.62);
+  backdrop-filter: blur(6px);
+  padding: 5px 11px;
+  margin-bottom: 18px;
 }
 
 .wd-hero-headline {
   font-family: var(--font-serif) !important;
-  font-size: clamp(2rem, 3.8vw, 3.1rem) !important;
+  font-size: clamp(2.1rem, 4.1vw, 3.35rem) !important;
   font-weight: 600 !important;
   line-height: 1.14 !important;
-  margin: 0 0 16px !important;
-  color: var(--text) !important;
+  margin: 0 0 18px !important;
+  color: #F4F1EA !important;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.65) !important;
 }
 
 .wd-hero-dek {
-  font-size: 16px !important;
-  line-height: 1.65 !important;
-  color: var(--muted) !important;
-  max-width: 54ch;
-  margin: 0 0 22px !important;
+  font-size: 16.5px !important;
+  line-height: 1.68 !important;
+  color: #D2D6DF !important;
+  max-width: 56ch;
+  margin: 0 0 24px !important;
 }
 
 .wd-hero-byline {
   display: flex;
   align-items: center;
   gap: 12px;
-  margin-bottom: 18px;
+  margin-bottom: 22px;
 }
 
 .wd-avatar-badge {
   width: 40px;
   height: 40px;
   border-radius: 50%;
-  border: 1px solid var(--accent);
+  border: 1px solid #C9A96E;
+  background: rgba(11, 13, 17, 0.65);
   display: inline-flex;
   align-items: center;
   justify-content: center;
   font-family: var(--font-brand);
   font-size: 12px;
   font-weight: 700;
-  color: var(--accent);
+  color: #DFC28B;
   flex-shrink: 0;
 }
 
 .wd-hero-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
+  gap: 12px;
 }
 
 .wd-btn-editorial {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 10px 16px;
+  padding: 11px 18px;
   font-family: var(--font-mono);
   font-size: 11px;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   text-decoration: none;
-  border: 1px solid var(--line-strong);
-  color: var(--text);
-  background: var(--surface);
+  border: 1px solid rgba(244, 241, 234, 0.28);
+  color: #F4F1EA;
+  background: rgba(11, 13, 17, 0.62);
+  backdrop-filter: blur(6px);
   transition: all 160ms ease;
 }
 
 .wd-btn-editorial:hover {
-  border-color: var(--accent);
-  color: var(--accent);
+  border-color: #C9A96E;
+  color: #DFC28B;
 }
 
 .wd-btn-editorial--primary {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: var(--ink);
+  background: #C9A96E;
+  border-color: #C9A96E;
+  color: #0B0D11;
   font-weight: 600;
 }
 
 .wd-btn-editorial--primary:hover {
   opacity: 0.92;
-  color: var(--ink);
+  color: #0B0D11;
 }
-
-/* Moldura do Carrossel com cantoneiras discretas */
-.wd-hero-frame {
-  position: relative;
-  border: 1px solid var(--line-strong);
-  background: var(--surface);
-  overflow: hidden;
-}
-
-.wd-hero-frame .wd-hero-carousel {
-  margin: 0 !important;
-  border: 0 !important;
-}
-
-.wd-frame-badge {
-  position: absolute;
-  top: 12px;
-  left: 12px;
-  z-index: 6;
-  background: var(--bg);
-  color: var(--accent);
-  border: 1px solid var(--accent);
-  font-family: var(--font-mono);
-  font-size: 9.5px;
-  letter-spacing: 0.16em;
-  padding: 4px 8px;
-  text-transform: uppercase;
-}
-
-.wd-brk {
-  position: absolute;
-  width: 10px;
-  height: 10px;
-  border-color: var(--accent);
-  border-style: solid;
-  border-width: 0;
-  z-index: 6;
-  pointer-events: none;
-}
-.wd-brk.tl { top: 6px; left: 6px; border-top-width: 1px; border-left-width: 1px; }
-.wd-brk.tr { top: 6px; right: 6px; border-top-width: 1px; border-right-width: 1px; }
-.wd-brk.bl { bottom: 6px; left: 6px; border-bottom-width: 1px; border-left-width: 1px; }
-.wd-brk.br { bottom: 6px; right: 6px; border-bottom-width: 1px; border-right-width: 1px; }
 
 /* Barra de Pilares / Categorias */
 .hero-pillars,
@@ -1239,4 +1299,186 @@ footer,
   .wd-art-mini-thumb { display: none; }
   .wd-footer-grid { grid-template-columns: 1fr; }
   header > div > a:first-of-type img, header .brand img { height: 50px !important; min-height: 50px !important; }
+}
+
+/* FULL-EDGE HEADER & FULL-BLEED HERO OVERRIDE */
+body .wd-status-inner {
+  max-width: 100% !important;
+  width: 100% !important;
+  padding-inline: 20px !important;
+}
+
+body header > div,
+body .site-header > div {
+  max-width: 100% !important;
+  width: 100% !important;
+  margin: 0 !important;
+  padding-left: 18px !important;
+  padding-right: 24px !important;
+  min-height: 88px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 18px !important;
+  box-sizing: border-box !important;
+}
+
+/* Joga Logo WK + WaldVeld Kern bem para a extremidade esquerda */
+body header > div > a:first-of-type,
+body header .brand,
+body header .logo,
+body .site-header .brand,
+body .site-header .logo,
+body header a[href="#topo"],
+body header a[href="index.html"] {
+  margin-left: 0 !important;
+  padding-left: 0 !important;
+  margin-right: auto !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 14px !important;
+  flex-shrink: 0 !important;
+}
+
+/* Hero Full-Bleed: imagens ocupando 100% do fundo atras do bloco textual */
+body .wd-editorial-hero-wrap {
+  position: relative !important;
+  display: block !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-height: 560px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  background: #06080B !important;
+  border-bottom: 1px solid var(--line) !important;
+  box-sizing: border-box !important;
+}
+
+body .wd-hero-vr,
+body .wd-hero-frame,
+body .wd-frame-badge,
+body .wd-brk {
+  display: none !important;
+}
+
+body .wd-hero-bg-layer {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  z-index: 0 !important;
+  pointer-events: none !important;
+  overflow: hidden !important;
+}
+
+body .wd-hero-bg-layer .wd-hero-carousel,
+body .wd-hero-bg-layer .wd-hero-carousel > div,
+body .wd-hero-bg-layer .wd-slides,
+body .wd-hero-bg-layer .wd-slide,
+body .wd-hero-bg-layer figure,
+body .wd-hero-bg-layer picture {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+  max-height: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+}
+
+body .wd-hero-bg-layer img {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+  max-height: none !important;
+  object-fit: cover !important;
+  object-position: center center !important;
+  display: block !important;
+  filter: brightness(0.66) contrast(1.06) !important;
+  -webkit-filter: brightness(0.66) contrast(1.06) !important;
+}
+
+/* Remove qualquer texto, badge, contador (03/04) ou bolinha sobre as fotos */
+body .wd-hero-bg-layer button,
+body .wd-hero-bg-layer [role="button"],
+body .wd-hero-bg-layer [class*="dot"],
+body .wd-hero-bg-layer [class*="arrow"],
+body .wd-hero-bg-layer [class*="prev"],
+body .wd-hero-bg-layer [class*="next"],
+body .wd-hero-bg-layer [class*="count"],
+body .wd-hero-bg-layer [class*="caption"],
+body .wd-hero-bg-layer [class*="label"],
+body .wd-hero-bg-layer [class*="badge"],
+body .wd-hero-bg-layer [class*="meta"],
+body .wd-hero-bg-layer [class*="box"],
+body .wd-hero-bg-layer figcaption,
+body .wd-hero-bg-layer span,
+body .wd-hero-bg-layer p,
+body .wd-hero-bg-layer h1,
+body .wd-hero-bg-layer h2,
+body .wd-hero-bg-layer h3,
+body .wd-hero-bg-layer svg {
+  display: none !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
+}
+
+/* Sombra / degrade preto reforçado para destacar o texto acima das fotos */
+body .wd-hero-bg-scrim {
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: 2 !important;
+  pointer-events: none !important;
+  background:
+    radial-gradient(
+      ellipse at 72% 45%,
+      rgba(6, 8, 11, 0.34) 0%,
+      rgba(6, 8, 11, 0.84) 75%,
+      rgba(6, 8, 11, 0.94) 100%
+    ),
+    linear-gradient(
+      90deg,
+      rgba(6, 8, 11, 0.96) 0%,
+      rgba(6, 8, 11, 0.88) 42%,
+      rgba(6, 8, 11, 0.62) 74%,
+      rgba(6, 8, 11, 0.74) 100%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(6, 8, 11, 0.78) 0%,
+      rgba(6, 8, 11, 0.30) 50%,
+      rgba(11, 13, 17, 0.97) 100%
+    ) !important;
+}
+
+/* Bloco textual posicionado sobre o fundo com margem esquerda confortavel */
+body .wd-hero-content-inner {
+  position: relative !important;
+  z-index: 3 !important;
+  width: 100% !important;
+  max-width: 1260px !important;
+  margin: 0 auto !important;
+  padding: 74px 36px 70px !important;
+  box-sizing: border-box !important;
+}
+
+body .wd-hero-text-block {
+  max-width: 680px !important;
+}
+
+body .wd-hero-headline {
+  color: #F4F1EA !important;
+  text-shadow: 0 4px 28px rgba(0, 0, 0, 0.92), 0 1px 4px rgba(0, 0, 0, 0.95) !important;
+}
+
+body .wd-hero-dek {
+  color: #E2E6EE !important;
+  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.9) !important;
 }
