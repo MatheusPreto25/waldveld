@@ -1653,76 +1653,158 @@ footer,
 }
 
 
-/* MINIMALIST MONOCHROME HUD THEME - WALDVELD */
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
+
+/* EXECUTIVE EDITORIAL & ENGINEERING SYSTEM - WALDVELD KERN */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
 
 :root {
-  --hud-bg: #030303;
-  --hud-surface: #070707;
-  --hud-line: rgba(255, 255, 255, 0.14);
-  --hud-line-strong: rgba(255, 255, 255, 0.45);
-  --hud-white: #FFFFFF;
-  --hud-silver: #A1A5AC;
-  --hud-muted: #6E7279;
+  --bg-canvas: #07080A;
+  --bg-surface: #0D0F13;
+  --bg-surface-hover: #13161C;
+  --bg-elevated: #171B23;
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-medium: rgba(255, 255, 255, 0.16);
+  --border-strong: rgba(255, 255, 255, 0.34);
+  --text-primary: #F4F6F9;
+  --text-secondary: #A3ACB9;
+  --text-muted: #6E7785;
+  --accent-solid: #F4F6F9;
+  --accent-ink: #07080A;
+  --container-max: 1180px;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
 }
 
-/* Base preta pura e minimalista sem grade carregada */
-html, body {
-  background: #030303 !important;
-  background-color: #030303 !important;
-  background-image: none !important;
-  color: #F3F4F6 !important;
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif !important;
+*, *::before, *::after {
+  box-sizing: border-box;
 }
 
-main, section, article {
-  background-color: transparent !important;
-  color: #F3F4F6 !important;
+html {
+  scroll-behavior: smooth;
+  background: var(--bg-canvas) !important;
+  color: var(--text-primary) !important;
 }
 
-/* Tipografia limpa, geometrica e espacada */
-h1, h2, h3, .section-title {
+body {
+  margin: 0;
+  background:
+    radial-gradient(1100px 520px at 50% -120px, rgba(255, 255, 255, 0.045), transparent 70%),
+    var(--bg-canvas) !important;
+  color: var(--text-primary) !important;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif !important;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+/* Grid e Alinhamento Unificado */
+.container,
+.wd-container,
+.section-inner,
+header > div,
+footer > div {
+  width: 100%;
+  max-width: var(--container-max) !important;
+  margin-inline: auto !important;
+  padding-inline: clamp(20px, 4vw, 40px) !important;
+}
+
+main, section {
+  background: transparent !important;
+  position: relative;
+}
+
+main > section,
+body > section {
+  padding-block: clamp(56px, 7vw, 88px) !important;
+  border-bottom: 1px solid var(--border-subtle) !important;
+}
+
+/* Tipografia Editorial Hierarquica */
+h1, h2, .section-title {
   font-family: 'Inter', sans-serif !important;
-  font-weight: 400 !important;
-  letter-spacing: 0.12em !important;
-  text-transform: uppercase !important;
-  color: #FFFFFF !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.025em !important;
+  line-height: 1.18 !important;
+  text-transform: none !important;
+  color: var(--text-primary) !important;
+  margin-top: 0 !important;
 }
 
-.kicker,
-nav a,
-.wd-hint,
-#wd-node-count,
-.wd-sobre-caption,
-.badge,
-.tag,
-time {
-  font-family: 'JetBrains Mono', 'Consolas', monospace !important;
+h2, .section-title {
+  font-size: clamp(24px, 3vw, 34px) !important;
+  margin-bottom: 12px !important;
+}
+
+h3 {
+  font-family: 'Inter', sans-serif !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.015em !important;
+  line-height: 1.38 !important;
+  text-transform: none !important;
+  color: var(--text-primary) !important;
 }
 
 .kicker {
-  color: #9CA3AF !important;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: 'JetBrains Mono', monospace !important;
   font-size: 11px !important;
-  letter-spacing: 0.24em !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.20em !important;
+  text-transform: uppercase !important;
+  color: var(--text-secondary) !important;
+  margin-bottom: 10px !important;
 }
 
 .kicker::before {
   content: "";
+  display: inline-block;
+  width: 14px;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.45);
+}
+
+.section-lead,
+section > .container > p,
+section > p {
+  font-size: 15.5px !important;
+  line-height: 1.7 !important;
+  color: var(--text-secondary) !important;
+  max-width: 64ch !important;
+  margin-top: 0 !important;
+  margin-bottom: 28px !important;
 }
 
 p {
-  color: #A1A5AC !important;
-  font-weight: 300 !important;
-  line-height: 1.75 !important;
+  color: var(--text-secondary) !important;
+  font-weight: 400 !important;
+  line-height: 1.72 !important;
 }
 
-/* 1. Header minimalista: logo original, WALDVELD em branco, links em prata/branco */
+/* =========================================================
+   1. CABECALHO EXECUTIVO FIXO (GLASSMORPHISM)
+   ========================================================= */
 header,
 .site-header {
-  background: rgba(3, 3, 3, 0.94) !important;
-  backdrop-filter: blur(8px) !important;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.12) !important;
-  box-shadow: none !important;
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 900 !important;
+  background: rgba(7, 8, 10, 0.84) !important;
+  backdrop-filter: blur(16px) saturate(140%) !important;
+  -webkit-backdrop-filter: blur(16px) saturate(140%) !important;
+  border-bottom: 1px solid var(--border-subtle) !important;
+  box-shadow: 0 8px 30px -18px rgba(0, 0, 0, 0.85) !important;
+}
+
+header > div {
+  min-height: 70px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 20px !important;
 }
 
 header img,
@@ -1732,22 +1814,7 @@ footer img,
   filter: none !important;
 }
 
-header nav a,
-.site-header nav a {
-  color: #9CA3AF !important;
-  font-size: 11px !important;
-  letter-spacing: 0.18em !important;
-  text-shadow: none !important;
-  transition: color 180ms ease !important;
-}
-
-header nav a:hover,
-.site-header nav a:hover {
-  color: #FFFFFF !important;
-  text-shadow: none !important;
-}
-
-/* Nome WALDVELD em branco puro */
+/* Marca WaldVeld Kern */
 header > div > a:first-of-type,
 header > div > a:first-of-type *,
 header .brand,
@@ -1761,69 +1828,118 @@ header a[href="#topo"] *,
 header a[href="index.html"],
 header a[href="index.html"] *,
 .site-header .brand,
-.site-header .brand * {
-  color: #FFFFFF !important;
+.site-header .brand *,
+footer .brand,
+footer .brand *,
+footer .brand-name {
+  color: var(--text-primary) !important;
   font-family: 'Inter', sans-serif !important;
-  font-weight: 500 !important;
-  letter-spacing: 0.28em !important;
+  font-weight: 600 !important;
+  font-size: 15px !important;
+  text-transform: none !important;
+  letter-spacing: 0.14em !important;
+  white-space: nowrap !important;
+  text-decoration: none !important;
 }
 
-/* Botao FALAR COMIGO: linha fina branca minimalista */
+header nav,
+.site-header nav {
+  display: flex !important;
+  align-items: center !important;
+  gap: 26px !important;
+}
+
+header nav a,
+.site-header nav a {
+  position: relative;
+  color: var(--text-secondary) !important;
+  font-family: 'JetBrains Mono', monospace !important;
+  font-size: 11px !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.15em !important;
+  text-decoration: none !important;
+  padding-block: 6px !important;
+  transition: color 180ms ease !important;
+}
+
+header nav a::after,
+.site-header nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: var(--text-primary);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 200ms ease;
+}
+
+header nav a:hover,
+.site-header nav a:hover {
+  color: var(--text-primary) !important;
+}
+
+header nav a:hover::after,
+.site-header nav a:hover::after {
+  transform: scaleX(1);
+}
+
+/* CTA Principal do Header (Solido de Alto Contraste) */
 header a[href*="contato"],
 header a[href*="falar"],
 header .btn,
-header .cta-btn,
-header button {
-  background: transparent !important;
-  color: #FFFFFF !important;
-  border: 1px solid rgba(255, 255, 255, 0.72) !important;
-  border-radius: 2px !important;
-  clip-path: none !important;
+header .cta-btn {
+  background: var(--accent-solid) !important;
+  color: var(--accent-ink) !important;
+  border: 1px solid var(--accent-solid) !important;
+  border-radius: var(--radius-sm) !important;
+  padding: 9px 18px !important;
   font-family: 'JetBrains Mono', monospace !important;
   font-size: 11px !important;
-  font-weight: 400 !important;
-  letter-spacing: 0.16em !important;
-  box-shadow: none !important;
-  transition: background 180ms ease, color 180ms ease, border-color 180ms ease !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.14em !important;
+  text-decoration: none !important;
+  box-shadow: 0 2px 12px rgba(255, 255, 255, 0.10) !important;
+  transition: transform 160ms ease, background 160ms ease, box-shadow 160ms ease !important;
 }
 
 header a[href*="contato"] *,
 header a[href*="falar"] *,
 header .btn *,
-header .cta-btn *,
-header button * {
-  color: inherit !important;
+header .cta-btn * {
+  color: var(--accent-ink) !important;
 }
 
 header a[href*="contato"]:hover,
 header a[href*="falar"]:hover,
 header .btn:hover,
-header button:hover {
+header .cta-btn:hover {
   background: #FFFFFF !important;
-  color: #030303 !important;
-  border-color: #FFFFFF !important;
-  filter: none !important;
-  box-shadow: none !important;
+  transform: translateY(-1px) !important;
+  box-shadow: 0 6px 20px rgba(255, 255, 255, 0.18) !important;
 }
 
-/* 2. Carrossel e faixa de pilares minimalistas */
+/* =========================================================
+   2. CARROSSEL HERO & BARRA DE PILARES
+   ========================================================= */
 .wd-hero-carousel {
-  border-bottom: 1px solid rgba(255, 255, 255, 0.12) !important;
+  border-bottom: 1px solid var(--border-subtle) !important;
+  background: var(--bg-canvas) !important;
 }
 
 .wd-hero-carousel .wd-hero-dot {
-  background: rgba(255, 255, 255, 0.24) !important;
-  border-radius: 0 !important;
-  box-shadow: none !important;
-}
-
-.wd-hero-carousel .wd-hero-dot:hover {
-  background: rgba(255, 255, 255, 0.55) !important;
+  width: 26px !important;
+  height: 3px !important;
+  border-radius: 2px !important;
+  background: rgba(255, 255, 255, 0.25) !important;
+  transition: all 220ms ease !important;
 }
 
 .wd-hero-carousel .wd-hero-dot.is-active {
+  width: 42px !important;
   background: #FFFFFF !important;
-  box-shadow: none !important;
 }
 
 .hero-pillars,
@@ -1831,9 +1947,10 @@ header button:hover {
 .domain-bar,
 [class*="pillar"],
 [class*="ticker"] {
-  background: #030303 !important;
-  border-top: 1px solid rgba(255, 255, 255, 0.12) !important;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.12) !important;
+  background: var(--bg-surface) !important;
+  border-top: 1px solid var(--border-subtle) !important;
+  border-bottom: 1px solid var(--border-subtle) !important;
+  padding-block: 14px !important;
 }
 
 .hero-pillars span,
@@ -1846,324 +1963,218 @@ header button:hover {
 [class*="pillar"] a,
 [class*="ticker"] span,
 [class*="ticker"] a {
-  color: #9CA3AF !important;
+  color: var(--text-secondary) !important;
   font-family: 'JetBrains Mono', monospace !important;
   font-size: 10.5px !important;
-  letter-spacing: 0.18em !important;
+  letter-spacing: 0.16em !important;
 }
 
-/* 3. Secao Mapa Radial de Competencias (#habilidades) */
-#habilidades {
-  background: #030303 !important;
-  border-top: 1px solid rgba(255, 255, 255, 0.10) !important;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.10) !important;
-}
-
+/* =========================================================
+   3. MAPA RADIAL DE COMPETENCIAS (#habilidades)
+   ========================================================= */
 #habilidades .wd-tab {
-  background: transparent !important;
-  color: #9CA3AF !important;
-  border: 1px solid rgba(255, 255, 255, 0.16) !important;
-  border-radius: 2px !important;
+  background: var(--bg-surface) !important;
+  color: var(--text-secondary) !important;
+  border: 1px solid var(--border-subtle) !important;
+  border-radius: var(--radius-sm) !important;
+  padding: 8px 14px !important;
   font-family: 'JetBrains Mono', monospace !important;
   font-size: 11px !important;
-  box-shadow: none !important;
+  letter-spacing: 0.12em !important;
+  transition: all 160ms ease !important;
 }
 
-#habilidades .wd-tab:hover,
+#habilidades .wd-tab:hover {
+  background: var(--bg-surface-hover) !important;
+  border-color: var(--border-medium) !important;
+  color: var(--text-primary) !important;
+}
+
 #habilidades .wd-tab.is-active {
-  background: rgba(255, 255, 255, 0.08) !important;
-  border-color: rgba(255, 255, 255, 0.72) !important;
-  color: #FFFFFF !important;
-  box-shadow: none !important;
+  background: var(--accent-solid) !important;
+  border-color: var(--accent-solid) !important;
+  color: var(--accent-ink) !important;
+  font-weight: 600 !important;
 }
 
 #habilidades .wd-theme-btn,
-#wd-theme-toggle {
-  background: transparent !important;
-  color: #D1D5DB !important;
-  border: 1px solid rgba(255, 255, 255, 0.24) !important;
-  border-radius: 2px !important;
+#wd-theme-toggle,
+#habilidades [data-open-admin],
+[data-open-admin] {
+  background: var(--bg-surface) !important;
+  color: var(--text-primary) !important;
+  border: 1px solid var(--border-medium) !important;
+  border-radius: var(--radius-sm) !important;
   font-family: 'JetBrains Mono', monospace !important;
   font-size: 10.5px !important;
-  letter-spacing: 0.14em !important;
+  letter-spacing: 0.13em !important;
   height: 36px;
   padding: 0 14px;
   cursor: pointer;
+  transition: all 160ms ease !important;
 }
 
 #habilidades .wd-theme-btn:hover,
-#wd-theme-toggle:hover {
-  border-color: #FFFFFF !important;
-  color: #FFFFFF !important;
-  background: rgba(255, 255, 255, 0.06) !important;
-}
-
-#habilidades [data-open-admin],
-[data-open-admin] {
-  background: transparent !important;
-  color: #FFFFFF !important;
-  border: 1px solid rgba(255, 255, 255, 0.65) !important;
-  border-radius: 2px !important;
-  font-family: 'JetBrains Mono', monospace !important;
-  font-size: 10.5px !important;
-  letter-spacing: 0.14em !important;
-}
-
+#wd-theme-toggle:hover,
 #habilidades [data-open-admin]:hover,
 [data-open-admin]:hover {
-  background: #FFFFFF !important;
-  color: #030303 !important;
+  background: var(--accent-solid) !important;
+  color: var(--accent-ink) !important;
+  border-color: var(--accent-solid) !important;
 }
 
-#habilidades .wd-hint,
-#habilidades #wd-node-count {
-  color: #8E9299 !important;
-  font-size: 11px !important;
-}
-
+.wd-viewport,
 .wd-viewport.is-dark-tree,
 #wd-tree-mount.is-dark-tree {
-  background: #030303 !important;
-  border-top: 1px solid rgba(255, 255, 255, 0.14) !important;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.14) !important;
+  background:
+    radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.03), transparent 72%),
+    #08090C !important;
+  border: 1px solid var(--border-medium) !important;
+  border-radius: var(--radius-md) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.05),
+    0 20px 48px -24px rgba(0, 0, 0, 0.85) !important;
+  overflow: hidden;
 }
 
 .is-dark-tree .wd-lbl {
-  fill: #F3F4F6 !important;
+  fill: #F4F6F9 !important;
   font-family: 'JetBrains Mono', monospace !important;
   paint-order: stroke fill;
-  stroke: #030303;
+  stroke: #08090C;
   stroke-width: 3.5px;
 }
 
 .is-dark-tree .wd-hud-btn,
 .is-dark-tree #wd-reset-btn {
-  background: rgba(3, 3, 3, 0.90) !important;
-  color: #E5E7EB !important;
-  border: 1px solid rgba(255, 255, 255, 0.28) !important;
-  border-radius: 2px !important;
+  background: rgba(13, 15, 19, 0.88) !important;
+  backdrop-filter: blur(8px) !important;
+  color: var(--text-primary) !important;
+  border: 1px solid var(--border-medium) !important;
+  border-radius: var(--radius-sm) !important;
   font-family: 'JetBrains Mono', monospace !important;
   font-size: 11px !important;
 }
 
 .is-dark-tree .wd-hud-btn:hover,
 .is-dark-tree .wd-hud-btn.is-active {
-  background: #FFFFFF !important;
-  color: #030303 !important;
-  border-color: #FFFFFF !important;
+  background: var(--accent-solid) !important;
+  color: var(--accent-ink) !important;
+  border-color: var(--accent-solid) !important;
 }
 
-/* 4. Cartoes de artigos e temas com wireframe minimalista de 1px */
-article,
-.card,
-.post-card,
-.article-card,
-.topic-card,
-[class*="card"] {
-  background: #060606 !important;
-  border: 1px solid rgba(255, 255, 255, 0.14) !important;
-  border-radius: 2px !important;
-  box-shadow: none !important;
-  transition: border-color 180ms ease, background 180ms ease !important;
-}
-
-article:hover,
-.card:hover,
-.post-card:hover,
-.article-card:hover,
-.topic-card:hover {
-  background: #0A0A0A !important;
-  border-color: rgba(255, 255, 255, 0.55) !important;
-  box-shadow: none !important;
-  transform: none !important;
-}
-
-article a,
-.card a,
-.post-card a,
-.article-card a {
-  color: #FFFFFF !important;
-}
-
-/* 5. Secao Sobre no final da pagina: assinatura minimalista com foto reduzida (108px) */
-#sobre,
-.wd-sobre-editorial {
-  margin-top: 32px !important;
-  padding: 64px 0 72px 0 !important;
-  background: #030303 !important;
-  border-top: 1px solid rgba(255, 255, 255, 0.14) !important;
-}
-
-.wd-sobre-layout {
-  display: grid !important;
-  grid-template-columns: 140px minmax(0, 1fr) !important;
-  column-gap: 32px !important;
-  row-gap: 18px !important;
-  align-items: start !important;
-  max-width: 1120px !important;
-}
-
-.wd-sobre-media {
-  display: flex !important;
-  flex-direction: column !important;
-  align-items: center !important;
-  width: 140px !important;
-}
-
-.wd-sobre-photo {
-  width: 108px !important;
-  height: 108px !important;
-  min-width: 108px !important;
-  min-height: 108px !important;
-  border-radius: 50% !important;
-  overflow: hidden !important;
-  border: 1px solid rgba(255, 255, 255, 0.45) !important;
-  box-shadow: none !important;
-}
-
-.wd-sobre-photo img {
-  width: 100% !important;
-  height: 100% !important;
-  object-fit: cover !important;
-  object-position: center 22% !important;
-  border-radius: 50% !important;
-}
-
-.wd-sobre-caption {
-  margin-top: 10px !important;
-  text-align: center !important;
-  font-size: 9.5px !important;
-  color: #8E9299 !important;
-  max-width: 140px !important;
-}
-
-#sobre .wd-sobre-content h1,
-#sobre .wd-sobre-content h2,
-#sobre .section-title {
-  color: #FFFFFF !important;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.14) !important;
-}
-
-/* 6. Rodape minimalista */
-footer,
-.site-footer {
-  background: #030303 !important;
-  border-top: 1px solid rgba(255, 255, 255, 0.14) !important;
-}
-
-footer .brand,
-footer .brand *,
-footer .brand-name {
-  color: #FFFFFF !important;
-}
-
-footer a:not(.brand),
-footer span {
-  color: #9CA3AF !important;
-}
-
-footer a:not(.brand):hover {
-  color: #FFFFFF !important;
-}
-
-@media (max-width: 860px) {
-  .wd-sobre-layout {
-    grid-template-columns: 1fr !important;
-    justify-items: center !important;
-  }
-}
-
-/* ESTUDIO EDITORIAL, LEITOR E VIDEOS YOUTUBE HUD */
+/* =========================================================
+   4. FILTROS, CARTOES EDITORIAIS E VITRINE DE VIDEOS
+   ========================================================= */
 .wd-filter-bar {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  margin: 24px 0 26px;
+  margin: 0 0 28px;
 }
 
 .wd-filter-pill {
-  background: transparent !important;
-  color: #9CA3AF !important;
-  border: 1px solid rgba(255, 255, 255, 0.16) !important;
-  border-radius: 2px !important;
-  padding: 7px 13px !important;
+  background: var(--bg-surface) !important;
+  color: var(--text-secondary) !important;
+  border: 1px solid var(--border-subtle) !important;
+  border-radius: var(--radius-sm) !important;
+  padding: 7px 14px !important;
   font-family: 'JetBrains Mono', monospace !important;
   font-size: 10.5px !important;
-  letter-spacing: 0.14em !important;
+  letter-spacing: 0.13em !important;
   cursor: pointer;
   transition: all 160ms ease;
 }
 
-.wd-filter-pill:hover,
+.wd-filter-pill:hover {
+  background: var(--bg-surface-hover) !important;
+  border-color: var(--border-medium) !important;
+  color: var(--text-primary) !important;
+}
+
 .wd-filter-pill.is-active {
-  background: #FFFFFF !important;
-  color: #030303 !important;
-  border-color: #FFFFFF !important;
+  background: var(--accent-solid) !important;
+  color: var(--accent-ink) !important;
+  border-color: var(--accent-solid) !important;
+  font-weight: 600 !important;
 }
 
 .wd-hud-grid,
 .wd-videos-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-  gap: 20px;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 22px;
 }
 
 .wd-art-card,
 .wd-video-card {
-  background: #060606 !important;
-  border: 1px solid rgba(255, 255, 255, 0.14) !important;
-  border-radius: 2px !important;
-  padding: 22px !important;
+  background: var(--bg-surface) !important;
+  border: 1px solid var(--border-subtle) !important;
+  border-radius: var(--radius-md) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.05),
+    0 10px 28px -18px rgba(0, 0, 0, 0.8) !important;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  transition: border-color 180ms ease, background 180ms ease;
+  transition: transform 200ms ease, border-color 200ms ease, background 200ms ease, box-shadow 200ms ease !important;
 }
 
 .wd-art-card {
+  padding: 26px !important;
   cursor: pointer;
 }
 
 .wd-art-card:hover,
 .wd-video-card:hover {
-  border-color: rgba(255, 255, 255, 0.55) !important;
-  background: #0A0A0A !important;
+  background: var(--bg-surface-hover) !important;
+  border-color: var(--border-strong) !important;
+  transform: translateY(-2px) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 18px 36px -18px rgba(0, 0, 0, 0.9) !important;
 }
 
 .wd-card-meta {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
   font-family: 'JetBrains Mono', monospace;
   font-size: 10px;
-  letter-spacing: 0.14em;
-  color: #8E9299;
-  margin-bottom: 12px;
+  letter-spacing: 0.13em;
+  color: var(--text-muted);
+  margin-bottom: 14px;
 }
 
 .wd-sector-tag {
   display: inline-block;
-  padding: 3px 8px;
-  border: 1px solid rgba(255, 255, 255, 0.35);
-  color: #FFFFFF !important;
+  padding: 4px 9px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border-medium);
+  border-radius: 3px;
+  color: var(--text-primary) !important;
   font-family: 'JetBrains Mono', monospace;
   font-size: 9.5px;
-  letter-spacing: 0.16em;
+  font-weight: 500;
+  letter-spacing: 0.14em;
 }
 
 .wd-card-title {
-  font-size: 17px !important;
-  line-height: 1.35 !important;
+  font-size: 18px !important;
+  font-weight: 600 !important;
+  line-height: 1.38 !important;
+  letter-spacing: -0.015em !important;
+  text-transform: none !important;
   margin: 0 0 10px !important;
-  color: #FFFFFF !important;
+  color: var(--text-primary) !important;
 }
 
 .wd-card-excerpt {
-  font-size: 13.5px !important;
+  font-size: 14px !important;
   line-height: 1.65 !important;
-  color: #9CA3AF !important;
-  margin: 0 0 18px !important;
+  color: var(--text-secondary) !important;
+  margin: 0 0 20px !important;
 }
 
 .wd-card-footer {
@@ -2171,45 +2182,45 @@ footer a:not(.brand):hover {
   justify-content: space-between;
   align-items: center;
   gap: 8px;
-  padding-top: 12px;
-  border-top: 1px solid rgba(255, 255, 255, 0.10);
+  padding-top: 14px;
+  border-top: 1px solid var(--border-subtle);
   font-family: 'JetBrains Mono', monospace;
   font-size: 10.5px;
   letter-spacing: 0.12em;
-  color: #FFFFFF;
+  color: var(--text-primary);
 }
 
 .wd-inline-link-btn {
-  background: transparent !important;
-  border: 1px solid rgba(255, 255, 255, 0.22) !important;
-  color: #FFFFFF !important;
+  background: rgba(255, 255, 255, 0.03) !important;
+  border: 1px solid var(--border-medium) !important;
+  border-radius: var(--radius-sm) !important;
+  color: var(--text-primary) !important;
   font-family: 'JetBrains Mono', monospace !important;
   font-size: 10px !important;
-  letter-spacing: 0.12em !important;
-  padding: 5px 9px !important;
+  letter-spacing: 0.11em !important;
+  padding: 6px 10px !important;
   cursor: pointer;
+  transition: all 160ms ease !important;
 }
 
 .wd-inline-link-btn:hover {
-  background: #FFFFFF !important;
-  color: #030303 !important;
-  border-color: #FFFFFF !important;
+  background: var(--accent-solid) !important;
+  color: var(--accent-ink) !important;
+  border-color: var(--accent-solid) !important;
 }
 
 .wd-empty-hud {
-  padding: 28px;
-  border: 1px dashed rgba(255, 255, 255, 0.22);
+  padding: 32px;
+  background: var(--bg-surface);
+  border: 1px dashed var(--border-medium);
+  border-radius: var(--radius-md);
   font-family: 'JetBrains Mono', monospace;
   font-size: 11.5px;
-  color: #8E9299;
+  color: var(--text-secondary);
   text-align: center;
 }
 
-.wd-videos-section {
-  padding: 64px 0 !important;
-  border-top: 1px solid rgba(255, 255, 255, 0.10) !important;
-}
-
+/* Secao Videos YouTube (100% sem filtro escuro nas imagens) */
 .wd-video-card {
   padding: 0 !important;
   overflow: hidden;
@@ -2222,20 +2233,19 @@ footer a:not(.brand):hover {
   background: #000000;
   cursor: pointer;
   overflow: hidden;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  border-bottom: 1px solid var(--border-subtle);
 }
 
 .wd-video-stage img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  filter: none;
-  transition: filter 220ms ease, transform 220ms ease;
+  filter: none !important;
+  transition: transform 280ms ease;
 }
 
 .wd-video-stage:hover img {
-  filter: none;
-  transform: scale(1.02);
+  transform: scale(1.03);
 }
 
 .wd-video-stage iframe,
@@ -2258,68 +2268,150 @@ footer a:not(.brand):hover {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: rgba(3, 3, 3, 0.38);
+  background: transparent !important;
 }
 
 .wd-play-badge {
-  padding: 9px 16px;
-  background: rgba(3, 3, 3, 0.90);
-  border: 1px solid #FFFFFF;
+  padding: 10px 18px;
+  background: rgba(7, 8, 10, 0.84) !important;
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  border-radius: 999px;
   color: #FFFFFF;
   font-family: 'JetBrains Mono', monospace;
-  font-size: 11px;
-  letter-spacing: 0.16em;
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.65);
+  transition: transform 180ms ease, background 180ms ease, color 180ms ease;
+}
+
+.wd-video-stage:hover .wd-play-badge {
+  background: #FFFFFF !important;
+  color: #07080A !important;
+  transform: scale(1.04);
 }
 
 .wd-dur-badge {
   position: absolute;
-  right: 10px;
-  bottom: 10px;
-  padding: 3px 7px;
-  background: rgba(3, 3, 3, 0.9);
-  border: 1px solid rgba(255, 255, 255, 0.25);
+  right: 12px;
+  bottom: 12px;
+  padding: 3px 8px;
+  background: rgba(7, 8, 10, 0.88);
+  border: 1px solid var(--border-medium);
+  border-radius: 3px;
   color: #FFFFFF;
   font-family: 'JetBrains Mono', monospace;
   font-size: 10px;
 }
 
 .wd-video-info {
-  padding: 18px 20px 20px;
+  padding: 22px 24px 24px;
   display: flex;
   flex-direction: column;
   flex: 1;
   justify-content: space-between;
 }
 
-/* Modal Cinema Interno */
-.wd-cinema-box {
-  width: 100%;
-  max-width: 980px;
-  background: #050505;
-  border: 1px solid rgba(255, 255, 255, 0.32);
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
+/* =========================================================
+   5. SECAO SOBRE (CARTAO EXECUTIVO) & RODAPE
+   ========================================================= */
+#sobre,
+.wd-sobre-editorial {
+  background: transparent !important;
 }
 
-.wd-cinema-stage {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  background: #000000;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+.wd-sobre-layout {
+  display: grid !important;
+  grid-template-columns: 156px minmax(0, 1fr) !important;
+  column-gap: 36px !important;
+  row-gap: 20px !important;
+  align-items: center !important;
+  background: var(--bg-surface) !important;
+  border: 1px solid var(--border-subtle) !important;
+  border-radius: var(--radius-lg) !important;
+  padding: clamp(24px, 4vw, 42px) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.05),
+    0 18px 44px -24px rgba(0, 0, 0, 0.85) !important;
 }
 
-.wd-cinema-details {
-  padding: 18px 22px;
+.wd-sobre-media {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  width: 156px !important;
 }
 
+.wd-sobre-photo {
+  width: 116px !important;
+  height: 116px !important;
+  min-width: 116px !important;
+  min-height: 116px !important;
+  border-radius: 50% !important;
+  overflow: hidden !important;
+  border: 1px solid var(--border-strong) !important;
+  padding: 3px !important;
+  background: var(--bg-canvas) !important;
+}
+
+.wd-sobre-photo img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  object-position: center 22% !important;
+  border-radius: 50% !important;
+  filter: none !important;
+}
+
+.wd-sobre-caption {
+  margin-top: 12px !important;
+  text-align: center !important;
+  font-family: 'JetBrains Mono', monospace !important;
+  font-size: 9.5px !important;
+  letter-spacing: 0.14em !important;
+  color: var(--text-muted) !important;
+  max-width: 156px !important;
+}
+
+#sobre .wd-sobre-content h1,
+#sobre .wd-sobre-content h2,
+#sobre .section-title {
+  color: var(--text-primary) !important;
+  padding-bottom: 14px !important;
+  margin-bottom: 16px !important;
+  border-bottom: 1px solid var(--border-subtle) !important;
+}
+
+footer,
+.site-footer {
+  background: #050608 !important;
+  border-top: 1px solid var(--border-subtle) !important;
+  padding-block: 36px !important;
+}
+
+footer a:not(.brand),
+footer span {
+  color: var(--text-muted) !important;
+  font-family: 'JetBrains Mono', monospace !important;
+  font-size: 11px !important;
+  letter-spacing: 0.12em !important;
+  transition: color 160ms ease !important;
+}
+
+footer a:not(.brand):hover {
+  color: var(--text-primary) !important;
+}
+
+/* =========================================================
+   6. MODAIS: LEITOR, CINEMA E ESTUDIO EDITORIAL
+   ========================================================= */
 .wd-modal-backdrop {
   position: fixed;
   inset: 0;
   z-index: 9999;
-  background: rgba(0, 0, 0, 0.88);
-  backdrop-filter: blur(6px);
+  background: rgba(3, 4, 6, 0.88);
+  backdrop-filter: blur(10px);
   display: none;
   align-items: center;
   justify-content: center;
@@ -2330,14 +2422,42 @@ footer a:not(.brand):hover {
   display: flex;
 }
 
+.wd-reader-box,
+.wd-cinema-box,
+.wd-auth-box,
+.wd-studio-shell {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-medium);
+  border-radius: var(--radius-md);
+  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.9);
+}
+
 .wd-reader-box {
   width: 100%;
-  max-width: 860px;
+  max-width: 840px;
   max-height: 90vh;
-  background: #050505;
-  border: 1px solid rgba(255, 255, 255, 0.28);
   display: flex;
   flex-direction: column;
+}
+
+.wd-cinema-box {
+  width: 100%;
+  max-width: 980px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.wd-cinema-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #000000;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.wd-cinema-details {
+  padding: 20px 24px;
 }
 
 .wd-reader-topbar {
@@ -2346,7 +2466,7 @@ footer a:not(.brand):hover {
   align-items: center;
   gap: 12px;
   padding: 14px 22px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  border-bottom: 1px solid var(--border-subtle);
 }
 
 .wd-reader-meta {
@@ -2356,43 +2476,44 @@ footer a:not(.brand):hover {
   flex-wrap: wrap;
   font-family: 'JetBrains Mono', monospace;
   font-size: 10.5px;
-  color: #9CA3AF;
+  color: var(--text-secondary);
 }
 
 .wd-reader-scroll {
-  padding: 32px 38px 44px;
+  padding: 34px 42px 48px;
   overflow-y: auto;
 }
 
 .wd-reader-title {
   font-size: clamp(24px, 3vw, 34px) !important;
-  line-height: 1.2 !important;
+  line-height: 1.22 !important;
   margin: 0 0 14px !important;
 }
 
 .wd-reader-sub {
   font-size: 16px !important;
-  color: #9CA3AF !important;
+  color: var(--text-secondary) !important;
   padding-bottom: 20px;
   margin-bottom: 24px !important;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  border-bottom: 1px solid var(--border-subtle);
 }
 
 .wd-reader-body {
-  color: #E5E7EB;
-  font-size: 16px;
+  color: #E6EAF0;
+  font-size: 16.5px;
 }
 
 .wd-reader-body blockquote {
-  border-left: 2px solid #FFFFFF;
+  border-left: 2px solid var(--text-primary);
   padding-left: 16px;
-  color: #D1D5DB;
+  color: var(--text-secondary);
   margin: 18px 0;
 }
 
 .wd-reader-body pre {
-  background: #0B0B0B;
-  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: var(--bg-canvas);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
   padding: 14px;
   font-family: 'JetBrains Mono', monospace;
   font-size: 13px;
@@ -2402,8 +2523,6 @@ footer a:not(.brand):hover {
 .wd-auth-box {
   width: 100%;
   max-width: 420px;
-  background: #050505;
-  border: 1px solid rgba(255, 255, 255, 0.30);
   padding: 28px;
 }
 
@@ -2411,8 +2530,6 @@ footer a:not(.brand):hover {
   width: 100%;
   max-width: 1440px;
   height: 92vh;
-  background: #040404;
-  border: 1px solid rgba(255, 255, 255, 0.28);
   display: flex;
   flex-direction: column;
   overflow: hidden;
@@ -2425,8 +2542,8 @@ footer a:not(.brand):hover {
   gap: 12px;
   flex-wrap: wrap;
   padding: 12px 20px;
-  background: #080808;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+  background: var(--bg-canvas);
+  border-bottom: 1px solid var(--border-subtle);
 }
 
 .wd-studio-tabs {
@@ -2437,8 +2554,9 @@ footer a:not(.brand):hover {
 
 .wd-st-tab {
   background: transparent !important;
-  color: #9CA3AF !important;
-  border: 1px solid rgba(255, 255, 255, 0.18) !important;
+  color: var(--text-secondary) !important;
+  border: 1px solid var(--border-subtle) !important;
+  border-radius: var(--radius-sm) !important;
   padding: 7px 13px !important;
   font-family: 'JetBrains Mono', monospace !important;
   font-size: 11px !important;
@@ -2446,9 +2564,10 @@ footer a:not(.brand):hover {
 }
 
 .wd-st-tab.is-active {
-  background: #FFFFFF !important;
-  color: #030303 !important;
-  border-color: #FFFFFF !important;
+  background: var(--accent-solid) !important;
+  color: var(--accent-ink) !important;
+  border-color: var(--accent-solid) !important;
+  font-weight: 600 !important;
 }
 
 .wd-st-pane {
@@ -2478,8 +2597,8 @@ footer a:not(.brand):hover {
 
 .wd-art-sidebar,
 .wd-versions-sidebar {
-  background: #060606;
-  border-right: 1px solid rgba(255, 255, 255, 0.12);
+  background: var(--bg-canvas);
+  border-right: 1px solid var(--border-subtle);
   padding: 14px;
   display: flex;
   flex-direction: column;
@@ -2488,7 +2607,7 @@ footer a:not(.brand):hover {
 
 .wd-versions-sidebar {
   border-right: none;
-  border-left: 1px solid rgba(255, 255, 255, 0.12);
+  border-left: 1px solid var(--border-subtle);
 }
 
 .wd-scroll-list {
@@ -2502,14 +2621,15 @@ footer a:not(.brand):hover {
 .wd-side-item,
 .wd-ver-item {
   padding: 10px 12px;
-  background: #0A0A0A;
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
   cursor: pointer;
 }
 
 .wd-side-item.is-selected {
-  border-color: #FFFFFF;
-  background: #121212;
+  border-color: var(--border-strong);
+  background: var(--bg-elevated);
 }
 
 .wd-editor-main {
@@ -2530,17 +2650,17 @@ footer a:not(.brand):hover {
   display: block;
   font-family: 'JetBrains Mono', monospace;
   font-size: 9.5px;
-  letter-spacing: 0.15em;
-  color: #9CA3AF;
+  letter-spacing: 0.14em;
+  color: var(--text-secondary);
   margin-bottom: 5px;
 }
 
 .wd-hud-input {
   width: 100%;
-  background: #090909 !important;
-  color: #FFFFFF !important;
-  border: 1px solid rgba(255, 255, 255, 0.22) !important;
-  border-radius: 2px !important;
+  background: var(--bg-canvas) !important;
+  color: var(--text-primary) !important;
+  border: 1px solid var(--border-medium) !important;
+  border-radius: var(--radius-sm) !important;
   padding: 8px 10px !important;
   font-family: 'Inter', sans-serif;
   font-size: 13px;
@@ -2548,7 +2668,7 @@ footer a:not(.brand):hover {
 
 .wd-hud-input:focus {
   outline: none;
-  border-color: #FFFFFF !important;
+  border-color: var(--text-primary) !important;
 }
 
 .wd-rich-toolbar {
@@ -2557,16 +2677,18 @@ footer a:not(.brand):hover {
   align-items: center;
   gap: 5px;
   padding: 8px;
-  background: #0A0A0A;
-  border: 1px solid rgba(255, 255, 255, 0.20);
+  background: var(--bg-canvas);
+  border: 1px solid var(--border-medium);
+  border-radius: var(--radius-sm);
 }
 
 .wd-tb-select,
 .wd-tb-btn,
 .wd-tb-color {
-  background: #040404 !important;
-  color: #E5E7EB !important;
-  border: 1px solid rgba(255, 255, 255, 0.18) !important;
+  background: var(--bg-surface) !important;
+  color: var(--text-primary) !important;
+  border: 1px solid var(--border-subtle) !important;
+  border-radius: 3px !important;
   height: 30px;
   padding: 0 8px;
   font-size: 11.5px;
@@ -2578,8 +2700,7 @@ footer a:not(.brand):hover {
 
 .wd-tb-btn:hover,
 .wd-tb-select:hover {
-  border-color: #FFFFFF !important;
-  color: #FFFFFF !important;
+  border-color: var(--border-strong) !important;
 }
 
 .wd-tb-color input[type="color"] {
@@ -2594,17 +2715,18 @@ footer a:not(.brand):hover {
 .wd-tb-sep {
   width: 1px;
   height: 20px;
-  background: rgba(255, 255, 255, 0.16);
+  background: var(--border-subtle);
   margin: 0 2px;
 }
 
 .wd-ed-canvas {
   flex: 1;
   min-height: 300px;
-  background: #070707;
-  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: var(--bg-canvas);
+  border: 1px solid var(--border-medium);
+  border-radius: var(--radius-sm);
   padding: 22px 26px;
-  color: #F3F4F6;
+  color: var(--text-primary);
   font-size: 16px;
   line-height: 1.8;
   overflow-y: auto;
@@ -2612,18 +2734,18 @@ footer a:not(.brand):hover {
 }
 
 .wd-ed-canvas:focus {
-  border-color: #FFFFFF;
+  border-color: var(--text-primary);
 }
 
 .wd-ed-canvas blockquote {
-  border-left: 2px solid #FFFFFF;
+  border-left: 2px solid var(--text-primary);
   padding-left: 14px;
-  color: #D1D5DB;
+  color: var(--text-secondary);
 }
 
 .wd-ed-canvas pre {
-  background: #020202;
-  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: #040507;
+  border: 1px solid var(--border-subtle);
   padding: 12px;
   font-family: 'JetBrains Mono', monospace;
 }
@@ -2638,9 +2760,10 @@ footer a:not(.brand):hover {
 }
 
 .wd-btn-solid {
-  background: #FFFFFF !important;
-  color: #030303 !important;
-  border: 1px solid #FFFFFF !important;
+  background: var(--accent-solid) !important;
+  color: var(--accent-ink) !important;
+  border: 1px solid var(--accent-solid) !important;
+  border-radius: var(--radius-sm) !important;
   padding: 9px 16px !important;
   font-family: 'JetBrains Mono', monospace !important;
   font-size: 11px !important;
@@ -2652,8 +2775,9 @@ footer a:not(.brand):hover {
 .wd-btn-outline,
 .wd-hud-close {
   background: transparent !important;
-  color: #FFFFFF !important;
-  border: 1px solid rgba(255, 255, 255, 0.45) !important;
+  color: var(--text-primary) !important;
+  border: 1px solid var(--border-strong) !important;
+  border-radius: var(--radius-sm) !important;
   padding: 8px 14px !important;
   font-family: 'JetBrains Mono', monospace !important;
   font-size: 11px !important;
@@ -2663,14 +2787,15 @@ footer a:not(.brand):hover {
 
 .wd-btn-outline:hover,
 .wd-hud-close:hover {
-  background: #FFFFFF !important;
-  color: #030303 !important;
+  background: var(--accent-solid) !important;
+  color: var(--accent-ink) !important;
 }
 
 .wd-btn-danger {
   background: transparent !important;
   color: #F87171 !important;
-  border: 1px solid rgba(248, 113, 113, 0.45) !important;
+  border: 1px solid rgba(248, 113, 113, 0.40) !important;
+  border-radius: var(--radius-sm) !important;
   padding: 8px 14px !important;
   font-family: 'JetBrains Mono', monospace !important;
   font-size: 11px !important;
@@ -2679,8 +2804,9 @@ footer a:not(.brand):hover {
 
 .wd-mini-btn {
   background: transparent !important;
-  color: #FFFFFF !important;
-  border: 1px solid rgba(255, 255, 255, 0.28) !important;
+  color: var(--text-primary) !important;
+  border: 1px solid var(--border-medium) !important;
+  border-radius: 3px !important;
   padding: 4px 8px !important;
   font-family: 'JetBrains Mono', monospace !important;
   font-size: 9.5px !important;
@@ -2694,58 +2820,25 @@ footer a:not(.brand):hover {
 
 .wd-vid-preview-box {
   min-height: 180px;
-  border: 1px dashed rgba(255, 255, 255, 0.22);
+  border: 1px dashed var(--border-medium);
+  border-radius: var(--radius-sm);
   display: flex;
   align-items: center;
   justify-content: center;
   font-family: 'JetBrains Mono', monospace;
   font-size: 11px;
-  color: #8E9299;
+  color: var(--text-secondary);
   padding: 12px;
 }
 
 .wd-pub-card {
-  background: #070707;
-  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: var(--bg-canvas);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
   padding: 20px;
 }
 
-@media (max-width: 1024px) {
-  .wd-articles-workspace,
-  .wd-videos-workspace {
-    grid-template-columns: 1fr;
-    overflow-y: auto;
-  }
-  .wd-editor-meta-grid {
-    grid-template-columns: 1fr 1fr;
-  }
-}
-/* BRAND TYPOGRAPHY - WALDVELD KERN */
-header > div > a:first-of-type,
-header > div > a:first-of-type *,
-header .brand,
-header .brand *,
-header .logo,
-header .logo *,
-header .brand-name,
-header .logo-text,
-header a[href="#topo"],
-header a[href="#topo"] *,
-header a[href="index.html"],
-header a[href="index.html"] *,
-.site-header .brand,
-.site-header .brand *,
-footer .brand,
-footer .brand *,
-footer .brand-name {
-  color: #FFFFFF !important;
-  font-family: 'Inter', sans-serif !important;
-  font-weight: 500 !important;
-  text-transform: none !important;
-  letter-spacing: 0.16em !important;
-  white-space: nowrap !important;
-}
-/* REMOCAO DE FILTRO ESCURO NAS IMAGENS */
+/* Garantia de zero filtro escuro nas imagens */
 img,
 picture img,
 figure img,
@@ -2761,23 +2854,28 @@ article img,
   mix-blend-mode: normal !important;
 }
 
-.wd-video-overlay,
-.wd-hero-overlay,
-.wd-slide-overlay,
-.hero-overlay,
-.slide-overlay,
-.wd-hero-carousel [class*="overlay"],
-.wd-hero-carousel [class*="slide"]::before,
-.wd-hero-carousel [class*="slide"]::after,
-.wd-hero-carousel::before,
-.wd-hero-carousel::after,
-.hero::before,
-.hero::after {
-  background: transparent !important;
-  background-color: transparent !important;
-  background-image: none !important;
+@media (max-width: 1024px) {
+  .wd-articles-workspace,
+  .wd-videos-workspace {
+    grid-template-columns: 1fr;
+    overflow-y: auto;
+  }
+  .wd-editor-meta-grid {
+    grid-template-columns: 1fr 1fr;
+  }
 }
 
-.wd-play-badge {
-  background: rgba(3, 3, 3, 0.86) !important;
+@media (max-width: 860px) {
+  header nav,
+  .site-header nav {
+    gap: 14px !important;
+  }
+  .wd-sobre-layout {
+    grid-template-columns: 1fr !important;
+    justify-items: center !important;
+    text-align: left !important;
+  }
+  .wd-reader-scroll {
+    padding: 22px 20px 32px;
+  }
 }
