@@ -1306,12 +1306,21 @@ footer a:not(.brand):hover {
   }
 }
 
-/* LOGO SIZE OVERRIDE - WALDVELD KERN */
+/* LOGO & WORDMARK HARMONY - WALDVELD KERN */
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&display=swap');
+
 header > div,
 .site-header > div {
-  min-height: 80px !important;
+  max-width: 1360px !important;
+  min-height: 98px !important;
+  padding-block: 10px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 20px !important;
 }
 
+/* Container da Marca (Emblema + WaldVeld Kern) */
 header > div > a:first-of-type,
 header .brand,
 header .logo,
@@ -1321,21 +1330,36 @@ header a[href="#topo"],
 header a[href="index.html"] {
   display: inline-flex !important;
   align-items: center !important;
-  gap: 14px !important;
-  font-size: clamp(18px, 1.8vw, 22px) !important;
-  line-height: 1 !important;
+  gap: 16px !important;
+  width: auto !important;
+  height: auto !important;
+  max-width: none !important;
+  max-height: none !important;
+  overflow: visible !important;
+  text-decoration: none !important;
+  flex-shrink: 0 !important;
 }
 
-header > div > a:first-of-type *,
-header .brand *,
-header .logo *,
-header .brand-name,
-header .logo-text,
-header a[href="#topo"] *,
-header a[href="index.html"] * {
-  font-size: inherit !important;
+/* Libera eventuais wrappers internos do icone/brasao */
+header > div > a:first-of-type > span,
+header > div > a:first-of-type > div,
+header .brand > span,
+header .brand > div,
+header .brand-mark,
+header .logo-mark,
+header .brand-icon {
+  width: auto !important;
+  height: auto !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  max-width: none !important;
+  max-height: none !important;
+  overflow: visible !important;
+  display: inline-flex !important;
+  align-items: center !important;
 }
 
+/* Emblema WK ampliado para 76px com nitidez total */
 header > div > a:first-of-type img,
 header > div > a:first-of-type svg,
 header .brand img,
@@ -1345,47 +1369,103 @@ header .logo svg,
 .site-header .brand img,
 .site-header .logo img,
 header a[href="#topo"] img,
-header a[href="index.html"] img {
-  height: 48px !important;
+header a[href="#topo"] svg,
+header a[href="index.html"] img,
+header a[href="index.html"] svg {
+  height: 76px !important;
   width: auto !important;
+  min-height: 76px !important;
   max-height: none !important;
   max-width: none !important;
   object-fit: contain !important;
   flex-shrink: 0 !important;
+  filter: drop-shadow(0 0 10px rgba(0, 240, 255, 0.25)) !important;
 }
 
+/* Parte escrita "WaldVeld Kern" harmonizada com a estetica classica gravada da logo */
+header > div > a:first-of-type,
+header > div > a:first-of-type *:not(img):not(svg):not(path):not(circle):not(g),
+header .brand,
+header .brand *:not(img):not(svg):not(path):not(circle):not(g),
+header .logo,
+header .logo *:not(img):not(svg):not(path):not(circle):not(g),
+header .brand-name,
+header .logo-text,
+header a[href="#topo"],
+header a[href="#topo"] *:not(img):not(svg):not(path):not(circle):not(g),
+header a[href="index.html"],
+header a[href="index.html"] *:not(img):not(svg):not(path):not(circle):not(g) {
+  font-family: 'Cinzel', Georgia, serif !important;
+  font-weight: 600 !important;
+  font-size: clamp(22px, 2.1vw, 28px) !important;
+  letter-spacing: 0.14em !important;
+  text-transform: none !important;
+  color: #F8FAFC !important;
+  text-shadow: 0 0 18px rgba(0, 240, 255, 0.24), 0 1px 2px rgba(0, 0, 0, 0.9) !important;
+  line-height: 1.1 !important;
+  white-space: nowrap !important;
+}
+
+/* Mantem os links do menu bem alinhados ao lado da marca maior */
+header nav,
+.site-header nav {
+  gap: 20px !important;
+}
+
+/* Rodape proporcional com a mesma assinatura classica */
 footer .brand,
 footer .logo,
 .site-footer .brand {
   display: inline-flex !important;
   align-items: center !important;
-  gap: 12px !important;
-  font-size: 16px !important;
+  gap: 14px !important;
 }
 
 footer .brand img,
+footer .brand svg,
 footer .logo img,
 .site-footer .brand img {
-  height: 36px !important;
+  height: 54px !important;
   width: auto !important;
   max-height: none !important;
+  filter: drop-shadow(0 0 8px rgba(0, 240, 255, 0.2)) !important;
 }
 
-@media (max-width: 768px) {
-  header > div > a:first-of-type,
-  header .brand,
-  header .logo,
-  header a[href="#topo"],
-  header a[href="index.html"] {
-    font-size: 16px !important;
-    gap: 10px !important;
+footer .brand,
+footer .brand *:not(img):not(svg):not(path):not(circle):not(g),
+footer .brand-name {
+  font-family: 'Cinzel', Georgia, serif !important;
+  font-weight: 600 !important;
+  font-size: 19px !important;
+  letter-spacing: 0.14em !important;
+  text-transform: none !important;
+  color: #F8FAFC !important;
+  text-shadow: 0 0 14px rgba(0, 240, 255, 0.2) !important;
+}
+
+@media (max-width: 960px) {
+  header > div,
+  .site-header > div {
+    min-height: 78px !important;
   }
 
   header > div > a:first-of-type img,
+  header > div > a:first-of-type svg,
   header .brand img,
   header .logo img,
   header a[href="#topo"] img,
   header a[href="index.html"] img {
-    height: 38px !important;
+    height: 54px !important;
+    min-height: 54px !important;
+  }
+
+  header > div > a:first-of-type,
+  header > div > a:first-of-type *:not(img):not(svg),
+  header .brand,
+  header .brand *:not(img):not(svg),
+  header a[href="#topo"],
+  header a[href="index.html"] {
+    font-size: 18px !important;
+    gap: 10px !important;
   }
 }
