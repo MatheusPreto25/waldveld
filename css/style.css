@@ -1377,7 +1377,7 @@ header button:hover,
 .btn-gold:hover,
 .btn-primary:hover,
 .cta-btn:hover {
-  filter: brightness(1.07);
+  filter: none;
   box-shadow: 0 6px 20px rgba(212, 175, 55, 0.36) !important;
 }
 
@@ -2229,12 +2229,12 @@ footer a:not(.brand):hover {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  filter: grayscale(35%) contrast(1.06);
+  filter: none;
   transition: filter 220ms ease, transform 220ms ease;
 }
 
 .wd-video-stage:hover img {
-  filter: grayscale(0%) contrast(1.04);
+  filter: none;
   transform: scale(1.02);
 }
 
@@ -2744,4 +2744,40 @@ footer .brand-name {
   text-transform: none !important;
   letter-spacing: 0.16em !important;
   white-space: nowrap !important;
+}
+/* REMOCAO DE FILTRO ESCURO NAS IMAGENS */
+img,
+picture img,
+figure img,
+section img,
+article img,
+.wd-hero-carousel img,
+.wd-slide img,
+.wd-video-stage img,
+.wd-sobre-photo img {
+  filter: none !important;
+  -webkit-filter: none !important;
+  opacity: 1 !important;
+  mix-blend-mode: normal !important;
+}
+
+.wd-video-overlay,
+.wd-hero-overlay,
+.wd-slide-overlay,
+.hero-overlay,
+.slide-overlay,
+.wd-hero-carousel [class*="overlay"],
+.wd-hero-carousel [class*="slide"]::before,
+.wd-hero-carousel [class*="slide"]::after,
+.wd-hero-carousel::before,
+.wd-hero-carousel::after,
+.hero::before,
+.hero::after {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+}
+
+.wd-play-badge {
+  background: rgba(3, 3, 3, 0.86) !important;
 }
